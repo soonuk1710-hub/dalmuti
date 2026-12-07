@@ -105,6 +105,7 @@
     .nick-jogyo { background-image: linear-gradient(90deg, #8ed1e6, #b8d9a3, #d6e4f0, #8ed1e6); filter: drop-shadow(0 0 7px rgba(142, 209, 230, 0.5)); }
     .nick-red { background-image: linear-gradient(90deg, #f27988, #f7b2a6, #f27988); filter: drop-shadow(0 0 7px rgba(242, 121, 136, 0.6)); }
     .nick-anbak { background-image: linear-gradient(90deg, #a5d8ff, #d0bfff, #99e9f2, #a5d8ff); filter: drop-shadow(0 0 7px rgba(165, 216, 255, 0.6)); }
+    .nick-gongju { background-image: linear-gradient(90deg, #ffc9de, #fff0b3, #f3b8e8, #ffc9de); filter: drop-shadow(0 0 8px rgba(255, 201, 222, 0.65)); }
     @keyframes nickShimmer {
       0% { background-position: 0% center; }
       100% { background-position: 220% center; }
@@ -1748,7 +1749,7 @@
         }
       }
 
-      let effectiveRank = rev ? 0 : 13;
+      let effectiveRank = 13;
       if (normals.length > 0) {
         const firstRank = normals[0].rank;
         if (!normals.every(c => c.rank === firstRank)) {
@@ -1774,9 +1775,11 @@
           effectiveRank = rev ? Math.min(12, effectiveRank + boost) : Math.max(1, effectiveRank - boost);
         }
       } else {
-        // Solo jester(s): a27 어릿광대 마스터 / a7 단독 광대 보정
-        if (player && hasAug(player, 'a27')) effectiveRank = rev ? 7 : 6;
-        else if (player && hasAug(player, 'a7')) effectiveRank = rev ? 3 : 10;
+        // Solo jester(s): normal mode upgrades 13 -> 6/10; in reverse mode 13 is already the strongest!
+        if (!rev) {
+          if (player && hasAug(player, 'a27')) effectiveRank = 6;
+          else if (player && hasAug(player, 'a7')) effectiveRank = 10;
+        }
       }
 
       // a31 최후의 1장
@@ -2428,7 +2431,7 @@
       const minGap = g.trick.minRankGap || 1;
       const rankOrder = [];
       if (g.reverseRankOrder) {
-        for (let r = g.trick.rank + minGap; r <= 12; r++) rankOrder.push(r);
+        for (let r = g.trick.rank + minGap; r <= 13; r++) rankOrder.push(r);
       } else {
         for (let r = g.trick.rank - minGap; r >= 1; r--) rankOrder.push(r);
       }
@@ -2591,7 +2594,8 @@
       '황암재':          { cls: 'nick-hwang',   pre: '🔥', post: '🪨' },
       '조교박민':        { cls: 'nick-jogyo',   pre: '📢', post: '📋' },
       '빨간유니폼':      { cls: 'nick-red',     pre: '⚽', post: '🔴' },
-      '안바껴':          { cls: 'nick-anbak',   pre: '🧊', post: '⚡' }
+      '안바껴':          { cls: 'nick-anbak',   pre: '🧊', post: '⚡' },
+      '공주원':          { cls: 'nick-gongju',  pre: '🌸', post: '👑' }
     };
 
     function formatNicknameHtml(name) {
