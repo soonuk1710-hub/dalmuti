@@ -1990,18 +1990,24 @@
       }
 
       const need = g.trick.count;
-      const targetMax = g.trick.rank;
-      for (let r = targetMax - 1; r >= 1; r--) {
+      const minGap = g.trick.minRankGap || 1;
+      const targetMax = g.trick.rank - minGap;
+      for (let r = targetMax; r >= 1; r--) {
         const avail = groups[r] || [];
         if (avail.length >= need) {
-          executePlay(bot.id, avail.slice(0, need).map(c => c.id));
-          return;
+          const cand = avail.slice(0, need);
+          if (evaluateSelection(cand, g.trick, bot).valid) {
+            executePlay(bot.id, cand.map(c => c.id));
+            return;
+          }
         }
         if (avail.length > 0 && avail.length + jesters.length >= need) {
           const needJesters = need - avail.length;
           const combo = [...avail, ...jesters.slice(0, needJesters)];
-          executePlay(bot.id, combo.map(c => c.id));
-          return;
+          if (evaluateSelection(combo, g.trick, bot).valid) {
+            executePlay(bot.id, combo.map(c => c.id));
+            return;
+          }
         }
       }
 
@@ -2204,7 +2210,7 @@
         g.trick.cards.forEach(c => {
           tableCards.appendChild(createCardEl(c, false, true));
         });
-        tableBot.textContent = `이보다 낮은 숫자(${g.trick.rank - 1} 이하) ${g.trick.count}장을 내거나 패스하세요.`;
+        const maxPlayable = Math.max(0, g.trick.rank - (g.trick.minRankGap || 1)); tableBot.textContent = `이보다 강한 숫자(${maxPlayable} 이하) ${g.trick.count}장을 내거나 패스하세요.${g.trick.forbidDalmuti ? ' (1 달무티 금지)' : ''}`;
       } else {
         tableTop.textContent = '테이블이 비어 있습니다.';
         tableCards.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 px-6 py-5 text-xs text-slate-500">선 플레이어가 원하는 숫자와 장수를 냅니다</div>`;
