@@ -86,6 +86,28 @@
       80% { opacity: 1; transform: translateY(-6px); }
       100% { opacity: 0; transform: translateY(-18px) scale(0.9); }
     }
+    .special-nick {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: nickShimmer 2.4s linear infinite;
+    }
+    .nick-juwon { background-image: linear-gradient(90deg, #f3d08a, #f2a7bc, #c4b5f5, #f3d08a); filter: drop-shadow(0 0 7px rgba(242, 167, 188, 0.55)); }
+    .nick-banana { background-image: linear-gradient(90deg, #f6e07a, #7da8e8, #f6e07a); filter: drop-shadow(0 0 7px rgba(246, 224, 122, 0.5)); }
+    .nick-octopus { background-image: linear-gradient(90deg, #c79bf2, #ea8fb5, #9a86e8, #c79bf2); filter: drop-shadow(0 0 7px rgba(199, 155, 242, 0.55)); }
+    .nick-tongue { background-image: linear-gradient(90deg, #8ee3c5, #8ec5f2, #f0b6d0, #8ee3c5); filter: drop-shadow(0 0 7px rgba(142, 227, 197, 0.5)); }
+    .nick-hwang { background-image: linear-gradient(90deg, #f0a868, #e67c73, #f3d08a, #f0a868); filter: drop-shadow(0 0 7px rgba(240, 168, 104, 0.55)); }
+    .nick-jogyo { background-image: linear-gradient(90deg, #8ed1e6, #b8d9a3, #d6e4f0, #8ed1e6); filter: drop-shadow(0 0 7px rgba(142, 209, 230, 0.5)); }
+    .nick-red { background-image: linear-gradient(90deg, #f27988, #f7b2a6, #f27988); filter: drop-shadow(0 0 7px rgba(242, 121, 136, 0.6)); }
+    @keyframes nickShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
@@ -140,7 +162,7 @@
               별도 서버·회원가입 없는 온라인 달무티
             </span>
             <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              초대 코드만 공유하고,<br class="sm:hidden" /> 달무티 한 판!
+              초대 코드 공유하고,<br class="sm:hidden" /> 계급 역전 한 판!
             </h2>
             <p class="text-sm leading-relaxed text-slate-300">
               위대한 달무티부터 농노까지, 한국어판 80장의 카드와 세금·혁명 규칙을 그대로 구현했습니다.
@@ -150,7 +172,7 @@
 
           <div class="glass-sub w-full max-w-sm rounded-xl p-4">
             <label for="inputNickname" class="block text-xs font-semibold text-slate-300">내 닉네임</label>
-            <input id="inputNickname" type="text" maxlength="12" placeholder="예: 대달무티" class="mt-1.5 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-[#c49a5c]/60 focus:outline-none" />
+            <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-1.5 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-[#c49a5c]/60 focus:outline-none" />
             <p class="mt-2 text-[11px] text-slate-400">게임 테이블과 순위표에 표시될 이름입니다.</p>
           </div>
         </div>
@@ -226,7 +248,7 @@
             </div>
             <h3 class="text-lg font-bold text-slate-100">방 참가하기 (게스트)</h3>
             <p class="text-xs leading-relaxed text-slate-400">
-              친구가 디스코드로 보내준 초대 코드를 붙여넣고, 생성된 응답 코드를 다시 친구에게 보내면 연결됩니다.
+              친구가 보내준 초대 코드를 붙여넣고, 생성된 응답 코드를 다시 친구에게 보내면 연결됩니다.
             </p>
           </div>
           <button id="btnOpenJoin" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#7ca392]/40 bg-[#5d8574]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#5d8574]">
@@ -982,7 +1004,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-300">방장</span>
-            <span class="text-sm font-bold text-white">${escapeHtml(App.myNickname)}</span>
+            <span class="text-sm font-bold text-white">${formatNicknameHtml(App.myNickname)}</span>
           </div>
           <span class="text-xs font-semibold text-emerald-400">준비 완료</span>
         </div>
@@ -998,7 +1020,7 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">친구</span>
-                <span class="text-sm font-bold text-white">${escapeHtml(slot.peerName)}</span>
+                <span class="text-sm font-bold text-white">${formatNicknameHtml(slot.peerName)}</span>
               </div>
               <span class="flex items-center gap-1 text-xs font-semibold text-emerald-400">● 연결됨</span>
             </div>
@@ -2297,7 +2319,7 @@
         const box = document.getElementById('guestLobbyRoster');
         box.innerHTML = msg.roster.map(r => `
           <span class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200">
-            ${escapeHtml(r.name)} ${r.isBot ? '(AI)' : ''}
+            ${formatNicknameHtml(r.name)} ${r.isBot ? '(AI)' : ''}
           </span>
         `).join('');
       } else if (msg.type === 'STATE') {
@@ -2326,6 +2348,25 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
+    const SPECIAL_NICKS = {
+      '주원맘':         { cls: 'nick-juwon',   pre: '✨', post: '👑' },
+      '1호선 바나나 도둑': { cls: 'nick-banana',  pre: '🚇', post: '🍌' },
+      '촉수여왕김뽀미':   { cls: 'nick-octopus', pre: '🐙', post: '👑' },
+      '혀그지닝':        { cls: 'nick-tongue',  pre: '👅', post: '✨' },
+      '황암재':          { cls: 'nick-hwang',   pre: '🔥', post: '🪨' },
+      '조교박민':        { cls: 'nick-jogyo',   pre: '📢', post: '📋' },
+      '빨간유니폼':      { cls: 'nick-red',     pre: '⚽', post: '🔴' }
+    };
+
+    function formatNicknameHtml(name) {
+      const trimmed = String(name || '').trim();
+      const spec = SPECIAL_NICKS[trimmed];
+      if (spec) {
+        return `<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
+      }
+      return escapeHtml(name);
+    }
+
     function renderGame() {
       const g = App.game;
       if (!g) return;
@@ -2349,7 +2390,7 @@
             ? `<span class="font-bold text-amber-300">내 차례입니다!</span> ${hasMove ? '카드를 내거나 패스하세요.' : '낼 수 있는 카드가 없습니다. 패스 버튼을 눌러주세요.'}`
             : `<span class="font-bold text-slate-300">낼 수 있는 카드가 없어 자동으로 패스합니다...</span>`;
         } else {
-          banner.innerHTML = `<span class="font-semibold text-slate-200">${escapeHtml(currPlayer.name)}</span>님의 차례를 기다리는 중...`;
+          banner.innerHTML = `<span class="font-semibold text-slate-200">${formatNicknameHtml(currPlayer.name)}</span>님의 차례를 기다리는 중...`;
         }
       } else {
         banner.textContent = phaseNames[g.phase] || '';
@@ -2372,7 +2413,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 truncate">
-              <span class="truncate text-xs font-bold text-white">${escapeHtml(p.name)}</span>
+              <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name)}</span>
               ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}
               ${p.isBot ? '<span class="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">AI</span>' : ''}
             </div>
@@ -2394,7 +2435,7 @@
 
       if (g.trick) {
         const info = g.trick.rank === 0 ? { name: g.reverseRankOrder ? '어릿광대' : '달무티 암살' } : (RANK_INFO[g.trick.rank] || { name: '특수' });
-        tableTop.innerHTML = `<strong class="text-amber-300">${escapeHtml(g.trick.playedByName)}</strong>님이 낸 카드 (${info.name} ${g.trick.rank} × ${g.trick.count}장)`;
+        tableTop.innerHTML = `<strong class="text-amber-300">${formatNicknameHtml(g.trick.playedByName)}</strong>님이 낸 카드 (${info.name} ${g.trick.rank} × ${g.trick.count}장)`;
         g.trick.cards.forEach(c => {
           tableCards.appendChild(createCardEl(c, false, true));
         });
@@ -2672,7 +2713,7 @@
             <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-[#ebd2a4]">${idx + 1}위</span>
-                <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+                <span class="font-bold text-white">${formatNicknameHtml(p.name)}</span>
               </div>
               <span class="rounded border px-2 py-0.5 font-bold ${r.badge}">${r.label}</span>
             </div>
