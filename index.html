@@ -101,7 +101,8 @@
         </div>
         <div>
           <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-400">줴줴이야
+          <p id="headerSubtitle" class="text-[11px] text-slate-400">증바람 질릴 때 하려고 만든 증강 달무티</p>
+        </div>
       </div>
       <div class="flex items-center gap-2">
         <button id="btnAutoPass" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-3 py-1.5 text-xs font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
@@ -164,7 +165,14 @@
               <input id="chkAugmentMode" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#8c96c6]" />
               <span class="text-xs leading-snug text-slate-200">
                 <strong class="block font-semibold text-[#c5cbe8]">✨ 증강 모드 (50종)</strong>
-                <span class="text-[11px] text-slate-400">매 라운드 시작 시 실버·골드·프리즘 증강 3개 중 1개를 선택합니다.</span>
+                <span class="text-[11px] text-slate-400">매 판 시작 시 실버·골드·프리즘 증강 3개 중 1개를 선택합니다.</span>
+              </span>
+            </label>
+            <label class="flex cursor-pointer items-start gap-2.5 border-t border-white/10 pt-3">
+              <input id="chkSpecialWinRule" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#7ca392]" />
+              <span class="text-xs leading-snug text-slate-200">
+                <strong class="block font-semibold text-[#b8d4c8]">👑 특수 승리 룰 (5종)</strong>
+                <span class="text-[11px] text-slate-400">왕의 행차·올컬렉션·농노 대봉기·광대의 피날레·퍼펙트 독주를 활성화합니다.</span>
               </span>
             </label>
           </div>
@@ -1145,6 +1153,7 @@
         round: 1,
         giveDalmutiCardToWinner: !!options.giveDalmutiCardToWinner,
         augmentMode: !!options.augmentMode,
+        specialWinRule: options.specialWinRule !== undefined ? !!options.specialWinRule : true,
         turnDir: 1,
         reverseRankOrder: false,
         players: playerDefs.map((p, idx) => ({
@@ -1411,6 +1420,7 @@
 
     function checkOpeningSpecialWins() {
       const g = App.game;
+      if (!g.specialWinRule) return false;
       for (const p of g.players) {
         const ranks = new Set(p.hand.filter(c => c.rank <= 12).map(c => c.rank));
         if (ranks.has(1) && ranks.has(2) && ranks.has(3) && ranks.has(4)) {
@@ -1815,13 +1825,13 @@
       }
 
       // Special Win 1: 농노 대봉기 (6+ rank-12 cards in one trick)
-      if (g.finishedCount === 0 && cards.filter(c => c.rank === 12).length >= 6) {
+      if (g.specialWinRule && g.finishedCount === 0 && cards.filter(c => c.rank === 12).length >= 6) {
         triggerSpecialWin(player, '농노 대봉기', '한 번에 12(농노) 6장 이상을 투하해 즉시 1위 확정!');
         return;
       }
 
       // Special Win 2: 광대의 피날레 (last 2 cards are both Jesters)
-      if (g.finishedCount === 0 && player.hand.length === 0 && cards.length === 2 && cards.every(c => c.rank === 13)) {
+      if (g.specialWinRule && g.finishedCount === 0 && player.hand.length === 0 && cards.length === 2 && cards.every(c => c.rank === 13)) {
         triggerSpecialWin(player, '광대의 피날레', '마지막 어릿광대 2장을 단독으로 털어내며 1위 확정!');
         return;
       }
@@ -1870,7 +1880,7 @@
       if (player.hand.length === 0) {
         player.outOrder = g.finishedCount++;
         const title = getTitleByPlacement(player.outOrder, g.players.length).label;
-        if (player.outOrder === 0 && !player.everPassed) {
+        if (g.specialWinRule && player.outOrder === 0 && !player.everPassed) {
           g.specialWin = { playerId: player.id, name: player.name, title: '퍼펙트 독주', desc: '단 한 번도 패스하지 않고 1위로 탈출했습니다!' };
           addLog(`👑 [특수 승리 · 퍼펙트 독주] ${player.name}님이 노패스로 1위 탈출!`);
         } else {
@@ -2741,12 +2751,13 @@
         const total = Number(document.getElementById('selectSoloPlayers').value);
         const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
         const augmentMode = document.getElementById('chkAugmentMode').checked;
+        const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
         const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled }];
         for (let i = 1; i < total; i++) defs.push({ id: `p${i}`, name: `AI 봇 ${i}`, isBot: true });
         App.mode = 'solo';
         App.myId = 'p0';
         showView('viewGame');
-        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode });
+        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule });
       });
 
       document.getElementById('btnCreateHostRoom').addEventListener('click', () => {
@@ -2758,12 +2769,13 @@
       document.getElementById('btnHostStartGame').addEventListener('click', () => {
         const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
         const augmentMode = document.getElementById('chkAugmentMode').checked;
+        const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
         const defs = [
           { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled },
           ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false }))
         ];
         showView('viewGame');
-        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode });
+        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule });
       });
 
       document.getElementById('btnOpenJoin').addEventListener('click', () => {
