@@ -101,7 +101,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-400">온라인으로 탈무티를 즐겨보세요</p>
+          <p id="headerSubtitle" class="text-[11px] text-slate-400">줴줴이야</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -320,6 +320,7 @@
         <div class="flex items-center gap-3">
           <span id="badgeRound" class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">라운드 1</span>
           <span id="badgePhase" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">진행 중</span>
+          <span id="badgeReverseRule" class="hidden rounded-lg border border-[#cca0ab]/50 bg-[#a66877]/25 px-2.5 py-1 text-xs font-bold text-[#f2d4dc]">🔄 역전 룰 (12 최강)</span>
           <span id="textTurnBanner" class="text-xs font-medium text-slate-200 sm:text-sm"></span>
         </div>
         <div class="flex items-center gap-1.5">
@@ -406,7 +407,12 @@
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#b4bce0]">증강 선택</span>
           <h3 id="augModalTitle" class="text-lg font-extrabold text-white">이번 라운드 증강을 선택하세요</h3>
         </div>
-        <span id="augWaitStatus" class="text-xs text-slate-400"></span>
+        <div class="flex items-center gap-2">
+          <button id="btnRerollAugment" type="button" class="hidden inline-flex items-center gap-1 rounded-lg border border-[#d6b278]/45 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-bold text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 disabled:cursor-not-allowed disabled:opacity-40">
+            <span>🔄 리롤 (<span id="augRerollCount">1</span>)</span>
+          </button>
+          <span id="augWaitStatus" class="text-xs text-slate-400"></span>
+        </div>
       </div>
       <div id="augChoicesGrid" class="mt-4 grid gap-3 sm:grid-cols-3"></div>
       <div class="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
@@ -621,24 +627,36 @@
       { id: 'a47', tier: 'prism', name: '집단 승격', desc: '내 손패에서 가장 장수가 많은 카드 1종류(최대 3장)를 2단계 강하게(-2) 승격합니다.' },
       { id: 'a48', tier: 'prism', name: '어릿광대 변성', desc: '라운드 시작 시 내 가장 약한 카드 1장을 어릿광대로 바꿉니다 (혁명 불가).' },
       { id: 'a49', tier: 'prism', name: '면책 특권', desc: '이번 라운드에 몇 등으로 끝나든 다음 라운드 계급은 최소 상인 이상이며 세금이 면제됩니다.' },
-      { id: 'a50', tier: 'prism', name: '권토중래', desc: '이번 라운드에 1~2위에 들지 못하면 다음 라운드 세금 면제 + 첫 선을 가져갑니다.' }
+      { id: 'a50', tier: 'prism', name: '권토중래', desc: '이번 라운드에 1~2위에 들지 못하면 다음 라운드 세금 면제 + 첫 선을 가져갑니다.' },
+      // Tier-up Mystery Augments (1 per tier)
+      { id: 'm_silver', tier: 'silver', mystery: true, targetTier: 'gold',  name: '🎲 미스터리 뽑기 (골드 승급)', desc: '실버 대신 한 단계 높은 [골드] 증강 중 무작위 1개를 즉시 획득합니다!' },
+      { id: 'm_gold',   tier: 'gold',   mystery: true, targetTier: 'prism', name: '🎲 미스터리 뽑기 (프리즘 승급)', desc: '골드 대신 한 단계 높은 [프리즘] 증강 중 무작위 1개를 즉시 획득합니다!' },
+      { id: 'm_prism',  tier: 'prism',  mystery: true, targetTier: 'prism', bonusScore: 3, name: '🎲 미스터리 뽑기 (프리즘+보너스)', desc: '[프리즘] 증강 중 무작위 1개를 즉시 획득하고 보너스 점수 +3점을 얻습니다!' }
     ];
 
     function getAugById(id) { return AUGMENTS.find(a => a.id === id) || null; }
     function hasAug(p, id) { return !!(p && p.augment && p.augment.id === id); }
 
-    function rollAugmentChoices(player, totalPlayers, round) {
-      // Lower-ranked players get slightly higher Gold/Prism weight
+    function rollAugmentChoices(player, totalPlayers, round, excludeIds = []) {
       const rankRatio = totalPlayers > 1 ? player.roleIndex / (totalPlayers - 1) : 0.5;
       const wPrism = round === 1 ? 0.18 : 0.14 + rankRatio * 0.22;
       const wGold  = 0.36 + rankRatio * 0.10;
       const picked = [];
-      const used = new Set();
+      const used = new Set(excludeIds);
+      let mysteryIncluded = false;
       let guard = 0;
-      while (picked.length < 3 && guard++ < 80) {
+      while (picked.length < 3 && guard++ < 100) {
         const r = Math.random();
         const tier = r < wPrism ? 'prism' : (r < wPrism + wGold ? 'gold' : 'silver');
-        const pool = AUGMENTS.filter(a => a.tier === tier && !used.has(a.id));
+        const mysteryId = 'm_' + tier;
+        // Give each tier's mystery card a ~18% chance to appear (at most 1 mystery card per 3 choices)
+        if (!mysteryIncluded && !used.has(mysteryId) && Math.random() < 0.18) {
+          used.add(mysteryId);
+          picked.push(mysteryId);
+          mysteryIncluded = true;
+          continue;
+        }
+        const pool = AUGMENTS.filter(a => a.tier === tier && !a.mystery && !used.has(a.id));
         if (pool.length === 0) continue;
         const choice = pool[Math.floor(Math.random() * pool.length)];
         used.add(choice.id);
@@ -1129,6 +1147,7 @@
         giveDalmutiCardToWinner: !!options.giveDalmutiCardToWinner,
         augmentMode: !!options.augmentMode,
         turnDir: 1,
+        reverseRankOrder: false,
         players: playerDefs.map((p, idx) => ({
           id: p.id,
           name: p.name,
@@ -1142,6 +1161,7 @@
           autoPass: p.autoPass !== undefined ? p.autoPass : true,
           augment: null,
           augmentChoices: [],
+          augRerollsLeft: 1,
           augUsed: false,
           augIntel: '',
           nextRoundFlags: {}
@@ -1162,6 +1182,7 @@
       const g = App.game;
       const deck = buildDeck();
       g.turnDir = 1;
+      g.reverseRankOrder = false;
       App.inflateArmed = false;
       g.players.forEach(p => {
         p.hand = [];
@@ -1170,6 +1191,7 @@
         p.outOrder = -1;
         p.augment = null;
         p.augmentChoices = [];
+        p.augRerollsLeft = 1;
         p.augUsed = false;
         p.augIntel = '';
         p.activeFlags = p.nextRoundFlags || {};
@@ -1220,11 +1242,21 @@
       const p = g.players.find(pl => pl.id === playerId);
       if (!p || p.augment) return;
       if (!p.augmentChoices.includes(augId)) return;
-      const aug = getAugById(augId);
+      let aug = getAugById(augId);
       if (!aug) return;
+      if (aug.mystery) {
+        const pool = AUGMENTS.filter(a => a.tier === aug.targetTier && !a.mystery);
+        const rolled = pool[Math.floor(Math.random() * pool.length)];
+        if (aug.bonusScore) p.score += aug.bonusScore;
+        aug = rolled;
+        const bonusTxt = getAugById(augId).bonusScore ? ` (+${getAugById(augId).bonusScore}점)` : '';
+        addLog(`🎲 [미스터리 승급] ${p.name} → [${TIER_META[aug.tier].label}] ${aug.name} 획득!${bonusTxt}`);
+        if (p.id === App.myId) showToast(`🎲 미스터리 결과: [${TIER_META[aug.tier].label}] ${aug.name}!`, 'success');
+      } else {
+        addLog(`[증강] ${p.name}: [${TIER_META[aug.tier].label}] ${aug.name}`);
+      }
       p.augment = aug;
       p.augmentChoices = [];
-      addLog(`[증강] ${p.name}: [${TIER_META[aug.tier].label}] ${aug.name}`);
 
       if (g.players.every(pl => pl.augment)) {
         applyStartOfRoundAugments();
@@ -1233,6 +1265,17 @@
         syncAndRender();
         scheduleAiIfNeeded();
       }
+    }
+
+    function handleAugmentReroll(playerId) {
+      const g = App.game;
+      if (!g || g.phase !== 'augment') return;
+      const p = g.players.find(pl => pl.id === playerId);
+      if (!p || p.augment || (p.augRerollsLeft || 0) <= 0) return;
+      p.augRerollsLeft -= 1;
+      p.augmentChoices = rollAugmentChoices(p, g.players.length, g.round, p.augmentChoices);
+      SoundFX.card();
+      syncAndRender();
     }
 
     function applyStartOfRoundAugments() {
@@ -1473,21 +1516,28 @@
       scheduleAiIfNeeded();
     }
 
-    function handleRevolutionChoice(playerId, declare) {
+    function handleRevolutionChoice(playerId, declareMode) {
       const g = App.game;
       if (g.phase !== 'revolution') return;
       if (!g.revCandidates.includes(playerId)) return;
       const p = g.players.find(pl => pl.id === playerId);
       if (!p) return;
 
-      if (declare) {
+      const isDeclare = declareMode === true || declareMode === 'normal' || declareMode === 'reverse';
+      const isReverse = declareMode === 'reverse';
+
+      if (isDeclare) {
         const isGreaterPeon = p.roleIndex === g.players.length - 1;
         if (isGreaterPeon) {
           const n = g.players.length;
           g.players.forEach(pl => { pl.roleIndex = (n - 1) - pl.roleIndex; });
-          addLog(`🔥 대혁명 발발! 농노 ${p.name}님이 어릿광대 2장으로 계급을 완전히 뒤집었습니다! (세금 면제)`);
+          addLog(`🔥 대혁명 발발! 농노 ${p.name}님이 계급을 완전히 뒤집었습니다! (세금 면제)`);
         } else {
-          addLog(`⚡ 혁명 발발! ${p.name}님이 어릿광대 2장으로 이번 라운드 세금을 무효화했습니다!`);
+          addLog(`⚡ 혁명 발발! ${p.name}님이 이번 라운드 세금을 무효화했습니다!`);
+        }
+        if (isReverse) {
+          g.reverseRankOrder = true;
+          addLog(`🔄 [역전 혁명 이벤트] 이번 라운드는 숫자가 높을수록 강한 카드가 됩니다! (1 최약 → 12 최강)`);
         }
         SoundFX.rev();
         g.phase = 'playing';
@@ -1507,18 +1557,24 @@
       if (!cards || cards.length === 0) return { valid: false, reason: '카드를 선택하세요.' };
       const g = App.game;
       const totalP = g ? g.players.length : 6;
+      const rev = !!(g && g.reverseRankOrder);
       let usedOneTime = false;
 
-      // Special: a39 달무티 암살 (12 single beats 1 single)
-      if (player && hasAug(player, 'a39') && currentTrick && currentTrick.rank === 1 && currentTrick.count === 1 && cards.length === 1 && cards[0].rank === 12) {
-        return { valid: true, rank: 0, count: 1, usedOneTime: false, assassinated: true };
+      // Special: a39 달무티 암살 (normal: 12 beats 1 / reverse: 1 beats 12)
+      if (player && hasAug(player, 'a39') && currentTrick && currentTrick.count === 1 && cards.length === 1) {
+        if (!rev && currentTrick.rank === 1 && cards[0].rank === 12) {
+          return { valid: true, rank: 0, count: 1, usedOneTime: false, assassinated: true };
+        }
+        if (rev && currentTrick.rank === 12 && cards[0].rank === 1) {
+          return { valid: true, rank: 13, count: 1, usedOneTime: false, assassinated: true };
+        }
       }
 
       // Special: a30 싱글 묶어 털기 (1회, lead with 2 distinct singletons)
       if (!currentTrick && player && hasAug(player, 'a30') && !player.augUsed && cards.length === 2) {
         const r1 = cards[0].rank, r2 = cards[1].rank;
         if (r1 !== r2 && r1 !== 13 && r2 !== 13) {
-          return { valid: true, rank: Math.min(r1, r2), count: 2, usedOneTime: true };
+          return { valid: true, rank: rev ? Math.max(r1, r2) : Math.min(r1, r2), count: 2, usedOneTime: true };
         }
       }
 
@@ -1532,7 +1588,7 @@
         }
       }
 
-      let effectiveRank = 13;
+      let effectiveRank = rev ? 0 : 13;
       if (normals.length > 0) {
         const firstRank = normals[0].rank;
         if (!normals.every(c => c.rank === firstRank)) {
@@ -1540,23 +1596,23 @@
         }
         effectiveRank = firstRank;
         // a14 광부의 단결 / a15 양치기의 호루라기
-        if (player && hasAug(player, 'a14') && effectiveRank === 11 && cards.length >= 3) effectiveRank = 10;
-        if (player && hasAug(player, 'a15') && effectiveRank === 10 && cards.length >= 3) effectiveRank = 9;
+        if (!rev && player && hasAug(player, 'a14') && effectiveRank === 11 && cards.length >= 3) effectiveRank = 10;
+        if (!rev && player && hasAug(player, 'a15') && effectiveRank === 10 && cards.length >= 3) effectiveRank = 9;
       } else {
         // Solo jester(s)
-        if (player && hasAug(player, 'a31')) effectiveRank = 6;
-        else if (player && hasAug(player, 'a7')) effectiveRank = 10;
+        if (player && hasAug(player, 'a31')) effectiveRank = rev ? 7 : 6;
+        else if (player && hasAug(player, 'a7')) effectiveRank = rev ? 3 : 10;
       }
 
       // a35 최후의 1장
       if (player && hasAug(player, 'a35') && player.hand.length === 1 && cards.length === 1) {
-        effectiveRank = 1;
+        effectiveRank = rev ? 12 : 1;
       }
 
       if (currentTrick) {
         // a16 평민 보호
-        if (currentTrick.forbidDalmuti && effectiveRank === 1) {
-          return { valid: false, reason: '평민 보호 효과로 이 트릭에서는 1(달무티)을 낼 수 없습니다.' };
+        if (currentTrick.forbidDalmuti && effectiveRank === (rev ? 12 : 1)) {
+          return { valid: false, reason: `평민 보호 효과로 이 트릭에서는 ${rev ? '12(농노)' : '1(달무티)'}을 낼 수 없습니다.` };
         }
 
         // Count check
@@ -1585,14 +1641,23 @@
         const allowTieOnce = player && hasAug(player, 'a9') && !player.augUsed;
         const minGap = currentTrick.minRankGap || 1;
 
-        if (effectiveRank > currentTrick.rank - minGap) {
+        const beatsTrick = rev
+          ? effectiveRank >= currentTrick.rank + minGap
+          : effectiveRank <= currentTrick.rank - minGap;
+
+        if (!beatsTrick) {
           if (effectiveRank === currentTrick.rank && minGap === 1 && allowTiePermanent) {
             // valid tie
           } else if (effectiveRank === currentTrick.rank && minGap === 1 && allowTieOnce) {
             usedOneTime = true;
           } else {
-            const targetMax = currentTrick.rank - minGap;
-            return { valid: false, reason: `현재 카드보다 더 강한 숫자(${targetMax} 이하)를 내야 합니다.` };
+            if (rev) {
+              const targetMin = currentTrick.rank + minGap;
+              return { valid: false, reason: `역전 룰! 현재 카드보다 더 높은 숫자(${targetMin} 이상)를 내야 합니다.` };
+            } else {
+              const targetMax = currentTrick.rank - minGap;
+              return { valid: false, reason: `현재 카드보다 더 강한 숫자(${targetMax} 이하)를 내야 합니다.` };
+            }
           }
         }
       }
@@ -1982,7 +2047,7 @@
       const jesters = groups[13] || [];
 
       if (!g.trick) {
-        const ranks = Object.keys(groups).map(Number).sort((a, b) => b - a);
+        const ranks = Object.keys(groups).map(Number).sort((a, b) => g.reverseRankOrder ? a - b : b - a);
         const pickRank = ranks.find(r => r !== 13) ?? 13;
         const chosen = groups[pickRank];
         executePlay(bot.id, chosen.map(c => c.id));
@@ -1991,8 +2056,13 @@
 
       const need = g.trick.count;
       const minGap = g.trick.minRankGap || 1;
-      const targetMax = g.trick.rank - minGap;
-      for (let r = targetMax; r >= 1; r--) {
+      const rankOrder = [];
+      if (g.reverseRankOrder) {
+        for (let r = g.trick.rank + minGap; r <= 12; r++) rankOrder.push(r);
+      } else {
+        for (let r = g.trick.rank - minGap; r >= 1; r--) rankOrder.push(r);
+      }
+      for (const r of rankOrder) {
         const avail = groups[r] || [];
         if (avail.length >= need) {
           const cand = avail.slice(0, need);
@@ -2027,6 +2097,7 @@
         logs: g.logs,
         augmentMode: g.augmentMode,
         turnDir: g.turnDir,
+        reverseRankOrder: g.reverseRankOrder,
         players: g.players.map(p => ({
           id: p.id,
           name: p.name,
@@ -2038,6 +2109,7 @@
           augment: p.augment,
           augUsed: p.augUsed,
           augmentChoices: p.id === targetId ? p.augmentChoices : [],
+          augRerollsLeft: p.id === targetId ? (p.augRerollsLeft || 0) : 0,
           augIntel: p.id === targetId ? p.augIntel : '',
           handCount: p.hand.length,
           hand: p.id === targetId ? p.hand : []
@@ -2076,12 +2148,14 @@
         executePlay(slot.id, msg.cardIds || [], msg.playOpts || {});
       } else if (msg.type === 'PICK_AUGMENT' && App.game) {
         handleAugmentPick(slot.id, msg.augId);
+      } else if (msg.type === 'REROLL_AUGMENT' && App.game) {
+        handleAugmentReroll(slot.id);
       } else if (msg.type === 'USE_ACTIVE_AUG' && App.game) {
         useActiveAugment(slot.id, msg.action);
       } else if (msg.type === 'PASS' && App.game) {
         executePass(slot.id);
       } else if (msg.type === 'REV' && App.game) {
-        handleRevolutionChoice(slot.id, !!msg.declare);
+        handleRevolutionChoice(slot.id, msg.mode !== undefined ? msg.mode : !!msg.declare);
       } else if (msg.type === 'TAX_RETURN' && App.game) {
         completeTaxReturn(slot.id, msg.cardIds || []);
       } else if (msg.type === 'SET_AUTOPASS') {
@@ -2145,6 +2219,7 @@
       document.getElementById('badgeRound').textContent = `라운드 ${g.round}`;
       const phaseNames = { augment: '증강 선택', playing: '트릭 진행 중', revolution: '혁명 결정', taxation: '세금 교환', round_over: '라운드 종료' };
       document.getElementById('badgePhase').textContent = phaseNames[g.phase] || g.phase;
+      document.getElementById('badgeReverseRule').classList.toggle('hidden', !g.reverseRankOrder);
 
       const netLabel = App.mode === 'solo' ? '로컬 AI 모드' : (App.mode === 'host' ? 'P2P 호스트 (디스코드)' : 'P2P 게스트 (디스코드)');
       document.getElementById('netStatusPill').textContent = netLabel;
@@ -2205,12 +2280,18 @@
       tableCards.innerHTML = '';
 
       if (g.trick) {
-        const info = g.trick.rank === 0 ? { name: '달무티 암살' } : RANK_INFO[g.trick.rank];
+        const info = g.trick.rank === 0 ? { name: g.reverseRankOrder ? '어릿광대' : '달무티 암살' } : (RANK_INFO[g.trick.rank] || { name: '특수' });
         tableTop.innerHTML = `<strong class="text-amber-300">${escapeHtml(g.trick.playedByName)}</strong>님이 낸 카드 (${info.name} ${g.trick.rank} × ${g.trick.count}장)`;
         g.trick.cards.forEach(c => {
           tableCards.appendChild(createCardEl(c, false, true));
         });
-        const maxPlayable = Math.max(0, g.trick.rank - (g.trick.minRankGap || 1)); tableBot.textContent = `이보다 강한 숫자(${maxPlayable} 이하) ${g.trick.count}장을 내거나 패스하세요.${g.trick.forbidDalmuti ? ' (1 달무티 금지)' : ''}`;
+        if (g.reverseRankOrder) {
+          const minPlayable = Math.min(13, g.trick.rank + (g.trick.minRankGap || 1));
+          tableBot.textContent = `🔄 역전 룰! 더 높은 숫자(${minPlayable} 이상) ${g.trick.count}장을 내거나 패스하세요.${g.trick.forbidDalmuti ? ' (12 농노 금지)' : ''}`;
+        } else {
+          const maxPlayable = Math.max(0, g.trick.rank - (g.trick.minRankGap || 1));
+          tableBot.textContent = `이보다 강한 숫자(${maxPlayable} 이하) ${g.trick.count}장을 내거나 패스하세요.${g.trick.forbidDalmuti ? ' (1 달무티 금지)' : ''}`;
+        }
       } else {
         tableTop.textContent = '테이블이 비어 있습니다.';
         tableCards.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 px-6 py-5 text-xs text-slate-500">선 플레이어가 원하는 숫자와 장수를 냅니다</div>`;
@@ -2232,15 +2313,20 @@
             ? '농노로서 어릿광대 2장을 모두 들고 있습니다! 대혁명을 선언하면 모든 계급이 뒤집히고 세금이 면제됩니다.'
             : '어릿광대 2장을 모두 들고 있습니다. 혁명을 선언하면 이번 라운드 세금 교환이 취소됩니다.';
           const btnYes = document.createElement('button');
-          btnYes.className = 'rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-500';
-          btnYes.textContent = isPeon ? '대혁명 선언하기!' : '혁명 선언하기!';
-          btnYes.onclick = () => sendRevChoice(true);
+          btnYes.className = 'rounded-lg bg-[#a66877] px-4 py-2 text-xs font-bold text-white hover:bg-[#b87787]';
+          btnYes.textContent = isPeon ? '🔥 대혁명 (세금 면제 + 계급 역전)' : '⚡ 일반 혁명 (세금 면제)';
+          btnYes.onclick = () => sendRevChoice('normal');
+
+          const btnRev = document.createElement('button');
+          btnRev.className = 'rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/85 px-4 py-2 text-xs font-extrabold text-[#12141c] hover:bg-[#c49a5c]';
+          btnRev.textContent = isPeon ? '🔄 역전 대혁명 (1→12 숫자 역전!)' : '🔄 역전 혁명 (1→12 숫자 역전!)';
+          btnRev.onclick = () => sendRevChoice('reverse');
 
           const btnNo = document.createElement('button');
           btnNo.className = 'rounded-lg bg-slate-700 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-600';
           btnNo.textContent = '선언 안 함';
-          btnNo.onclick = () => sendRevChoice(false);
-          spAct.append(btnYes, btnNo);
+          btnNo.onclick = () => sendRevChoice('none');
+          spAct.append(btnYes, btnRev, btnNo);
         } else {
           spTitle.textContent = '혁명 여부 결정 중...';
           spDesc.textContent = '어릿광대 2장을 보유한 플레이어가 혁명 선언 여부를 선택하고 있습니다.';
@@ -2392,6 +2478,11 @@
         modalAug.classList.add('flex');
         const chosenCnt = g.players.filter(p => p.augment).length;
         document.getElementById('augWaitStatus').textContent = `${chosenCnt}/${g.players.length}명 선택 완료`;
+        const btnReroll = document.getElementById('btnRerollAugment');
+        const rerollsLeft = myPlayer.augRerollsLeft || 0;
+        document.getElementById('augRerollCount').textContent = rerollsLeft;
+        btnReroll.classList.toggle('hidden', !!myPlayer.augment);
+        btnReroll.disabled = rerollsLeft <= 0;
         const grid = document.getElementById('augChoicesGrid');
         grid.innerHTML = '';
 
@@ -2507,9 +2598,9 @@
       else useActiveAugment(App.myId, action);
     }
 
-    function sendRevChoice(declare) {
-      if (App.mode === 'guest') sendToHost({ type: 'REV', declare });
-      else handleRevolutionChoice(App.myId, declare);
+    function sendRevChoice(mode) {
+      if (App.mode === 'guest') sendToHost({ type: 'REV', mode });
+      else handleRevolutionChoice(App.myId, mode);
     }
 
     // ==================== EVENT LISTENERS ====================
@@ -2615,6 +2706,11 @@
         App.selectedCardIds.clear();
         if (App.mode === 'guest') sendToHost({ type: 'PASS' });
         else executePass(App.myId);
+      });
+
+      document.getElementById('btnRerollAugment').addEventListener('click', () => {
+        if (App.mode === 'guest') sendToHost({ type: 'REROLL_AUGMENT' });
+        else handleAugmentReroll(App.myId);
       });
 
       document.getElementById('btnNextRound').addEventListener('click', () => {
