@@ -911,10 +911,11 @@
       return 'DM0:' + toBase64Url(jsonBytes);
     }
     async function decodeSignal(str) {
-      const match = String(str || '').match(/DM([01]):([A-Za-z0-9_-]+)/);
+      const match = String(str || '').match(/DM([01]):([A-Za-z0-9_\s-]+)/);
       if (match) {
         const ver = match[1];
-        const bytes = fromBase64Url(match[2]);
+        const token = match[2].replace(/\s+/g, '');
+        const bytes = fromBase64Url(token);
         if (ver === '1' && typeof DecompressionStream !== 'undefined') {
           const ds = new DecompressionStream('deflate-raw');
           const writer = ds.writable.getWriter();
@@ -1014,14 +1015,29 @@
     async function hostAcceptAnswer(slotIdx, answerText) {
       const slot = App.hostSlots.find(s => s.idx === slotIdx);
       if (!slot || !slot.pc) return showToast('먼저 초대 코드를 생성해주세요.', 'warn');
+      if (slot.status === 'connected' || slot.pc.signalingState === 'stable' || slot.connecting) {
+        return;
+      }
+      slot.connecting = true;
+      let data;
       try {
-        const data = await decodeSignal(answerText);
-        if (!data.sdp) throw new Error('Invalid');
+        data = await decodeSignal(answerText);
+        if (!data || !data.sdp) throw new Error('NO_SDP');
+      } catch (_) {
+        slot.connecting = false;
+        return showToast('코드를 해석할 수 없습니다. 응답 코드 전체가 복사되었는지 확인해주세요.', 'error');
+      }
+      if (data.sdp.type !== 'answer') {
+        slot.connecting = false;
+        return showToast('초대 코드(DM1)를 넣으셨습니다! 친구가 보낸 응답 코드를 넣어주세요.', 'warn');
+      }
+      try {
         slot.peerName = data.name || `친구 ${slotIdx}`;
         await slot.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
-        showToast('연결을 시도하는 중입니다...', 'info');
-      } catch (_) {
-        showToast('올바른 응답 코드가 아닙니다. 다시 확인해주세요.', 'error');
+        showToast('연결을 시도하는 중입니다... 잠시만 기다려주세요.', 'info');
+      } catch (err) {
+        slot.connecting = false;
+        showToast('연결 수락 실패: 이 슬롯의 초대 코드로 만든 응답 코드인지 확인해주세요.', 'error');
       }
     }
 
@@ -1134,12 +1150,19 @@
       showView('viewGuestLobby');
     }
 
+    let isGuestAnswering = false;
     async function guestCreateAnswer() {
+      if (isGuestAnswering) return;
       const raw = document.getElementById('inputGuestOffer').value.trim();
       if (!raw) return showToast('호스트의 초대 코드를 붙여넣어 주세요.', 'warn');
+      isGuestAnswering = true;
       try {
         const data = await decodeSignal(raw);
-        if (!data.sdp) throw new Error('Invalid');
+        if (!data || !data.sdp) throw new Error('Invalid');
+        if (data.sdp.type !== 'offer') {
+          isGuestAnswering = false;
+          return showToast('응답 코드가 아니라 호스트의 초대 코드를 붙여넣어 주세요.', 'warn');
+        }
         App.myId = data.slotId || 'p1';
 
         const pc = new RTCPeerConnection(RTC_CONFIG);
@@ -1177,6 +1200,8 @@
         copyText(answerCode, '응답 코드');
       } catch (_) {
         showToast('초대 코드를 해석할 수 없습니다. 전체가 복사되었는지 확인하세요.', 'error');
+      } finally {
+        isGuestAnswering = false;
       }
     }
 
