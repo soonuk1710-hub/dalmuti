@@ -185,7 +185,7 @@
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">특수 모드 &amp; 하우스 룰 설정</h3>
           <span class="text-[11px] text-slate-400">방장(또는 혼자 연습) 시작 시 적용</span>
         </div>
-        <div class="grid gap-3 md:grid-cols-3">
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#d6b278]/40">
             <input id="chkDalmutiCardRule" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#c49a5c]" />
             <span class="text-xs leading-snug text-slate-200">
@@ -205,6 +205,13 @@
             <span class="text-xs leading-snug text-slate-200">
               <strong class="block font-semibold text-[#b8d4c8]">👑 특수 승리 룰 (5종)</strong>
               <span class="mt-0.5 block text-[11px] text-slate-400">왕의 행차·올컬렉션·농노 대봉기·광대의 피날레·퍼펙트 독주를 활성화합니다.</span>
+            </span>
+          </label>
+          <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#cca0ab]/45">
+            <input id="chkChaosMode" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#a66877]" />
+            <span class="text-xs leading-snug text-slate-200">
+              <strong class="block font-semibold text-[#f2d4dc]">🌀 혼돈 모드 (Chaos)</strong>
+              <span class="mt-0.5 block text-[11px] text-slate-400">혼돈의 법칙 8종 + 돌발 이벤트 6종 + 혼돈 전용 증강 6종이 추가됩니다.</span>
             </span>
           </label>
         </div>
@@ -359,6 +366,8 @@
           <span id="badgeRound" class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">라운드 1</span>
           <span id="badgePhase" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">진행 중</span>
           <span id="badgeReverseRule" class="hidden rounded-lg border border-[#cca0ab]/50 bg-[#a66877]/25 px-2.5 py-1 text-xs font-bold text-[#f2d4dc]">🔄 역전 룰 (12 최강)</span>
+          <span id="badgeChaosRule" class="hidden rounded-lg border border-[#b397c2]/50 bg-[#8c6e9c]/25 px-2.5 py-1 text-xs font-bold text-[#e6d9ed]"></span>
+          <span id="badgeTurnTimer" class="hidden rounded-lg border border-rose-400/50 bg-rose-500/20 px-2.5 py-1 text-xs font-extrabold text-rose-200">⏱ 8s</span>
           <span id="textTurnBanner" class="text-xs font-medium text-slate-200 sm:text-sm"></span>
         </div>
         <div class="flex items-center gap-1.5">
@@ -669,7 +678,25 @@
       // Tier-up Mystery Augments (1 per tier)
       { id: 'm_silver', tier: 'silver', mystery: true, targetTier: 'gold',  name: '🎲 미스터리 뽑기 (골드 승급)', desc: '실버 대신 한 단계 높은 [골드] 증강 중 무작위 1개를 즉시 획득합니다!' },
       { id: 'm_gold',   tier: 'gold',   mystery: true, targetTier: 'prism', name: '🎲 미스터리 뽑기 (프리즘 승급)', desc: '골드 대신 한 단계 높은 [프리즘] 증강 중 무작위 1개를 즉시 획득합니다!' },
-      { id: 'm_prism',  tier: 'prism',  mystery: true, targetTier: 'prism', trimOne: true, name: '🎲 미스터리 뽑기 (프리즘+최약 제거)', desc: '[프리즘] 증강 중 무작위 1개를 즉시 획득하고 내 최약 카드 1장을 제거합니다!' }
+      { id: 'm_prism',  tier: 'prism',  mystery: true, targetTier: 'prism', trimOne: true, name: '🎲 미스터리 뽑기 (프리즘+최약 제거)', desc: '[프리즘] 증강 중 무작위 1개를 즉시 획득하고 내 최약 카드 1장을 제거합니다!' },
+      // Chaos-only Augments (6)
+      { id: 'a51', tier: 'gold',   chaosOnly: true, name: '💣 폭탄 배달 (1회)', desc: '내 차례에 발동하면 내 최약 카드 1장을 다음 사람 손패에 몰래 집어넣습니다!', active: true },
+      { id: 'a52', tier: 'prism',  chaosOnly: true, name: '🎰 전부 아니면 전무', desc: '시작 시 손패를 버리고 극단적 확률(1~5 또는 8~12 위주)의 새 패를 받습니다.' },
+      { id: 'a53', tier: 'prism',  chaosOnly: true, name: '🦠 연쇄 증식', desc: '3장 이상 묶어 내서 트릭을 따내면 다른 모든 플레이어에게 12(농노) 1장을 추가합니다.' },
+      { id: 'a54', tier: 'gold',   chaosOnly: true, name: '🎡 운명의 주사위', desc: '내 턴마다 20% 확률로 최약 카드가 1~3번으로 승격되거나 12(농노) 1장이 추가됩니다.' },
+      { id: 'a55', tier: 'silver', chaosOnly: true, name: '💨 대리 패스', desc: '내가 패스할 때 50% 확률로 바로 다음 사람도 함께 자동 패스시킵니다.' },
+      { id: 'a56', tier: 'gold',   chaosOnly: true, name: '🪞 저주 반사', desc: '혼돈 폭탄·연쇄 증식 등 카드 추가 페널티를 받으면 랜덤 상대에게 반사합니다.' }
+    ];
+
+    const CHAOS_LAWS = [
+      { id: 'c_mirror',            name: '거울의 왕국',   desc: '처음부터 12 최강 ↔ 1 최약 역전 룰로 진행합니다.' },
+      { id: 'c_jesters',           name: '광대 대방출',   desc: '덱에 어릿광대 2장이 추가(총 4장)되어 조커 난장판이 됩니다.' },
+      { id: 'c_tie',               name: '동률 전쟁',     desc: '모든 플레이어가 앞사람과 같은 숫자로 덮어쓸 수 있습니다.' },
+      { id: 'c_lawless',           name: '무법지대',      desc: '테이블 장수보다 ±1장 차이로도 카드를 낼 수 있습니다.' },
+      { id: 'c_zigzag',            name: '시계 역행',     desc: '매 트릭이 끝날 때마다 턴 진행 방향이 반대로 뒤집힙니다.' },
+      { id: 'c_dalmuti_stun',      name: '달무티의 위압', desc: '누군가 1(달무티)을 내면 다음 2명이 자동 패스됩니다.' },
+      { id: 'c_no_voluntary_pass', name: '강제 출격',     desc: '낼 수 있는 카드가 있다면 패스할 수 없습니다.' },
+      { id: 'c_speed',             name: '8초 스피드전',  desc: '모든 턴 제한시간 8초! 초과 시 자동 패스(선은 최약 투하)됩니다.' }
     ];
 
     function getAugById(id) { return AUGMENTS.find(a => a.id === id) || null; }
@@ -694,7 +721,8 @@
           mysteryIncluded = true;
           continue;
         }
-        const pool = AUGMENTS.filter(a => a.tier === tier && !a.mystery && !used.has(a.id));
+        const allowChaos = !!(App.game && App.game.chaosMode);
+        const pool = AUGMENTS.filter(a => a.tier === tier && !a.mystery && (!a.chaosOnly || allowChaos) && !used.has(a.id));
         if (pool.length === 0) continue;
         const choice = pool[Math.floor(Math.random() * pool.length)];
         used.add(choice.id);
@@ -818,6 +846,9 @@
       game: null,
       aiTimer: null,
       autoPassTimer: null,
+      speedTimer: null,
+      speedTick: null,
+      speedSecLeft: 0,
       hostSlots: [],
       guestPeer: { pc: null, dc: null, connected: false, roster: [] }
     };
@@ -1147,6 +1178,10 @@
     function cleanupConnections() {
       if (App.aiTimer) { clearTimeout(App.aiTimer); App.aiTimer = null; }
       if (App.autoPassTimer) { clearTimeout(App.autoPassTimer); App.autoPassTimer = null; }
+      if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
+      if (App.speedTick) { clearInterval(App.speedTick); App.speedTick = null; }
+      if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
+      if (App.speedTick) { clearInterval(App.speedTick); App.speedTick = null; }
       App.hostSlots.forEach(s => { if (s.pc) try { s.pc.close(); } catch (_) {} });
       App.hostSlots = [];
       if (App.guestPeer.pc) { try { App.guestPeer.pc.close(); } catch (_) {} }
@@ -1200,6 +1235,9 @@
         giveDalmutiCardToWinner: !!options.giveDalmutiCardToWinner,
         augmentMode: !!options.augmentMode,
         specialWinRule: options.specialWinRule !== undefined ? !!options.specialWinRule : true,
+        chaosMode: !!options.chaosMode,
+        chaosLaw: null,
+        tempReverseTrick: false,
         turnDir: 1,
         reverseRankOrder: false,
         players: playerDefs.map((p, idx) => ({
@@ -1237,9 +1275,20 @@
     function dealRound(isFirstRound) {
       const g = App.game;
       const deck = buildDeck();
+      if (g.chaosMode) {
+        g.chaosLaw = CHAOS_LAWS[Math.floor(Math.random() * CHAOS_LAWS.length)];
+        if (g.chaosLaw.id === 'c_jesters') {
+          deck.push({ id: 'c_ex1', rank: 13 }, { id: 'c_ex2', rank: 13 });
+          for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        }
+      } else {
+        g.chaosLaw = null;
+      }
       g.turnDir = 1;
-      g.reverseRankOrder = false;
+      g.reverseRankOrder = !!(g.chaosLaw && g.chaosLaw.id === 'c_mirror');
+      g.tempReverseTrick = false;
       g.specialWin = null;
+      if (g.chaosLaw) addLog(`🌀 [혼돈의 법칙 · ${g.chaosLaw.name}] ${g.chaosLaw.desc}`);
       App.inflateArmed = false;
       g.players.forEach(p => {
         p.hand = [];
@@ -1449,6 +1498,16 @@
           const removed = Math.min(2, Math.max(0, p.hand.length - 1));
           for (let k = 0; k < removed; k++) popWeakestNonJester(p.hand);
           if (removed) addLog(`[증강·가벼운 출발] ${p.name}님이 최약 카드 ${removed}장을 버리고 시작합니다!`);
+        } else if (id === 'a52') {
+          const cnt = p.hand.length;
+          const lucky = Math.random() < 0.5;
+          p.hand = [];
+          for (let k = 0; k < cnt; k++) {
+            const r = lucky ? (Math.floor(Math.random() * 5) + 1) : (Math.floor(Math.random() * 5) + 8);
+            p.hand.push({ id: `allin_${p.id}_${k}_${Date.now()}`, rank: r });
+          }
+          sortHand(p.hand);
+          addLog(`🎰 [혼돈·전부 아니면 전무] ${p.name}님이 손패를 통째로 새로 뽑았습니다! (${lucky ? '대박!' : '쪽박?!'})`);
         }
       });
     }
@@ -1737,10 +1796,13 @@
           (hasAug(player, 'a49') && (player.augUsesLeft || 0) > 0)
         );
         const kingMajesty = player && hasAug(player, 'a46') && effectiveRank === (rev ? 12 : 1) && cards.length === 1 && currentTrick.count === 2;
+        const isLawless = !!(g && g.chaosLaw && g.chaosLaw.id === 'c_lawless');
 
         if (cards.length !== currentTrick.count) {
           if (kingMajesty) {
             // valid via a46
+          } else if (isLawless && Math.abs(cards.length - currentTrick.count) === 1) {
+            // valid via c_lawless
           } else if (canSaveOne && currentTrick.count >= 2 && cards.length === currentTrick.count - 1) {
             usedOneTime = true;
           } else {
@@ -1748,12 +1810,12 @@
           }
         }
 
-        // Rank check: a24 동률 허용, a15 막타 동률, a30 거울 방어, a9 동률 덮기(1회)
-        const allowTiePermanent = player && (
+        // Rank check: a24 동률 허용, c_tie 동률 전쟁, a15 막타 동률, a30 거울 방어, a9 동률 덮기(1회)
+        const allowTiePermanent = (g && g.chaosLaw && g.chaosLaw.id === 'c_tie') || (player && (
           hasAug(player, 'a24') ||
           (hasAug(player, 'a15') && player.hand.length <= 2) ||
           (hasAug(player, 'a30') && currentTrick.usedJester && !cards.some(c => c.rank === 13))
-        );
+        ));
         const allowTieOnce = player && hasAug(player, 'a9') && !player.augUsed;
         const minGap = currentTrick.minRankGap || 1;
 
@@ -1802,7 +1864,10 @@
       const needCounts = [currentTrick.count];
       const g = App.game;
       const totalP = g ? g.players.length : 6;
-      if (currentTrick.count >= 2 && ((hasAug(player, 'a21') && !player.augUsed) || (hasAug(player, 'a49') && (player.augUsesLeft || 0) > 0))) {
+      if (g && g.chaosLaw && g.chaosLaw.id === 'c_lawless') {
+        if (currentTrick.count >= 2) needCounts.push(currentTrick.count - 1);
+        needCounts.push(currentTrick.count + 1);
+      } else if (currentTrick.count >= 2 && ((hasAug(player, 'a21') && !player.augUsed) || (hasAug(player, 'a49') && (player.augUsesLeft || 0) > 0))) {
         needCounts.push(currentTrick.count - 1);
       }
 
@@ -1912,14 +1977,17 @@
       addLog(`${player.name}: ${rankLabel} × ${declaredCount}장`);
       SoundFX.card();
 
-      // Auto-skip next player for a16 (침묵의 1턴) or a29 (물량 압도)
-      let autoSkipNext = false;
-      if (isLead && hasAug(player, 'a16') && !player.augUsed) {
+      // Auto-skip next player(s) for a16, a29, or c_dalmuti_stun
+      let autoSkipCount = 0;
+      if (g.chaosLaw && g.chaosLaw.id === 'c_dalmuti_stun' && evalRes.rank === 1) {
+        autoSkipCount = 2;
+        addLog(`🌀 [혼돈·달무티의 위압] 1(달무티) 투하로 다음 2명이 자동 패스됩니다!`);
+      } else if (isLead && hasAug(player, 'a16') && !player.augUsed) {
         player.augUsed = true;
-        autoSkipNext = true;
+        autoSkipCount = 1;
         addLog(`[증강·침묵의 1턴] 바로 다음 플레이어는 자동 패스됩니다!`);
       } else if (cards.length >= 4 && hasAug(player, 'a29')) {
-        autoSkipNext = true;
+        autoSkipCount = 1;
         addLog(`[증강·물량 압도] 4장 이상 투하로 바로 다음 플레이어는 자동 패스됩니다!`);
       }
 
@@ -1944,7 +2012,7 @@
         return;
       }
 
-      advanceTurn(autoSkipNext);
+      advanceTurn(autoSkipCount);
     }
 
     function executePass(playerId) {
@@ -1960,7 +2028,12 @@
       if (!g.trick.firstPasserId) g.trick.firstPasserId = player.id;
       addLog(`${player.name}: 패스`);
       SoundFX.pass();
-      advanceTurn(false);
+      let extraSkip = 0;
+      if (hasAug(player, 'a55') && Math.random() < 0.5) {
+        extraSkip = 1;
+        addLog(`💨 [증강·대리 패스] ${player.name}님이 다음 사람까지 함께 패스시켰습니다!`);
+      }
+      advanceTurn(extraSkip);
     }
 
     function useActiveAugment(playerId, action) {
@@ -2007,7 +2080,53 @@
         addLog(`🔄 [증강·역전 선포] ${player.name}님이 숫자 강약을 뒤집었습니다! (${g.reverseRankOrder ? '12 최강!' : '1 최강!'})`);
         SoundFX.rev();
         syncAndRender();
+      } else if (action === 'a51' && hasAug(player, 'a51') && player.hand.length > 1) {
+        const bomb = popWeakestNonJester(player.hand);
+        const dir = g.turnDir || 1;
+        const n = g.players.length;
+        let target = null;
+        for (let s = 1; s < n; s++) {
+          const cand = g.players[((pIdx + s * dir) % n + n) % n];
+          if (cand.hand.length > 0) { target = cand; break; }
+        }
+        if (target && bomb) {
+          if (hasAug(target, 'a56')) {
+            const others = g.players.filter(o => o.id !== target.id && o.hand.length > 0);
+            const bounce = others[Math.floor(Math.random() * others.length)] || player;
+            bounce.hand.push(bomb); sortHand(bounce.hand);
+            addLog(`🪞 [저주 반사!] ${target.name}님이 ${player.name}님의 폭탄을 ${bounce.name}님에게 반사했습니다!`);
+          } else {
+            target.hand.push(bomb); sortHand(target.hand);
+            addLog(`💣 [폭탄 배달] ${player.name}님이 최약 카드 1장을 ${target.name}님 패에 몰래 넣었습니다!`);
+          }
+          player.augUsed = true;
+          syncAndRender();
+        }
       } else if (action === 'a43' && hasAug(player, 'a43') && g.trick) {
+        // a53 연쇄 증식
+        if (wonTrick && winner && hasAug(winner, 'a53') && wonTrick.cards && wonTrick.cards.length >= 3) {
+          g.players.forEach(o => {
+            if (o.id !== winner.id && o.hand.length > 0) {
+              const target = hasAug(o, 'a56') ? winner : o;
+              target.hand.push({ id: `prolif_${Date.now()}_${Math.random()}`, rank: 12 });
+              sortHand(target.hand);
+            }
+          });
+          addLog(`🦠 [연쇄 증식] ${winner.name}님의 3장 이상 승리로 상대들에게 12(농노) 1장씩 추가!`);
+        }
+
+        if (g.tempReverseTrick) {
+          g.reverseRankOrder = !g.reverseRankOrder;
+          g.tempReverseTrick = false;
+        }
+        if (g.chaosLaw && g.chaosLaw.id === 'c_zigzag') {
+          g.turnDir = -g.turnDir;
+          addLog(`🌀 [혼돈·시계 역행] 턴 진행 방향이 반대로 뒤집혔습니다!`);
+        }
+        if (g.chaosMode && Math.random() < 0.28) {
+          triggerChaosEvent();
+        }
+
         g.trick = null;
         g.players.forEach(p => { p.passed = false; p.passedCurrentBeat = false; });
         g.lastPlayedIndex = pIdx;
@@ -2018,19 +2137,94 @@
       }
     }
 
-    function advanceTurn(autoSkipNext = false) {
+    function triggerChaosEvent() {
+      const g = App.game;
+      if (!g.chaosMode) return;
+      const active = g.players.filter(p => p.hand.length > 0);
+      if (active.length < 2) return;
+      const ev = Math.floor(Math.random() * 6);
+      if (ev === 0) {
+        // 폭탄 돌리기: pass weakest card clockwise
+        const bombs = active.map(p => popWeakestNonJester(p.hand));
+        active.forEach((p, i) => {
+          const recv = active[(i + 1) % active.length];
+          if (bombs[i]) { recv.hand.push(bombs[i]); sortHand(recv.hand); }
+        });
+        addLog(`🌀 [혼돈 이벤트 · 폭탄 돌리기] 모두가 가장 약한 카드 1장씩을 다음 사람에게 넘겼습니다!`);
+        showToast('🌀 폭탄 돌리기 발동!', 'warn');
+      } else if (ev === 1 && active.length >= 2) {
+        // 랜덤 스왑
+        const p1 = active[Math.floor(Math.random() * active.length)];
+        const others = active.filter(p => p.id !== p1.id);
+        const p2 = others[Math.floor(Math.random() * others.length)];
+        const cnt = Math.min(2, p1.hand.length, p2.hand.length);
+        for (let k = 0; k < cnt; k++) {
+          const c1 = p1.hand.splice(Math.floor(Math.random() * p1.hand.length), 1)[0];
+          const c2 = p2.hand.splice(Math.floor(Math.random() * p2.hand.length), 1)[0];
+          p1.hand.push(c2); p2.hand.push(c1);
+        }
+        sortHand(p1.hand); sortHand(p2.hand);
+        addLog(`🌀 [혼돈 이벤트 · 랜덤 스왑] ${p1.name} ↔ ${p2.name} 카드 ${cnt}장 강제 교환!`);
+        showToast(`🌀 ${p1.name} ↔ ${p2.name} 패 교환!`, 'warn');
+      } else if (ev === 2) {
+        // 집단 변이
+        const targetRank = Math.floor(Math.random() * 10) + 2;
+        const toJester = Math.random() < 0.45;
+        const newRank = toJester ? 13 : 12;
+        active.forEach(p => {
+          p.hand.forEach(c => { if (c.rank === targetRank) c.rank = newRank; });
+          sortHand(p.hand);
+        });
+        addLog(`🌀 [혼돈 이벤트 · 집단 변이] 모든 ${targetRank}번 카드가 ${toJester ? '어릿광대' : '12(농노)'}로 변신했습니다!`);
+        showToast(`🌀 모든 ${targetRank}번 카드가 변이되었습니다!`, 'warn');
+      } else if (ev === 3) {
+        // 기습 역전 (1트릭)
+        g.reverseRankOrder = !g.reverseRankOrder;
+        g.tempReverseTrick = true;
+        addLog(`🌀 [혼돈 이벤트 · 기습 역전] 다음 1트릭 동안 숫자 강약이 반대로 적용됩니다!`);
+        showToast('🌀 다음 1트릭 기습 역전!', 'warn');
+      } else if (ev === 4) {
+        // 언더독의 반격
+        const maxCards = Math.max(...active.map(p => p.hand.length));
+        const underdog = active.find(p => p.hand.length === maxCards);
+        if (underdog) {
+          g.forcedNextLeadId = underdog.id;
+          addLog(`🌀 [혼돈 이벤트 · 언더독의 반격] 패가 가장 많은 ${underdog.name}님이 다음 선을 강탈합니다!`);
+          showToast(`🌀 ${underdog.name}님이 선을 강탈했습니다!`, 'warn');
+        }
+      } else if (ev === 5) {
+        // 싱글 소멸
+        let lost = 0;
+        active.forEach(p => {
+          if (p.hand.length <= 1) return;
+          const singles = p.hand.filter(c => p.hand.filter(x => x.rank === c.rank).length === 1);
+          if (singles.length) {
+            const rm = singles[Math.floor(Math.random() * singles.length)];
+            p.hand.splice(p.hand.indexOf(rm), 1);
+            lost++;
+          }
+        });
+        if (lost) {
+          addLog(`🌀 [혼돈 이벤트 · 싱글 소멸] 보유 중인 싱글 카드 1장씩이 증발했습니다!`);
+          showToast('🌀 싱글 카드 1장씩 소멸!', 'warn');
+        }
+      }
+    }
+
+    function advanceTurn(autoSkipCount = 0) {
       const g = App.game;
       const n = g.players.length;
       const dir = g.turnDir || 1;
       const stepIdx = (base, step) => ((base + step * dir) % n + n) % n;
 
-      if (autoSkipNext) {
-        for (let step = 1; step <= n; step++) {
+      if (autoSkipCount > 0) {
+        let skipped = 0;
+        for (let step = 1; step <= n && skipped < autoSkipCount; step++) {
           const cand = stepIdx(g.turnIndex, step);
           if (cand !== g.lastPlayedIndex && g.players[cand].hand.length > 0 && !g.players[cand].passedCurrentBeat) {
             g.players[cand].passed = true;
             g.players[cand].passedCurrentBeat = true;
-            break;
+            skipped++;
           }
         }
       }
@@ -2089,6 +2283,11 @@
               }
             }
           }
+        }
+        if (g.forcedNextLeadId) {
+          const fIdx = g.players.findIndex(p => p.id === g.forcedNextLeadId && p.hand.length > 0);
+          if (fIdx >= 0) nextLead = fIdx;
+          g.forcedNextLeadId = null;
         }
         g.turnIndex = nextLead;
         addLog(`✨ ${g.players[nextLead].name}님이 트릭을 가져가 새 선을 잡았습니다!`);
@@ -2160,9 +2359,42 @@
 
       if (g.phase === 'playing') {
         const curr = g.players[g.turnIndex];
+        // a54 운명의 주사위
+        if (curr && hasAug(curr, 'a54') && curr.hand.length > 0 && Math.random() < 0.2) {
+          if (Math.random() < 0.5) {
+            const c = popWeakestNonJester(curr.hand);
+            if (c) { c.rank = Math.floor(Math.random() * 3) + 1; curr.hand.push(c); sortHand(curr.hand); }
+            addLog(`🎡 [운명의 주사위] ${curr.name}님의 최약 카드가 ${c ? c.rank : ''}번으로 승격!`);
+          } else {
+            curr.hand.push({ id: `roulette_${Date.now()}`, rank: 12 });
+            sortHand(curr.hand);
+            addLog(`🎡 [운명의 주사위] ${curr.name}님에게 12(농노) 1장이 추가되었습니다!`);
+          }
+          syncAndRender();
+        }
         if (curr && curr.isBot) {
           App.aiTimer = setTimeout(() => runAiTurn(curr), 750);
-        } else if (curr && !curr.isBot && curr.autoPass !== false && g.trick && !canPlayerPlay(curr, g.trick)) {
+        } else if (curr && !curr.isBot && g.chaosLaw && g.chaosLaw.id === 'c_speed') {
+          App.speedSecLeft = 8;
+          const timerEl = document.getElementById('badgeTurnTimer');
+          if (timerEl) { timerEl.textContent = '⏱ 8s'; timerEl.classList.remove('hidden'); }
+          App.speedTick = setInterval(() => {
+            App.speedSecLeft = Math.max(0, App.speedSecLeft - 1);
+            const el = document.getElementById('badgeTurnTimer');
+            if (el) el.textContent = `⏱ ${App.speedSecLeft}s`;
+          }, 1000);
+          App.speedTimer = setTimeout(() => {
+            if (!App.game || App.game.phase !== 'playing') return;
+            if (App.game.players[App.game.turnIndex]?.id !== curr.id) return;
+            if (g.trick) {
+              executePass(curr.id);
+            } else if (curr.hand.length > 0) {
+              const c = curr.hand[curr.hand.length - 1];
+              executePlay(curr.id, [c.id]);
+            }
+          }, 8000);
+        }
+        if (curr && !curr.isBot && curr.autoPass !== false && g.trick && !canPlayerPlay(curr, g.trick)) {
           App.autoPassTimer = setTimeout(() => {
             if (!App.game || App.game.phase !== 'playing') return;
             if (App.game.players[App.game.turnIndex]?.id !== curr.id) return;
@@ -2234,6 +2466,8 @@
         taxPending: g.taxPending,
         logs: g.logs,
         augmentMode: g.augmentMode,
+        chaosMode: g.chaosMode,
+        chaosLaw: g.chaosLaw,
         turnDir: g.turnDir,
         reverseRankOrder: g.reverseRankOrder,
         specialWin: g.specialWin,
@@ -2379,6 +2613,17 @@
       const phaseNames = { augment: '증강 선택', playing: '트릭 진행 중', revolution: '혁명 결정', taxation: '세금 교환', round_over: '라운드 종료' };
       document.getElementById('badgePhase').textContent = phaseNames[g.phase] || g.phase;
       document.getElementById('badgeReverseRule').classList.toggle('hidden', !g.reverseRankOrder);
+      const chaosBadge = document.getElementById('badgeChaosRule');
+      if (g.chaosLaw) {
+        chaosBadge.textContent = `🌀 ${g.chaosLaw.name}`;
+        chaosBadge.title = g.chaosLaw.desc;
+        chaosBadge.classList.remove('hidden');
+      } else {
+        chaosBadge.classList.add('hidden');
+      }
+      if (!g.chaosLaw || g.chaosLaw.id !== 'c_speed' || g.phase !== 'playing') {
+        document.getElementById('badgeTurnTimer').classList.add('hidden');
+      }
 
       const netLabel = App.mode === 'solo' ? '로컬 AI 모드' : (App.mode === 'host' ? 'P2P 호스트 (디스코드)' : 'P2P 게스트 (디스코드)');
       document.getElementById('netStatusPill').textContent = netLabel;
@@ -2552,7 +2797,8 @@
         const sumEl = document.getElementById('selectionSummary');
 
         btnPlay.disabled = !(isMyTurn && evalRes.valid);
-        btnPass.disabled = !(isMyTurn && g.trick !== null);
+        const forcePlay = !!(g.chaosLaw && g.chaosLaw.id === 'c_no_voluntary_pass' && myPlayer && canPlayerPlay(myPlayer, g.trick));
+        btnPass.disabled = !(isMyTurn && g.trick !== null && !forcePlay);
         btnClear.disabled = App.selectedCardIds.size === 0;
 
         if (selectedCards.length > 0) {
@@ -2619,6 +2865,13 @@
             b.className = 'rounded-lg bg-[#638b7a] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#729c8a]';
             b.textContent = '🔄 턴 방향 반전';
             b.onclick = () => triggerActiveAug('a25');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a51') && myPlayer.hand.length > 1) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#a66877] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#b87787]';
+            b.textContent = '💣 폭탄 배달';
+            b.onclick = () => triggerActiveAug('a51');
             actBox.appendChild(b);
           }
           if (hasAug(myPlayer, 'a43') && g.trick) {
@@ -2818,12 +3071,13 @@
         const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
         const augmentMode = document.getElementById('chkAugmentMode').checked;
         const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
+        const chaosMode = document.getElementById('chkChaosMode').checked;
         const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled }];
         for (let i = 1; i < total; i++) defs.push({ id: `p${i}`, name: `AI 봇 ${i}`, isBot: true });
         App.mode = 'solo';
         App.myId = 'p0';
         showView('viewGame');
-        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule });
+        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
       });
 
       document.getElementById('btnCreateHostRoom').addEventListener('click', () => {
@@ -2836,12 +3090,13 @@
         const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
         const augmentMode = document.getElementById('chkAugmentMode').checked;
         const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
+        const chaosMode = document.getElementById('chkChaosMode').checked;
         const defs = [
           { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled },
           ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false }))
         ];
         showView('viewGame');
-        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule });
+        startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
       });
 
       document.getElementById('btnOpenJoin').addEventListener('click', () => {
