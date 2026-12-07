@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>달무티 온라인</title>
+  <title>달무티 온라인 — 디스코드 멀티플레이 카드 게임</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -101,8 +101,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-400">줴줴이야</p>
-        </div>
+          <p id="headerSubtitle" class="text-[11px] text-slate-400">줴줴이야
       </div>
       <div class="flex items-center gap-2">
         <button id="btnAutoPass" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-3 py-1.5 text-xs font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
@@ -576,62 +575,62 @@
 
     const AUGMENTS = [
       // Silver (20)
-      { id: 'a1',  tier: 'silver', name: '첩보원', desc: '라운드 시작 시 랜덤 상대 1명의 가장 강한 카드 1장을 확인합니다.' },
-      { id: 'a2',  tier: 'silver', name: '어릿광대 탐지', desc: '이번 라운드 어릿광대 2장을 누가 들고 있는지 나만 확인합니다.' },
+      { id: 'a1',  tier: 'silver', name: '첩보원', desc: '시작 시 랜덤 상대 1명의 가장 강한 카드 1장을 확인합니다.' },
+      { id: 'a2',  tier: 'silver', name: '어릿광대 탐지', desc: '어릿광대 2장을 누가 들고 있는지 나만 확인합니다.' },
       { id: 'a3',  tier: 'silver', name: '왕의 행방', desc: '1(달무티) 카드를 누가 들고 있는지 나만 확인합니다.' },
       { id: 'a4',  tier: 'silver', name: '눈치 빠른 패스', desc: '트릭에서 가장 먼저 패스하면 트릭 승자의 랜덤 카드 1장을 엿봅니다.' },
-      { id: 'a5',  tier: 'silver', name: '싱글 교환', desc: '라운드 시작 시 내 싱글 카드 1장을 랜덤 상대의 싱글 카드 1장과 바꿉니다.' },
-      { id: 'a6',  tier: 'silver', name: '짝 맞추기', desc: '라운드 시작 시 내 최약 카드 1장을 빼고 보유한 숫자 중 1장을 복제합니다.' },
-      { id: 'a7',  tier: 'silver', name: '단독 광대 보정', desc: '어릿광대를 혼자 낼 때 13이 아닌 10(양치기) 급으로 냅니다.' },
-      { id: 'a8',  tier: 'silver', name: '패스 번복 (1회)', desc: '이번 라운드 1번, 이미 패스한 트릭에 다시 끼어들어 카드를 낼 수 있습니다.' },
-      { id: 'a9',  tier: 'silver', name: '동률 덮기 (1회)', desc: '이번 라운드 1번, 앞사람과 같은 숫자를 같은 장수로 덮어쓸 수 있습니다.' },
-      { id: 'a10', tier: 'silver', name: '세금 감면', desc: '이번 라운드에 농노가 되어도 다음 라운드 세금을 1장만 바칩니다.' },
-      { id: 'a11', tier: 'silver', name: '차선 납세', desc: '세금을 바칠 때 가장 강한 카드 대신 2번째로 강한 카드부터 바칩니다.' },
-      { id: 'a12', tier: 'silver', name: '가보 은닉', desc: '세금을 바칠 때 내 최상위 카드 1장을 세금 대상에서 보호합니다.' },
-      { id: 'a13', tier: 'silver', name: '농노 총동원', desc: '12(농노)를 4장 이상 낼 때 손패의 남은 12(농노)를 전부 함께 털어냅니다.' },
-      { id: 'a14', tier: 'silver', name: '광부의 단결', desc: '11(광부)을 3장 이상 묶어 낼 때 10(양치기) 급으로 냅니다.' },
-      { id: 'a15', tier: 'silver', name: '양치기의 호루라기', desc: '10(양치기)을 3장 이상 묶어 낼 때 9(요리사) 급으로 냅니다.' },
-      { id: 'a16', tier: 'silver', name: '평민 보호', desc: '내가 선으로 9~12번 카드를 낼 때, 그 트릭에서는 아무도 1(달무티)을 낼 수 없습니다.' },
-      { id: 'a17', tier: 'silver', name: '막타 동률', desc: '내 손패가 2장 이하일 때는 앞사람과 같은 숫자로도 덮어쓸 수 있습니다.' },
-      { id: 'a18', tier: 'silver', name: '소작농의 특혜 (1회)', desc: '소작농·농노일 때 1번, 테이블보다 1장 적게 내고도 방어할 수 있습니다.' },
-      { id: 'a19', tier: 'silver', name: '침묵의 1턴 (1회)', desc: '내가 선으로 카드를 낼 때 바로 다음 사람 1명은 그 트릭에서 자동 패스됩니다.' },
-      { id: 'a20', tier: 'silver', name: '광대 거래 (1회)', desc: '내 차례에 어릿광대를 들고 있다면 랜덤 상대의 최강 카드 1장과 강제 교환합니다.', active: true },
+      { id: 'a5',  tier: 'silver', name: '싱글 교환', desc: '시작 시 내 싱글 카드 1장을 랜덤 상대의 싱글 카드 1장과 바꿉니다.' },
+      { id: 'a6',  tier: 'silver', name: '짝 맞추기', desc: '시작 시 내 최약 카드 1장을 빼고 보유한 숫자 중 1장을 복제합니다.' },
+      { id: 'a7',  tier: 'silver', name: '단독 광대 보정', desc: '어릿광대를 혼자 낼 때 13 대신 10(양치기) 급으로 냅니다.' },
+      { id: 'a8',  tier: 'silver', name: '패스 번복 (1회)', desc: '패스한 트릭에 새 카드가 나오면 1회 다시 끼어들 수 있습니다.' },
+      { id: 'a9',  tier: 'silver', name: '동률 덮기 (1회)', desc: '1회 한정 앞사람과 같은 숫자를 같은 장수로 덮어쓸 수 있습니다.' },
+      { id: 'a10', tier: 'silver', name: '농노 총동원', desc: '12(농노)를 4장 이상 낼 때 손패의 남은 12(농노)를 전부 함께 털어냅니다.' },
+      { id: 'a11', tier: 'silver', name: '광부의 단결', desc: '11(광부)을 3장 이상 묶어 낼 때 10(양치기) 급으로 냅니다.' },
+      { id: 'a12', tier: 'silver', name: '양치기의 호루라기', desc: '10(양치기)을 3장 이상 묶어 낼 때 9(요리사) 급으로 냅니다.' },
+      { id: 'a13', tier: 'silver', name: '요리사의 칼질', desc: '9(요리사)를 3장 이상 묶어 낼 때 8(석공) 급으로 냅니다.' },
+      { id: 'a14', tier: 'silver', name: '평민 보호', desc: '선으로 9~12번 카드를 낼 때, 그 트릭에서는 아무도 1(달무티)을 낼 수 없습니다.' },
+      { id: 'a15', tier: 'silver', name: '막타 동률', desc: '내 손패가 2장 이하일 때는 앞사람과 같은 숫자로도 덮어쓸 수 있습니다.' },
+      { id: 'a16', tier: 'silver', name: '침묵의 1턴 (1회)', desc: '내가 선으로 카드를 낼 때 바로 다음 사람 1명은 그 트릭에서 자동 패스됩니다.' },
+      { id: 'a17', tier: 'silver', name: '광대 거래 (1회)', desc: '내 차례에 어릿광대를 들고 있다면 랜덤 상대의 최강 카드 1장과 강제 교환합니다.', active: true },
+      { id: 'a18', tier: 'silver', name: '카드 1장 교체 (1회)', desc: '내 차례에 내 가장 약한 카드 1장을 랜덤 상대의 랜덤 카드 1장과 맞바꿉니다.', active: true },
+      { id: 'a19', tier: 'silver', name: '초반 기세', desc: '이번 판 내 첫 번째 카드 투하에 한해 실제보다 1단계 강하게 취급됩니다.' },
+      { id: 'a20', tier: 'silver', name: '재봉사의 수선', desc: '시작 시 내 7~8번 싱글 카드 1장을 랜덤 상대의 카드 1장과 맞바꿉니다.' },
       // Gold (18)
-      { id: 'a21', tier: 'gold', name: '장수 절약 (1회)', desc: '이번 라운드 1번, 테이블 장수보다 1장 적게 내고도 방어할 수 있습니다.' },
+      { id: 'a21', tier: 'gold', name: '장수 절약 (1회)', desc: '1회 한정 테이블 장수보다 1장 적게 내고도 방어할 수 있습니다.' },
       { id: 'a22', tier: 'gold', name: '장수 뻥튀기 (1회)', desc: '선을 잡았을 때 활성화하면 실제 낸 장수보다 +1장 더 낸 것으로 선언합니다.', active: true },
-      { id: 'a23', tier: 'gold', name: '불굴의 의지', desc: '이번 라운드 내내 한 트릭에서 패스한 뒤에도 다시 끼어들어 카드를 낼 수 있습니다.' },
-      { id: 'a24', tier: 'gold', name: '동률 허용', desc: '이번 라운드 내내 앞사람과 같은 숫자를 같은 장수로 내도 덮어쓸 수 있습니다.' },
-      { id: 'a25', tier: 'gold', name: '턴 방향 반전 (1회)', desc: '내 차례에 선을 잡았을 때 이번 라운드 턴 진행 방향을 반대로 뒤집습니다.', active: true },
-      { id: 'a26', tier: 'gold', name: '작은 혁명', desc: '어릿광대를 1장만 들고 있어도 라운드 시작 시 세금 면제(혁명)를 선언할 수 있습니다.' },
-      { id: 'a27', tier: 'gold', name: '폭군의 징수', desc: '위대한 달무티·총리대신일 때 세금을 1장 더 교환합니다 (3장 / 2장).' },
-      { id: 'a28', tier: 'gold', name: '탈세', desc: '농노·소작농일 때 세금을 최강 카드 대신 내 가장 약한 카드로 바칩니다.' },
-      { id: 'a29', tier: 'gold', name: '세금 반송', desc: '세금을 돌려받은 직후 내 최약 카드 1장을 랜덤 상대의 카드 1장과 맞바꿉니다.' },
-      { id: 'a30', tier: 'gold', name: '싱글 묶어 털기 (1회)', desc: '선을 잡았을 때 서로 다른 숫자 2장을 묶어 냅니다 (더 강한 숫자 기준 2장).' },
-      { id: 'a31', tier: 'gold', name: '어릿광대 마스터', desc: '어릿광대를 혼자 낼 때 13이 아닌 6(기사) 급으로 취급합니다.' },
-      { id: 'a32', tier: 'gold', name: '어릿광대 회수 (1회)', desc: '어릿광대를 섞어 내서 트릭을 따내면 사용한 어릿광대 1장을 손패로 회수합니다.' },
-      { id: 'a33', tier: 'gold', name: '물량 압도', desc: '카드를 4장 이상 한 번에 내면 바로 다음 사람은 그 트릭에서 자동 패스됩니다.' },
-      { id: 'a34', tier: 'gold', name: '거울 방어', desc: '앞사람이 어릿광대를 섞어 냈다면, 나는 어릿광대 없이 같은 숫자로 덮어쓸 수 있습니다.' },
-      { id: 'a35', tier: 'gold', name: '최후의 1장', desc: '내 손패가 정확히 1장 남았을 때 1장 트릭에서 1(달무티) 취급을 받습니다.' },
-      { id: 'a36', tier: 'gold', name: '선 승계', desc: '다른 사람이 트릭을 따내고 탈출하면 다음 순서 대신 내가 새 선을 잡습니다.' },
-      { id: 'a37', tier: 'gold', name: '안전한 선공 (1회)', desc: '트릭을 따내 새 선으로 낸 카드는 2단계 이상 강한 카드로만 막을 수 있습니다.' },
-      { id: 'a38', tier: 'gold', name: '하층민 교체', desc: '라운드 시작 시 내 11~12번 카드 최대 2장을 랜덤 상대와 1:1 교환합니다.' },
+      { id: 'a23', tier: 'gold', name: '불굴의 의지', desc: '이번 판 내내 패스한 트릭에도 새 카드가 나오면 다시 끼어들 수 있습니다.' },
+      { id: 'a24', tier: 'gold', name: '동률 허용', desc: '이번 판 내내 앞사람과 같은 숫자를 같은 장수로 내도 덮어쓸 수 있습니다.' },
+      { id: 'a25', tier: 'gold', name: '턴 방향 반전 (1회)', desc: '선을 잡았을 때 턴 진행 방향을 반대로 뒤집습니다.', active: true },
+      { id: 'a26', tier: 'gold', name: '싱글 묶어 털기 (1회)', desc: '선을 잡았을 때 서로 다른 숫자 2장을 묶어 냅니다 (더 강한 숫자 기준 2장).' },
+      { id: 'a27', tier: 'gold', name: '어릿광대 마스터', desc: '어릿광대를 혼자 낼 때 13 대신 6(기사) 급으로 취급합니다.' },
+      { id: 'a28', tier: 'gold', name: '어릿광대 회수 (1회)', desc: '어릿광대를 섞어 내서 트릭을 따내면 사용한 어릿광대 1장을 손패로 회수합니다.' },
+      { id: 'a29', tier: 'gold', name: '물량 압도', desc: '카드를 4장 이상 한 번에 내면 바로 다음 사람은 그 트릭에서 자동 패스됩니다.' },
+      { id: 'a30', tier: 'gold', name: '거울 방어', desc: '앞사람이 어릿광대를 섞어 냈다면 나는 어릿광대 없이 같은 숫자로 덮어쓸 수 있습니다.' },
+      { id: 'a31', tier: 'gold', name: '최후의 1장', desc: '내 손패가 정확히 1장 남았을 때 1장 트릭에서 최강 카드로 취급됩니다.' },
+      { id: 'a32', tier: 'gold', name: '선 승계', desc: '다른 사람이 트릭을 따내고 탈출하면 다음 순서 대신 내가 새 선을 잡습니다.' },
+      { id: 'a33', tier: 'gold', name: '안전한 선공 (1회)', desc: '선으로 낸 카드는 2단계 이상 강한 카드로만 막을 수 있습니다.' },
+      { id: 'a34', tier: 'gold', name: '하층민 교체', desc: '시작 시 내 11~12번 카드 최대 2장을 랜덤 상대와 1:1 교환합니다.' },
+      { id: 'a35', tier: 'gold', name: '추격자의 힘', desc: '내 남은 카드가 전체 최다일 때 내 모든 카드가 1단계 강하게 취급됩니다.' },
+      { id: 'a36', tier: 'gold', name: '마지막 스퍼트', desc: '내 남은 카드가 3장 이하일 때 내 모든 카드가 1단계 강하게 취급됩니다.' },
+      { id: 'a37', tier: 'gold', name: '짝수 시너지', desc: '짝수 카드(2·4·6·8·10·12)를 2장 이상 묶어 낼 때 1단계 강하게 취급됩니다.' },
+      { id: 'a38', tier: 'gold', name: '홀수 시너지', desc: '홀수 카드(3·5·7·9·11)를 2장 이상 묶어 낼 때 1단계 강하게 취급됩니다.' },
       // Prism (12)
-      { id: 'a39', tier: 'prism', name: '달무티 암살', desc: '이번 라운드 동안 12(농노) 1장으로 오직 1(달무티) 1장 트릭을 덮어쓸 수 있습니다.' },
-      { id: 'a40', tier: 'prism', name: '대혁명의 불씨', desc: '내가 농노라면 어릿광대 1장만으로 라운드 시작 시 대혁명을 선언할 수 있습니다.' },
-      { id: 'a41', tier: 'prism', name: '왕좌의 공물', desc: '라운드 시작 시 위대한 달무티의 최강 카드 1장과 내 최약 카드 1장을 강제 교환합니다.' },
+      { id: 'a39', tier: 'prism', name: '달무티 암살', desc: '12(농노) 1장으로 1(달무티) 1장 트릭을 덮어쓸 수 있습니다 (역전 시 반대).' },
+      { id: 'a40', tier: 'prism', name: '역전 선포 (1회)', desc: '선을 잡았을 때 발동하면 즉시 1→12 숫자 역전 룰을 적용합니다!', active: true },
+      { id: 'a41', tier: 'prism', name: '최강자 저격', desc: '시작 시 1(달무티) 보유자의 최강 카드 1장과 내 최약 카드 1장을 교환합니다.' },
       { id: 'a42', tier: 'prism', name: '만능 농노', desc: '내 손패의 12(농노) 최대 2장이 다른 카드와 섞을 때 어릿광대(조커) 역할을 합니다.' },
       { id: 'a43', tier: 'prism', name: '강제 컷 (1회)', desc: '내 차례일 때 원하면 진행 중인 트릭을 즉시 종료하고 내가 새 선을 잡습니다.', active: true },
-      { id: 'a44', tier: 'prism', name: '달무티의 칙령', desc: '계급과 상관없이 이번 라운드 첫 선 플레이어를 무조건 내가 가져갑니다.' },
-      { id: 'a45', tier: 'prism', name: '패 바꿔치기', desc: '라운드 시작 시 최상위 상대 1명과 내 최약 카드 2장 ↔ 상대 랜덤 2장을 맞바꿉니다.' },
+      { id: 'a44', tier: 'prism', name: '첫 선 강탈', desc: '이번 판 첫 번째 선 플레이어를 무조건 내가 가져갑니다.' },
+      { id: 'a45', tier: 'prism', name: '패 바꿔치기', desc: '시작 시 랜덤 상대 1명과 내 최약 카드 2장 ↔ 상대 랜덤 2장을 맞바꿉니다.' },
       { id: 'a46', tier: 'prism', name: '왕의 위엄', desc: '1(달무티) 단 1장으로 테이블에 깔린 2장짜리 트릭까지 단독 방어할 수 있습니다.' },
-      { id: 'a47', tier: 'prism', name: '집단 승격', desc: '내 손패에서 가장 장수가 많은 카드 1종류(최대 3장)를 2단계 강하게(-2) 승격합니다.' },
-      { id: 'a48', tier: 'prism', name: '어릿광대 변성', desc: '라운드 시작 시 내 가장 약한 카드 1장을 어릿광대로 바꿉니다 (혁명 불가).' },
-      { id: 'a49', tier: 'prism', name: '면책 특권', desc: '이번 라운드에 몇 등으로 끝나든 다음 라운드 계급은 최소 상인 이상이며 세금이 면제됩니다.' },
-      { id: 'a50', tier: 'prism', name: '권토중래', desc: '이번 라운드에 1~2위에 들지 못하면 다음 라운드 세금 면제 + 첫 선을 가져갑니다.' },
+      { id: 'a47', tier: 'prism', name: '집단 승격', desc: '내 손패에서 가장 장수가 많은 카드 1종류(최대 3장)를 2단계 강하게 승격합니다.' },
+      { id: 'a48', tier: 'prism', name: '어릿광대 변성', desc: '시작 시 내 가장 약한 카드 1장을 어릿광대로 바꿉니다 (혁명 불가).' },
+      { id: 'a49', tier: 'prism', name: '장수 절약 마스터', desc: '장수 절약(테이블보다 1장 적게 방어)을 2회까지 사용할 수 있습니다.' },
+      { id: 'a50', tier: 'prism', name: '가벼운 출발', desc: '시작 시 내 가장 약한 카드 2장을 즉시 제거하고 시작합니다.' },
       // Tier-up Mystery Augments (1 per tier)
       { id: 'm_silver', tier: 'silver', mystery: true, targetTier: 'gold',  name: '🎲 미스터리 뽑기 (골드 승급)', desc: '실버 대신 한 단계 높은 [골드] 증강 중 무작위 1개를 즉시 획득합니다!' },
       { id: 'm_gold',   tier: 'gold',   mystery: true, targetTier: 'prism', name: '🎲 미스터리 뽑기 (프리즘 승급)', desc: '골드 대신 한 단계 높은 [프리즘] 증강 중 무작위 1개를 즉시 획득합니다!' },
-      { id: 'm_prism',  tier: 'prism',  mystery: true, targetTier: 'prism', bonusScore: 3, name: '🎲 미스터리 뽑기 (프리즘+보너스)', desc: '[프리즘] 증강 중 무작위 1개를 즉시 획득하고 보너스 점수 +3점을 얻습니다!' }
+      { id: 'm_prism',  tier: 'prism',  mystery: true, targetTier: 'prism', trimOne: true, name: '🎲 미스터리 뽑기 (프리즘+최약 제거)', desc: '[프리즘] 증강 중 무작위 1개를 즉시 획득하고 내 최약 카드 1장을 제거합니다!' }
     ];
 
     function getAugById(id) { return AUGMENTS.find(a => a.id === id) || null; }
@@ -1157,7 +1156,9 @@
           passedCurrentBeat: false,
           outOrder: -1,
           roleIndex: idx,
-          score: 0,
+          everPassed: false,
+          playedOnce: false,
+          augUsesLeft: 1,
           autoPass: p.autoPass !== undefined ? p.autoPass : true,
           augment: null,
           augmentChoices: [],
@@ -1183,6 +1184,7 @@
       const deck = buildDeck();
       g.turnDir = 1;
       g.reverseRankOrder = false;
+      g.specialWin = null;
       App.inflateArmed = false;
       g.players.forEach(p => {
         p.hand = [];
@@ -1193,6 +1195,9 @@
         p.augmentChoices = [];
         p.augRerollsLeft = 1;
         p.augUsed = false;
+        p.augUsesLeft = 1;
+        p.everPassed = false;
+        p.playedOnce = false;
         p.augIntel = '';
         p.activeFlags = p.nextRoundFlags || {};
         p.nextRoundFlags = {};
@@ -1247,15 +1252,17 @@
       if (aug.mystery) {
         const pool = AUGMENTS.filter(a => a.tier === aug.targetTier && !a.mystery);
         const rolled = pool[Math.floor(Math.random() * pool.length)];
-        if (aug.bonusScore) p.score += aug.bonusScore;
+        const didTrim = !!aug.trimOne;
+        if (didTrim && p.hand.length > 1) p.hand.pop();
         aug = rolled;
-        const bonusTxt = getAugById(augId).bonusScore ? ` (+${getAugById(augId).bonusScore}점)` : '';
+        const bonusTxt = didTrim ? ' (+최약 1장 제거!)' : '';
         addLog(`🎲 [미스터리 승급] ${p.name} → [${TIER_META[aug.tier].label}] ${aug.name} 획득!${bonusTxt}`);
         if (p.id === App.myId) showToast(`🎲 미스터리 결과: [${TIER_META[aug.tier].label}] ${aug.name}!`, 'success');
       } else {
         addLog(`[증강] ${p.name}: [${TIER_META[aug.tier].label}] ${aug.name}`);
       }
       p.augment = aug;
+      p.augUsesLeft = aug.id === 'a49' ? 2 : 1;
       p.augmentChoices = [];
 
       if (g.players.every(pl => pl.augment)) {
@@ -1314,7 +1321,19 @@
             sortHand(p.hand);
             addLog(`[증강·짝 맞추기] ${p.name}님이 최약 카드를 교체해 짝을 맞췄습니다.`);
           }
-        } else if (id === 'a38') {
+        } else if (id === 'a20') {
+          const midSingles = p.hand.filter(c => (c.rank === 7 || c.rank === 8) && p.hand.filter(x => x.rank === c.rank).length === 1);
+          const opps = othersOf(p);
+          if (midSingles.length && opps.length) {
+            const opp = opps[Math.floor(Math.random() * opps.length)];
+            const mc = midSingles[0];
+            const oc = opp.hand[Math.floor(Math.random() * opp.hand.length)];
+            p.hand.splice(p.hand.indexOf(mc), 1, oc);
+            opp.hand.splice(opp.hand.indexOf(oc), 1, mc);
+            sortHand(p.hand); sortHand(opp.hand);
+            addLog(`[증강·재봉사의 수선] ${p.name}님이 7~8번 싱글 카드 1장을 교환했습니다.`);
+          }
+        } else if (id === 'a34') {
           const lows = p.hand.filter(c => c.rank === 11 || c.rank === 12).slice(0, 2);
           const opps = othersOf(p);
           lows.forEach(lc => {
@@ -1327,27 +1346,28 @@
           });
           if (lows.length) addLog(`[증강·하층민 교체] ${p.name}님이 11~12번 카드 ${lows.length}장을 교체했습니다.`);
         } else if (id === 'a41') {
-          const dalmuti = g.players.find(pl => pl.roleIndex === 0);
-          if (dalmuti && dalmuti.id !== p.id && dalmuti.hand.length && p.hand.length) {
-            const dBest = dalmuti.hand.shift();
+          const kingHolder = g.players.find(pl => pl.id !== p.id && pl.hand.some(c => c.rank === 1));
+          if (kingHolder && kingHolder.hand.length && p.hand.length) {
+            const dBest = kingHolder.hand.shift();
             const myWorst = p.hand.pop();
             p.hand.push(dBest);
-            dalmuti.hand.push(myWorst);
-            sortHand(p.hand); sortHand(dalmuti.hand);
-            addLog(`[증강·왕좌의 공물] ${p.name}님이 위대한 달무티(${dalmuti.name})의 최강 카드와 강제 교환!`);
+            kingHolder.hand.push(myWorst);
+            sortHand(p.hand); sortHand(kingHolder.hand);
+            addLog(`[증강·최강자 저격] ${p.name}님이 1(달무티) 보유자(${kingHolder.name})의 최강 카드와 강제 교환!`);
           }
         } else if (id === 'a45') {
-          const topOpp = [...othersOf(p)].sort((a, b) => a.roleIndex - b.roleIndex)[0];
-          if (topOpp && topOpp.hand.length >= 2 && p.hand.length >= 2) {
+          const opps = othersOf(p);
+          const opp = opps[Math.floor(Math.random() * opps.length)];
+          if (opp && opp.hand.length >= 2 && p.hand.length >= 2) {
             for (let k = 0; k < 2; k++) {
               const mw = p.hand.pop();
-              const rIdx = Math.floor(Math.random() * topOpp.hand.length);
-              const oc = topOpp.hand.splice(rIdx, 1)[0];
+              const rIdx = Math.floor(Math.random() * opp.hand.length);
+              const oc = opp.hand.splice(rIdx, 1)[0];
               p.hand.push(oc);
-              topOpp.hand.push(mw);
+              opp.hand.push(mw);
             }
-            sortHand(p.hand); sortHand(topOpp.hand);
-            addLog(`[증강·패 바꿔치기] ${p.name} ↔ ${topOpp.name} 카드 2장 교환!`);
+            sortHand(p.hand); sortHand(opp.hand);
+            addLog(`[증강·패 바꿔치기] ${p.name} ↔ ${opp.name} 카드 2장 교환!`);
           }
         } else if (id === 'a47') {
           const cnts = {};
@@ -1370,8 +1390,39 @@
               addLog(`[증강·어릿광대 변성] ${p.name}님의 최약 카드 1장이 어릿광대로 변했습니다!`);
             }
           }
+        } else if (id === 'a50') {
+          const removed = Math.min(2, Math.max(0, p.hand.length - 1));
+          for (let k = 0; k < removed; k++) p.hand.pop();
+          if (removed) addLog(`[증강·가벼운 출발] ${p.name}님이 최약 카드 ${removed}장을 버리고 시작합니다!`);
         }
       });
+    }
+
+    function triggerSpecialWin(winner, title, desc) {
+      const g = App.game;
+      g.specialWin = { playerId: winner.id, name: winner.name, title, desc };
+      winner.outOrder = 0;
+      const others = g.players.filter(p => p.id !== winner.id).sort((a, b) => a.hand.length - b.hand.length);
+      others.forEach((p, i) => { p.outOrder = i + 1; });
+      addLog(`👑 [특수 승리 · ${title}] ${winner.name} — ${desc}`);
+      SoundFX.win();
+      finishRound();
+    }
+
+    function checkOpeningSpecialWins() {
+      const g = App.game;
+      for (const p of g.players) {
+        const ranks = new Set(p.hand.filter(c => c.rank <= 12).map(c => c.rank));
+        if (ranks.has(1) && ranks.has(2) && ranks.has(3) && ranks.has(4)) {
+          triggerSpecialWin(p, '왕의 행차', '1·2·3·4번 귀족 카드를 모두 모아 즉시 1위 확정!');
+          return true;
+        }
+        if (ranks.size >= 11) {
+          triggerSpecialWin(p, '올컬렉션', `서로 다른 숫자 ${ranks.size}종류가 섞인 극악의 패로 즉시 1위 확정!`);
+          return true;
+        }
+      }
+      return false;
     }
 
     function pickInitialLeadIndex(isFirstRound) {
@@ -1387,39 +1438,30 @@
 
     function proceedAfterAugments(isFirstRound) {
       const g = App.game;
+      if (checkOpeningSpecialWins()) return;
+
+      const revEligible = g.players.filter(p => p.hand.filter(c => c.rank === 13 && !c.noRev).length >= 2);
+      if (revEligible.length > 0) {
+        g.phase = 'revolution';
+        g.revCandidates = revEligible.map(p => p.id);
+        addLog(`어릿광대 2장을 보유한 플레이어가 있어 혁명 여부를 결정합니다.`);
+        syncAndRender();
+        scheduleAiIfNeeded();
+        return;
+      }
+
       if (isFirstRound) {
         g.phase = 'playing';
         g.turnIndex = pickInitialLeadIndex(true);
-        addLog(`라운드 1 시작! 80장의 카드가 분배되었습니다. (선 플레이어: ${g.players[g.turnIndex].name})`);
+        addLog(`게임 시작! 80장의 카드가 분배되었습니다. (선 플레이어: ${g.players[g.turnIndex].name})`);
       } else {
-        const revEligible = g.players.filter(p => {
-          const validJesters = p.hand.filter(c => c.rank === 13 && !c.noRev).length;
-          if (validJesters >= 2) return true;
-          if (validJesters >= 1 && hasAug(p, 'a26')) return true;
-          if (validJesters >= 1 && hasAug(p, 'a40') && p.roleIndex === g.players.length - 1) return true;
-          return false;
-        });
-        if (revEligible.length > 0) {
-          g.phase = 'revolution';
-          g.revCandidates = revEligible.map(p => p.id);
-          addLog(`라운드 ${g.round} 시작! 혁명 조건을 만족한 플레이어가 있어 혁명 여부를 결정합니다.`);
-        } else {
-          setupTaxation();
-        }
+        setupTaxation();
       }
       syncAndRender();
       scheduleAiIfNeeded();
     }
 
     function takeTaxCards(payer, count) {
-      if (hasAug(payer, 'a28')) {
-        // 탈세: pay weakest cards!
-        return payer.hand.splice(-count, count);
-      }
-      if (hasAug(payer, 'a11') || hasAug(payer, 'a12')) {
-        // 차선 납세 / 가보 은닉: protect index 0
-        return payer.hand.splice(1, count);
-      }
       return payer.hand.splice(0, count);
     }
 
@@ -1435,7 +1477,6 @@
         addLog(`[세금 면제] ${peon.name}님은 증강 효과로 세금이 면제되었습니다!`);
       } else {
         let cnt = 2;
-        if (hasAug(dalmuti, 'a27')) cnt = 3;
         if (peon.activeFlags && peon.activeFlags.taxReduced) cnt = Math.max(1, cnt - 1);
         const paid = takeTaxCards(peon, cnt);
         dalmuti.hand.push(...paid);
@@ -1450,7 +1491,7 @@
         if (lesserPeon.activeFlags && lesserPeon.activeFlags.taxExempt) {
           addLog(`[세금 면제] ${lesserPeon.name}님은 증강 효과로 세금이 면제되었습니다!`);
         } else {
-          const lCnt = hasAug(lesserDalmuti, 'a27') ? 2 : 1;
+          const lCnt = 1;
           const lpPaid = takeTaxCards(lesserPeon, lCnt);
           lesserDalmuti.hand.push(...lpPaid);
           sortHand(lesserDalmuti.hand);
@@ -1493,7 +1534,7 @@
 
       pPlayer.hand.push(...returned);
       sortHand(pPlayer.hand);
-      if (hasAug(pPlayer, 'a29') && pPlayer.hand.length) {
+      if (false) {
         const opps = g.players.filter(o => o.id !== pPlayer.id && o.hand.length);
         const opp = opps[Math.floor(Math.random() * opps.length)];
         if (opp) {
@@ -1546,7 +1587,12 @@
         g.revCandidates = g.revCandidates.filter(id => id !== playerId);
         addLog(`${p.name}님이 혁명을 선언하지 않았습니다.`);
         if (g.revCandidates.length === 0) {
-          setupTaxation();
+          if (g.round === 1) {
+            g.phase = 'playing';
+            g.turnIndex = pickInitialLeadIndex(true);
+          } else {
+            setupTaxation();
+          }
         }
       }
       syncAndRender();
@@ -1556,7 +1602,6 @@
     function evaluateSelection(cards, currentTrick, player = null) {
       if (!cards || cards.length === 0) return { valid: false, reason: '카드를 선택하세요.' };
       const g = App.game;
-      const totalP = g ? g.players.length : 6;
       const rev = !!(g && g.reverseRankOrder);
       let usedOneTime = false;
 
@@ -1570,8 +1615,8 @@
         }
       }
 
-      // Special: a30 싱글 묶어 털기 (1회, lead with 2 distinct singletons)
-      if (!currentTrick && player && hasAug(player, 'a30') && !player.augUsed && cards.length === 2) {
+      // Special: a26 싱글 묶어 털기 (1회, lead with 2 distinct singletons)
+      if (!currentTrick && player && hasAug(player, 'a26') && !player.augUsed && cards.length === 2) {
         const r1 = cards[0].rank, r2 = cards[1].rank;
         if (r1 !== r2 && r1 !== 13 && r2 !== 13) {
           return { valid: true, rank: rev ? Math.max(r1, r2) : Math.min(r1, r2), count: 2, usedOneTime: true };
@@ -1595,32 +1640,47 @@
           return { valid: false, reason: '같은 계급의 카드만 함께 낼 수 있습니다 (어릿광대 제외).' };
         }
         effectiveRank = firstRank;
-        // a14 광부의 단결 / a15 양치기의 호루라기
-        if (!rev && player && hasAug(player, 'a14') && effectiveRank === 11 && cards.length >= 3) effectiveRank = 10;
-        if (!rev && player && hasAug(player, 'a15') && effectiveRank === 10 && cards.length >= 3) effectiveRank = 9;
+        // a11 광부의 단결 / a12 양치기의 호루라기 / a13 요리사의 칼질
+        if (!rev && player && hasAug(player, 'a11') && effectiveRank === 11 && cards.length >= 3) effectiveRank = 10;
+        if (!rev && player && hasAug(player, 'a12') && effectiveRank === 10 && cards.length >= 3) effectiveRank = 9;
+        if (!rev && player && hasAug(player, 'a13') && effectiveRank === 9 && cards.length >= 3) effectiveRank = 8;
+
+        // 1-step strength boosts (a19 초반 기세, a35 추격자의 힘, a36 마지막 스퍼트, a37 짝수 시너지, a38 홀수 시너지)
+        let boost = 0;
+        if (player && hasAug(player, 'a19') && !player.playedOnce) boost += 1;
+        if (player && hasAug(player, 'a35') && g) {
+          const maxHand = Math.max(...g.players.map(pl => pl.hand.length));
+          if (player.hand.length === maxHand) boost += 1;
+        }
+        if (player && hasAug(player, 'a36') && player.hand.length <= 3) boost += 1;
+        if (player && hasAug(player, 'a37') && cards.length >= 2 && firstRank % 2 === 0) boost += 1;
+        if (player && hasAug(player, 'a38') && cards.length >= 2 && firstRank % 2 === 1) boost += 1;
+        if (boost > 0) {
+          effectiveRank = rev ? Math.min(12, effectiveRank + boost) : Math.max(1, effectiveRank - boost);
+        }
       } else {
-        // Solo jester(s)
-        if (player && hasAug(player, 'a31')) effectiveRank = rev ? 7 : 6;
+        // Solo jester(s): a27 어릿광대 마스터 / a7 단독 광대 보정
+        if (player && hasAug(player, 'a27')) effectiveRank = rev ? 7 : 6;
         else if (player && hasAug(player, 'a7')) effectiveRank = rev ? 3 : 10;
       }
 
-      // a35 최후의 1장
-      if (player && hasAug(player, 'a35') && player.hand.length === 1 && cards.length === 1) {
+      // a31 최후의 1장
+      if (player && hasAug(player, 'a31') && player.hand.length === 1 && cards.length === 1) {
         effectiveRank = rev ? 12 : 1;
       }
 
       if (currentTrick) {
-        // a16 평민 보호
+        // a14 평민 보호
         if (currentTrick.forbidDalmuti && effectiveRank === (rev ? 12 : 1)) {
           return { valid: false, reason: `평민 보호 효과로 이 트릭에서는 ${rev ? '12(농노)' : '1(달무티)'}을 낼 수 없습니다.` };
         }
 
-        // Count check
-        const canSaveOne = player && !player.augUsed && (
-          hasAug(player, 'a21') ||
-          (hasAug(player, 'a18') && player.roleIndex >= totalP - 2)
+        // Count check: a21 장수 절약(1회) / a49 장수 절약 마스터(2회) / a46 왕의 위엄
+        const canSaveOne = player && (
+          (hasAug(player, 'a21') && !player.augUsed) ||
+          (hasAug(player, 'a49') && (player.augUsesLeft || 0) > 0)
         );
-        const kingMajesty = player && hasAug(player, 'a46') && effectiveRank === 1 && cards.length === 1 && currentTrick.count === 2;
+        const kingMajesty = player && hasAug(player, 'a46') && effectiveRank === (rev ? 12 : 1) && cards.length === 1 && currentTrick.count === 2;
 
         if (cards.length !== currentTrick.count) {
           if (kingMajesty) {
@@ -1632,11 +1692,11 @@
           }
         }
 
-        // Rank check
+        // Rank check: a24 동률 허용, a15 막타 동률, a30 거울 방어, a9 동률 덮기(1회)
         const allowTiePermanent = player && (
           hasAug(player, 'a24') ||
-          (hasAug(player, 'a17') && player.hand.length <= 2) ||
-          (hasAug(player, 'a34') && currentTrick.usedJester && !cards.some(c => c.rank === 13))
+          (hasAug(player, 'a15') && player.hand.length <= 2) ||
+          (hasAug(player, 'a30') && currentTrick.usedJester && !cards.some(c => c.rank === 13))
         );
         const allowTieOnce = player && hasAug(player, 'a9') && !player.augUsed;
         const minGap = currentTrick.minRankGap || 1;
@@ -1674,7 +1734,7 @@
       // Quick check with King's Majesty (a46)
       if (hasAug(player, 'a46') && currentTrick.count === 2 && currentTrick.rank > 1 && !currentTrick.forbidDalmuti && player.hand.some(c => c.rank === 1)) return true;
       // Quick check with last card miracle (a35)
-      if (hasAug(player, 'a35') && player.hand.length === 1 && currentTrick.count === 1 && currentTrick.rank > 1 && !currentTrick.forbidDalmuti) return true;
+      if (hasAug(player, 'a31') && player.hand.length === 1 && currentTrick.count === 1 && !currentTrick.forbidDalmuti) return true;
 
       const groups = {};
       player.hand.forEach(c => {
@@ -1686,7 +1746,7 @@
       const needCounts = [currentTrick.count];
       const g = App.game;
       const totalP = g ? g.players.length : 6;
-      if (!player.augUsed && currentTrick.count >= 2 && (hasAug(player, 'a21') || (hasAug(player, 'a18') && player.roleIndex >= totalP - 2))) {
+      if (currentTrick.count >= 2 && ((hasAug(player, 'a21') && !player.augUsed) || (hasAug(player, 'a49') && (player.augUsesLeft || 0) > 0))) {
         needCounts.push(currentTrick.count - 1);
       }
 
@@ -1729,21 +1789,41 @@
         player.passed = false;
       }
 
-      if (evalRes.usedOneTime) player.augUsed = true;
+      if (evalRes.usedOneTime) {
+        if (hasAug(player, 'a49')) {
+          player.augUsesLeft = Math.max(0, (player.augUsesLeft || 1) - 1);
+          if (player.augUsesLeft === 0) player.augUsed = true;
+        } else {
+          player.augUsed = true;
+        }
+      }
+      player.playedOnce = true;
 
       cardIds.forEach(id => {
         const i = player.hand.findIndex(c => c.id === id);
         if (i !== -1) player.hand.splice(i, 1);
       });
 
-      // a13 농노 총동원: if 4+ of rank 12 played, shed remaining 12s too
-      if (hasAug(player, 'a13') && evalRes.rank === 12 && cards.length >= 4) {
+      // a10 농노 총동원: if 4+ of rank 12 played, shed remaining 12s too
+      if (hasAug(player, 'a10') && cards.filter(c => c.rank === 12).length >= 4) {
         const extra12 = player.hand.filter(c => c.rank === 12);
         if (extra12.length) {
           player.hand = player.hand.filter(c => c.rank !== 12);
           cards.push(...extra12);
           addLog(`[증강·농노 총동원] ${player.name}님이 남은 12(농노) ${extra12.length}장도 함께 털어냈습니다!`);
         }
+      }
+
+      // Special Win 1: 농노 대봉기 (6+ rank-12 cards in one trick)
+      if (g.finishedCount === 0 && cards.filter(c => c.rank === 12).length >= 6) {
+        triggerSpecialWin(player, '농노 대봉기', '한 번에 12(농노) 6장 이상을 투하해 즉시 1위 확정!');
+        return;
+      }
+
+      // Special Win 2: 광대의 피날레 (last 2 cards are both Jesters)
+      if (g.finishedCount === 0 && player.hand.length === 0 && cards.length === 2 && cards.every(c => c.rank === 13)) {
+        triggerSpecialWin(player, '광대의 피날레', '마지막 어릿광대 2장을 단독으로 털어내며 1위 확정!');
+        return;
       }
 
       let declaredCount = evalRes.count;
@@ -1761,8 +1841,8 @@
         playedByName: player.name,
         cards,
         usedJester: cards.some(c => c.rank === 13),
-        forbidDalmuti: isLead && hasAug(player, 'a16') && evalRes.rank >= 9 && evalRes.rank <= 12,
-        minRankGap: (isLead && hasAug(player, 'a37') && !player.augUsed) ? 2 : 1,
+        forbidDalmuti: isLead && hasAug(player, 'a14') && evalRes.rank >= 9 && evalRes.rank <= 12,
+        minRankGap: (isLead && hasAug(player, 'a33') && !player.augUsed) ? 2 : 1,
         firstPasserId: prevTrick ? prevTrick.firstPasserId : null
       };
       if (g.trick.minRankGap === 2) {
@@ -1772,17 +1852,17 @@
       g.lastPlayedIndex = pIdx;
       g.players.forEach(pl => { pl.passedCurrentBeat = false; });
 
-      const rankLabel = evalRes.rank === 0 ? '달무티 암살(12→0)' : (evalRes.rank === 13 ? '어릿광대(13)' : `${evalRes.rank}(${RANK_INFO[evalRes.rank].name})`);
+      const rankLabel = evalRes.rank === 0 ? (g.reverseRankOrder ? '어릿광대(0)' : '달무티 암살(12→0)') : (evalRes.rank === 13 ? '어릿광대(13)' : `${evalRes.rank}(${RANK_INFO[evalRes.rank].name})`);
       addLog(`${player.name}: ${rankLabel} × ${declaredCount}장`);
       SoundFX.card();
 
-      // Auto-skip next player for a19 (침묵의 1턴) or a33 (물량 압도)
+      // Auto-skip next player for a16 (침묵의 1턴) or a29 (물량 압도)
       let autoSkipNext = false;
-      if (isLead && hasAug(player, 'a19') && !player.augUsed) {
+      if (isLead && hasAug(player, 'a16') && !player.augUsed) {
         player.augUsed = true;
         autoSkipNext = true;
         addLog(`[증강·침묵의 1턴] 바로 다음 플레이어는 자동 패스됩니다!`);
-      } else if (cards.length >= 4 && hasAug(player, 'a33')) {
+      } else if (cards.length >= 4 && hasAug(player, 'a29')) {
         autoSkipNext = true;
         addLog(`[증강·물량 압도] 4장 이상 투하로 바로 다음 플레이어는 자동 패스됩니다!`);
       }
@@ -1790,7 +1870,12 @@
       if (player.hand.length === 0) {
         player.outOrder = g.finishedCount++;
         const title = getTitleByPlacement(player.outOrder, g.players.length).label;
-        addLog(`🎉 ${player.name}님이 모든 카드를 털어냈습니다! (${player.outOrder + 1}위 · ${title})`);
+        if (player.outOrder === 0 && !player.everPassed) {
+          g.specialWin = { playerId: player.id, name: player.name, title: '퍼펙트 독주', desc: '단 한 번도 패스하지 않고 1위로 탈출했습니다!' };
+          addLog(`👑 [특수 승리 · 퍼펙트 독주] ${player.name}님이 노패스로 1위 탈출!`);
+        } else {
+          addLog(`🎉 ${player.name}님이 모든 카드를 털어냈습니다! (${player.outOrder + 1}위 · ${title})`);
+        }
         SoundFX.win();
       }
 
@@ -1815,6 +1900,7 @@
 
       player.passed = true;
       player.passedCurrentBeat = true;
+      player.everPassed = true;
       if (!g.trick.firstPasserId) g.trick.firstPasserId = player.id;
       addLog(`${player.name}: 패스`);
       SoundFX.pass();
@@ -1829,7 +1915,7 @@
       const player = g.players[pIdx];
       if (!player || player.augUsed) return;
 
-      if (action === 'a20' && hasAug(player, 'a20')) {
+      if (action === 'a17' && hasAug(player, 'a17')) {
         const jIdx = player.hand.findIndex(c => c.rank === 13);
         const opps = g.players.filter(o => o.id !== player.id && o.hand.length > 0);
         if (jIdx === -1 || !opps.length) return;
@@ -1842,10 +1928,28 @@
         player.augUsed = true;
         addLog(`[증강·광대 거래] ${player.name}님이 어릿광대를 주고 ${opp.name}님의 최강 카드를 가져왔습니다!`);
         syncAndRender();
+      } else if (action === 'a18' && hasAug(player, 'a18')) {
+        const opps = g.players.filter(o => o.id !== player.id && o.hand.length > 0);
+        if (!player.hand.length || !opps.length) return;
+        const opp = opps[Math.floor(Math.random() * opps.length)];
+        const myWorst = player.hand.pop();
+        const oc = opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1)[0];
+        player.hand.push(oc);
+        opp.hand.push(myWorst);
+        sortHand(player.hand); sortHand(opp.hand);
+        player.augUsed = true;
+        addLog(`[증강·카드 1장 교체] ${player.name}님이 최약 카드 1장을 ${opp.name}님과 맞바꿨습니다!`);
+        syncAndRender();
       } else if (action === 'a25' && hasAug(player, 'a25') && !g.trick) {
         g.turnDir = -g.turnDir;
         player.augUsed = true;
         addLog(`[증강·턴 방향 반전] ${player.name}님이 턴 진행 방향을 뒤집었습니다!`);
+        syncAndRender();
+      } else if (action === 'a40' && hasAug(player, 'a40') && !g.trick) {
+        g.reverseRankOrder = !g.reverseRankOrder;
+        player.augUsed = true;
+        addLog(`🔄 [증강·역전 선포] ${player.name}님이 숫자 강약을 뒤집었습니다! (${g.reverseRankOrder ? '12 최강!' : '1 최강!'})`);
+        SoundFX.rev();
         syncAndRender();
       } else if (action === 'a43' && hasAug(player, 'a43') && g.trick) {
         g.trick = null;
@@ -1900,7 +2004,7 @@
         }
 
         // a32 어릿광대 회수 (1회)
-        if (wonTrick && winner && hasAug(winner, 'a32') && !winner.augUsed && winner.hand.length > 0) {
+        if (wonTrick && winner && hasAug(winner, 'a28') && !winner.augUsed && winner.hand.length > 0) {
           const jCard = wonTrick.cards.find(c => c.rank === 13);
           if (jCard) {
             winner.hand.push({ id: jCard.id + '_rec', rank: 13 });
@@ -1916,7 +2020,7 @@
         let nextLead = g.lastPlayedIndex;
         if (g.players[nextLead].hand.length === 0) {
           // a36 선 승계
-          const heirIdx = g.players.findIndex(p => hasAug(p, 'a36') && p.hand.length > 0);
+          const heirIdx = g.players.findIndex(p => hasAug(p, 'a32') && p.hand.length > 0);
           if (heirIdx >= 0) {
             nextLead = heirIdx;
             addLog(`[증강·선 승계] ${g.players[nextLead].name}님이 탈출한 승자의 선을 이어받았습니다!`);
@@ -1949,32 +2053,10 @@
     function finishRound() {
       const g = App.game;
       g.phase = 'round_over';
-      const n = g.players.length;
       g.players.forEach(p => {
         p.roleIndex = p.outOrder;
-        p.score += (n - 1 - p.outOrder);
-        if (hasAug(p, 'a10') && p.outOrder === n - 1) {
-          p.nextRoundFlags.taxReduced = true;
-        }
-        if (hasAug(p, 'a49') && p.outOrder >= n - 2) {
-          p.nextRoundFlags.taxExempt = true;
-        }
-        if (hasAug(p, 'a50') && p.outOrder >= 2) {
-          p.nextRoundFlags.taxExempt = true;
-          p.nextRoundFlags.forceFirstLead = true;
-        }
       });
-      // Re-normalize roleIndex if a49 guarantees at least middle class
-      const immune = g.players.find(p => hasAug(p, 'a49') && p.roleIndex >= n - 2);
-      if (immune && n >= 4) {
-        const swapTarget = g.players.find(p => p.roleIndex === Math.min(2, n - 3));
-        if (swapTarget) {
-          const tmp = immune.roleIndex;
-          immune.roleIndex = swapTarget.roleIndex;
-          swapTarget.roleIndex = tmp;
-        }
-      }
-      addLog(`🏆 라운드 ${g.round} 종료!`);
+      addLog(`🏆 게임 종료! 최종 순위가 결정되었습니다.`);
       syncAndRender();
     }
 
@@ -2098,6 +2180,7 @@
         augmentMode: g.augmentMode,
         turnDir: g.turnDir,
         reverseRankOrder: g.reverseRankOrder,
+        specialWin: g.specialWin,
         players: g.players.map(p => ({
           id: p.id,
           name: p.name,
@@ -2105,9 +2188,9 @@
           passed: p.passed,
           outOrder: p.outOrder,
           roleIndex: p.roleIndex,
-          score: p.score,
           augment: p.augment,
           augUsed: p.augUsed,
+          augUsesLeft: p.augUsesLeft,
           augmentChoices: p.id === targetId ? p.augmentChoices : [],
           augRerollsLeft: p.id === targetId ? (p.augRerollsLeft || 0) : 0,
           augIntel: p.id === targetId ? p.augIntel : '',
@@ -2266,10 +2349,7 @@
             <span class="text-slate-400">남은 카드: <strong class="${count === 0 ? 'text-emerald-400' : 'text-white'}">${count}장</strong></span>
             ${p.outOrder >= 0 ? `<span class="font-bold text-emerald-400">${p.outOrder + 1}위 탈출!</span>` : (p.passed ? '<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">패스</span>' : '')}
           </div>
-          <div class="mt-1 flex items-center justify-between gap-1 text-[10px] text-slate-500">
-            <span>누적 점수: ${p.score}점</span>
-            ${p.augment ? `<span class="truncate rounded border px-1.5 py-0.5 text-[9px] font-bold ${TIER_META[p.augment.tier].badge}" title="${escapeHtml(p.augment.desc)}">${escapeHtml(p.augment.name)}</span>` : ''}
-          </div>
+          ${p.augment ? `<div class="mt-1.5 flex items-center justify-end"><span class="truncate rounded border px-1.5 py-0.5 text-[9px] font-bold ${TIER_META[p.augment.tier].badge}" title="${escapeHtml(p.augment.desc)}">${escapeHtml(p.augment.name)}</span></div>` : ''}
         `;
         pGrid.appendChild(card);
       });
@@ -2428,11 +2508,25 @@
         const actBox = document.getElementById('myAugActions');
         actBox.innerHTML = '';
         if (isMyTurn && !myPlayer.augUsed) {
-          if (hasAug(myPlayer, 'a20') && myPlayer.hand.some(c => c.rank === 13)) {
+          if (hasAug(myPlayer, 'a17') && myPlayer.hand.some(c => c.rank === 13)) {
             const b = document.createElement('button');
             b.className = 'rounded-lg bg-[#6e77a8] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#7d86b8]';
             b.textContent = '🃏 광대 거래 발동';
-            b.onclick = () => triggerActiveAug('a20');
+            b.onclick = () => triggerActiveAug('a17');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a18')) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#6e77a8] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#7d86b8]';
+            b.textContent = '🔁 최약 카드 1장 교체';
+            b.onclick = () => triggerActiveAug('a18');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a40') && !g.trick) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#c49a5c] px-2.5 py-1 text-[11px] font-bold text-[#12141c] hover:bg-[#d6b278]';
+            b.textContent = '🔄 역전 선포 (1→12)';
+            b.onclick = () => triggerActiveAug('a40');
             actBox.appendChild(b);
           }
           if (hasAug(myPlayer, 'a22') && !g.trick) {
@@ -2535,19 +2629,19 @@
         modalRO.classList.remove('hidden');
         modalRO.classList.add('flex');
         const sorted = [...g.players].sort((a, b) => a.outOrder - b.outOrder);
-        document.getElementById('roundOverTitle').textContent = `라운드 ${g.round} 종료!`;
-        document.getElementById('roundOverList').innerHTML = sorted.map((p, idx) => {
+        document.getElementById('roundOverTitle').textContent = g.specialWin ? `👑 특수 승리 · ${g.specialWin.title}!` : `게임 종료!`;
+        const specialBanner = g.specialWin
+          ? `<div class="mb-3 rounded-xl border border-[#d6b278]/50 bg-[#c49a5c]/15 p-3 text-xs text-[#ebd2a4]"><strong>${escapeHtml(g.specialWin.name)}</strong> — ${escapeHtml(g.specialWin.desc)}</div>`
+          : '';
+        document.getElementById('roundOverList').innerHTML = specialBanner + sorted.map((p, idx) => {
           const r = getTitleByPlacement(idx, sorted.length);
           return `
-            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-xs">
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
               <div class="flex items-center gap-2">
-                <span class="font-extrabold text-amber-400">${idx + 1}위</span>
+                <span class="font-extrabold text-[#ebd2a4]">${idx + 1}위</span>
                 <span class="font-bold text-white">${escapeHtml(p.name)}</span>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="rounded border px-2 py-0.5 font-bold ${r.badge}">${r.label}</span>
-                <span class="text-slate-400">${p.score}점</span>
-              </div>
+              <span class="rounded border px-2 py-0.5 font-bold ${r.badge}">${r.label}</span>
             </div>
           `;
         }).join('');
