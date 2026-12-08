@@ -6,83 +6,129 @@
   <title>달무티 온라인</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #12141c;
-      --bg-glass: rgba(255, 255, 255, 0.045);
-      --bg-glass-strong: rgba(26, 29, 41, 0.68);
-      --border-glass: rgba(255, 255, 255, 0.12);
-      --accent-ochre: #c49a5c;
+      --bg-deep: #151218;
+      --bg-panel: #241f29;
+      --bg-sub: #1b1720;
+      --border-pixel: #524560;
+      --accent-gold: #f0c05a;
       --accent-indigo: #6e77a8;
-      --accent-sage: #638b7a;
+      --accent-sage: #5c8a72;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-deep);
-      color: #e6e8ef;
+      font-family: 'Galmuri11', 'Silkscreen', 'Noto Sans KR', monospace, sans-serif;
+      background-color: #110e17;
+      color: #f0ebe3;
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
+      image-rendering: pixelated;
       background-image:
-        radial-gradient(circle at 14% 18%, rgba(110, 119, 168, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 86% 20%, rgba(99, 139, 122, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 52% 85%, rgba(196, 154, 92, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 85% 80%, rgba(158, 107, 120, 0.14) 0%, transparent 38%);
-      background-attachment: fixed;
+        radial-gradient(circle at 18% 18%, rgba(235, 174, 96, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(126, 134, 196, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(196, 128, 140, 0.10) 0%, transparent 50%),
+        repeating-conic-gradient(#17131f 0% 25%, #110e17 0% 50%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px;
     }
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 0.92; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .candle-glow { animation: candleFlicker 1.4s steps(3, end) infinite; }
     .glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      background: #231e28;
+      border: 3px solid #4c4059;
+      border-radius: 6px !important;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.10),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.50),
+        0 6px 0 rgba(0, 0, 0, 0.45);
     }
     .glass-sub {
-      background: rgba(18, 20, 28, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #19151e;
+      border: 2px solid #3c3247;
+      border-radius: 4px !important;
+      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45);
+    }
+    /* Real Physical Pixel Tavern Table */
+    .tavern-table-frame {
+      background:
+        repeating-linear-gradient(90deg, #4b2d18 0px, #4b2d18 24px, #3f2513 24px, #3f2513 26px, #58361d 26px, #58361d 48px),
+        #4b2d18;
+      border: 4px solid #261509;
+      border-radius: 10px !important;
+      padding: 14px;
+      box-shadow:
+        inset 3px 3px 0 #7a4c2b,
+        inset -3px -3px 0 #2e190b,
+        0 10px 0 #0d0a0f,
+        0 18px 30px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+    .tavern-felt {
+      background-color: #1b3d2d;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(240, 192, 90, 0.14) 0%, rgba(20, 48, 35, 0.0) 60%),
+        repeating-conic-gradient(rgba(0, 0, 0, 0.08) 0% 25%, transparent 0% 50%);
+      background-size: 100% 100%, 8px 8px;
+      border: 3px solid #10261b;
+      border-radius: 6px !important;
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.55),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.07);
+      position: relative;
+    }
+    .tavern-stitch {
+      border: 2px dashed rgba(214, 178, 120, 0.35);
+      border-radius: 4px;
     }
     .card-tile {
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+      border-radius: 4px !important;
+      transition: transform 0.12s steps(3, end), box-shadow 0.12s ease;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.22),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.45),
+        3px 4px 0 rgba(0, 0, 0, 0.55);
     }
     .card-tile:hover:not(.card-disabled) {
       transform: translateY(-8px);
     }
-    .card-tile {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
     .card-tile.card-selected {
-      transform: translateY(-16px) scale(1.03);
-      box-shadow: 0 14px 28px -6px rgba(196, 154, 92, 0.45);
-      border-color: #d6b278 !important;
+      transform: translateY(-16px) scale(1.04);
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+        0 0 0 2px #f0c05a,
+        4px 8px 0 rgba(0, 0, 0, 0.65);
+      border-color: #f0c05a !important;
       z-index: 20;
     }
     .card-tile.card-disabled {
-      opacity: 0.45;
+      opacity: 0.5;
       cursor: not-allowed;
     }
+    .table-played-card:nth-child(odd) { transform: rotate(-2deg); }
+    .table-played-card:nth-child(even) { transform: rotate(2deg); }
     .turn-pulse {
-      animation: turnPulse 2s infinite;
+      animation: turnPulse 1.6s steps(2, end) infinite;
     }
     @keyframes turnPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(196, 154, 92, 0.35); }
-      50% { box-shadow: 0 0 0 8px rgba(196, 154, 92, 0); }
+      0%, 100% { box-shadow: inset 2px 2px 0 rgba(240, 192, 90, 0.35), 0 0 0 2px rgba(240, 192, 90, 0.65); }
+      50% { box-shadow: inset 2px 2px 0 rgba(240, 192, 90, 0.15), 0 0 0 2px rgba(240, 192, 90, 0.2); }
     }
     .emote-pop {
-      animation: emotePop 2.2s ease-out forwards;
+      animation: emotePop 2.2s steps(8, end) forwards;
     }
     @keyframes emotePop {
-      0% { opacity: 0; transform: translateY(10px) scale(0.6); }
-      15% { opacity: 1; transform: translateY(-4px) scale(1.15); }
-      30% { transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.7); }
+      20% { opacity: 1; transform: translateY(-4px) scale(1.15); }
       80% { opacity: 1; transform: translateY(-6px); }
       100% { opacity: 0; transform: translateY(-18px) scale(0.9); }
     }
@@ -110,14 +156,14 @@
       0% { background-position: 0% center; }
       100% { background-position: 220% center; }
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #151218; }
+    ::-webkit-scrollbar-thumb { background: #4c4059; border-radius: 2px; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#12141c]/65 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b-4 border-[#3a3045] bg-[#1e1924]/95">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
       <div class="flex items-center gap-3">
         <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/25 text-[#ebd2a4] shadow-lg shadow-black/20 backdrop-blur-md">
@@ -238,7 +284,7 @@
             </div>
             <h3 class="text-lg font-bold text-slate-100">방 만들기 (호스트)</h3>
             <p class="text-xs leading-relaxed text-slate-400">
-              방을 열고 친구 수만큼 초대 코드를 생성해 디스코드에 붙여넣으세요. 빈자리는 AI 봇으로 채울 수 있습니다.
+              4자리 방 번호를 생성해 친구들에게 알려주세요. 빈자리는 AI 봇으로 자동 채워집니다.
             </p>
           </div>
           <div class="mt-5 space-y-3">
@@ -254,7 +300,7 @@
             </div>
             <button id="btnCreateHostRoom" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#8c96c6]/40 bg-[#6e77a8]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#6e77a8]">
               <i data-lucide="plus-circle" class="h-4 w-4"></i>
-              <span>디스코드 방 만들기</span>
+              <span>4자리 방 만들기</span>
             </button>
           </div>
         </div>
@@ -267,12 +313,12 @@
             </div>
             <h3 class="text-lg font-bold text-slate-100">방 참가하기 (게스트)</h3>
             <p class="text-xs leading-relaxed text-slate-400">
-              친구가 보내준 초대 코드를 붙여넣고, 생성된 응답 코드를 다시 친구에게 보내면 연결됩니다.
+              친구가 알려준 4자리 방 번호만 입력하면 PC·모바일 어디서든 바로 입장합니다.
             </p>
           </div>
           <button id="btnOpenJoin" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#7ca392]/40 bg-[#5d8574]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#5d8574]">
             <i data-lucide="log-in" class="h-4 w-4"></i>
-            <span>초대 코드로 참가</span>
+            <span>방 번호로 참가</span>
           </button>
         </div>
 
@@ -307,63 +353,59 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW: HOST LOBBY (P2P) ==================== -->
+    <!-- ==================== VIEW: HOST LOBBY (FIREBASE ROOM) ==================== -->
     <section id="viewHostLobby" class="hidden space-y-5">
       <div class="glass-panel rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">호스트 대기실</span>
-            <h2 class="text-xl font-bold text-white">친구 초대 및 연결</h2>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#b4bce0]">호스트 대기실</span>
+            <h2 class="text-xl font-bold text-white">친구들에게 방 번호를 알려주세요</h2>
             <p class="mt-0.5 text-xs text-slate-400">
-              각 슬롯마다 <strong>초대 코드 복사 → 디스코드 전송 → 친구의 응답 코드 붙여넣기</strong> 순서로 연결하세요. 남은 자리는 AI 봇이 대신합니다.
+              친구가 방 번호를 입력하면 실시간으로 대기실에 들어옵니다. 남은 자리는 AI 봇이 대신합니다.
             </p>
           </div>
-          <button id="btnHostStartGame" type="button" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400">
-            <i data-lucide="swords" class="h-4 w-4"></i>
-            <span>게임 시작하기</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="glass-sub flex items-center gap-3 px-4 py-2">
+              <span class="text-xs text-slate-400">방 번호</span>
+              <span id="hostRoomCodeDisplay" class="text-2xl font-black tracking-[0.25em] text-[#f0c05a]">----</span>
+              <button id="btnCopyRoomCode" type="button" class="rounded bg-white/10 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/20">복사</button>
+            </div>
+            <button id="btnHostStartGame" type="button" class="inline-flex items-center gap-2 rounded-xl bg-[#f0c05a] px-5 py-2.5 text-sm font-bold text-[#151218] shadow-lg transition hover:bg-[#ffd275]">
+              <i data-lucide="swords" class="h-4 w-4"></i>
+              <span>게임 시작하기</span>
+            </button>
+          </div>
         </div>
 
         <div id="hostSlotsContainer" class="mt-5 grid gap-3 sm:grid-cols-2"></div>
       </div>
     </section>
 
-    <!-- ==================== VIEW: GUEST JOIN / LOBBY (P2P) ==================== -->
+    <!-- ==================== VIEW: GUEST JOIN / LOBBY (FIREBASE ROOM) ==================== -->
     <section id="viewGuestLobby" class="hidden space-y-5">
-      <div class="glass-panel mx-auto max-w-2xl rounded-2xl p-5 sm:p-6">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">게스트 연결</span>
-        <h2 class="mt-1 text-xl font-bold text-white">호스트 방에 참가하기</h2>
+      <div class="glass-panel mx-auto max-w-md rounded-2xl p-5 sm:p-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#a3c7b8]">게스트 참가</span>
+        <h2 class="mt-1 text-xl font-bold text-white">4자리 방 번호로 입장</h2>
 
         <div id="guestStep1" class="mt-4 space-y-3">
-          <label for="inputGuestOffer" class="block text-xs font-semibold text-slate-300">1. 호스트가 보낸 초대 코드 붙여넣기 (붙여넣으면 자동 생성·복사)</label>
-          <textarea id="inputGuestOffer" rows="2" placeholder="디스코드에서 복사한 초대 코드(DM1:...)를 그대로 붙여넣으세요..." class="w-full rounded-xl border border-white/10 bg-white/5 p-3 font-mono text-xs text-slate-200 placeholder-slate-500 focus:border-[#7ca392] focus:outline-none"></textarea>
-          <button id="btnGuestMakeAnswer" type="button" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500">
-            <i data-lucide="key-round" class="h-4 w-4"></i>
-            <span>응답 코드 생성하기</span>
-          </button>
-        </div>
-
-        <div id="guestStep2" class="mt-5 hidden space-y-3 border-t border-slate-800 pt-4">
-          <label for="outputGuestAnswer" class="block text-xs font-semibold text-slate-300">2. 아래 응답 코드를 복사해 호스트에게 보내주세요</label>
-          <textarea id="outputGuestAnswer" rows="3" readonly class="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-emerald-300 focus:outline-none"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button id="btnCopyGuestAnswer" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-600">
-              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-              <span>응답 코드 복사</span>
+          <label for="inputRoomCode" class="block text-xs font-semibold text-slate-300">방장이 알려준 4자리 숫자 입력</label>
+          <div class="flex gap-2">
+            <input id="inputRoomCode" type="text" inputmode="numeric" maxlength="4" placeholder="예: 4829" class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-center text-xl font-black tracking-[0.35em] text-[#f0c05a] placeholder-slate-500 focus:border-[#7ca392] focus:outline-none" />
+            <button id="btnJoinRoomCode" type="button" class="shrink-0 rounded-lg bg-[#5d8574] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#6d9986]">
+              입장
             </button>
-            <div id="guestConnStatus" class="flex items-center gap-2 text-xs text-amber-300">
-              <span class="h-2 w-2 animate-ping rounded-full bg-amber-400"></span>
-              <span>호스트의 연결 수락을 기다리는 중...</span>
-            </div>
           </div>
         </div>
 
-        <div id="guestConnectedBox" class="mt-5 hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4">
-          <div class="flex items-center gap-2 text-sm font-bold text-emerald-300">
-            <i data-lucide="check-circle-2" class="h-5 w-5"></i>
-            <span>호스트와 연결되었습니다!</span>
+        <div id="guestConnectedBox" class="mt-5 hidden rounded-xl border border-[#7ca392]/45 bg-[#5d8574]/15 p-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-sm font-bold text-[#b8decb]">
+              <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+              <span>방 <strong id="guestJoinedCode">----</strong> 입장 완료!</span>
+            </div>
+            <span class="h-2 w-2 animate-ping rounded-full bg-[#b8decb]"></span>
           </div>
-          <p class="mt-1 text-xs text-slate-300">호스트가 게임을 시작하면 자동으로 테이블로 이동합니다.</p>
+          <p class="mt-1 text-xs text-slate-300">방장이 게임을 시작하면 자동으로 테이블로 이동합니다.</p>
           <div id="guestLobbyRoster" class="mt-3 flex flex-wrap gap-2"></div>
         </div>
       </div>
@@ -394,21 +436,67 @@
       <!-- Players Ring -->
       <div id="playersGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"></div>
 
-      <!-- Center Table Trick Area -->
-      <div class="glass-panel relative overflow-hidden rounded-2xl p-5">
-        <div class="flex flex-col items-center justify-center gap-4 min-h-[170px]">
-          <div id="tableInfoTop" class="text-center text-xs font-medium text-slate-400">
-            새 트릭입니다. 원하는 숫자의 카드를 내세요.
-          </div>
-          <div id="tableCards" class="flex flex-wrap items-center justify-center gap-2"></div>
-          <div id="tableInfoBottom" class="text-center text-xs text-slate-300"></div>
-        </div>
+      <!-- Center Table Trick Area (16-bit Physical Tavern Felt & Oak Table) -->
+      <div class="tavern-table-frame">
+        <!-- Brass corner rivets -->
+        <span class="pointer-events-none absolute left-2 top-2 h-2 w-2 bg-[#d9a043] shadow-[1px_1px_0_#261509]"></span>
+        <span class="pointer-events-none absolute right-2 top-2 h-2 w-2 bg-[#d9a043] shadow-[1px_1px_0_#261509]"></span>
+        <span class="pointer-events-none absolute bottom-2 left-2 h-2 w-2 bg-[#d9a043] shadow-[1px_1px_0_#261509]"></span>
+        <span class="pointer-events-none absolute bottom-2 right-2 h-2 w-2 bg-[#d9a043] shadow-[1px_1px_0_#261509]"></span>
 
-        <!-- Revolution / Taxation Action Banner inside Table -->
-        <div id="specialPhasePanel" class="mt-4 hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-center">
-          <h3 id="specialPhaseTitle" class="text-sm font-bold text-amber-300"></h3>
-          <p id="specialPhaseDesc" class="mt-1 text-xs text-slate-200"></p>
-          <div id="specialPhaseActions" class="mt-3 flex flex-wrap items-center justify-center gap-2"></div>
+        <div class="tavern-felt p-4 sm:p-6">
+          <!-- Tabletop Props: 32x32 Pixel Deck & Mug (left) + Flickering Candelabra (right) -->
+          <div class="pointer-events-none mb-2 flex items-center justify-between sm:mb-0">
+            <div class="hidden items-center gap-2.5 sm:flex">
+              <svg viewBox="0 0 32 32" class="h-10 w-10 drop-shadow-[2px_3px_0_rgba(0,0,0,0.55)]" shape-rendering="crispEdges">
+                <rect x="6" y="8" width="16" height="20" fill="#2b1b10"/>
+                <rect x="5" y="6" width="16" height="20" fill="#4a2e1a"/>
+                <rect x="4" y="4" width="16" height="20" fill="#6b4427"/>
+                <rect x="6" y="6" width="12" height="16" fill="#3a2314"/>
+                <rect x="8" y="8" width="8" height="12" fill="#54331d"/>
+                <rect x="10" y="11" width="4" height="6" fill="#d9a043"/>
+                <rect x="11" y="12" width="2" height="4" fill="#ffe082"/>
+                <rect x="21" y="14" width="7" height="12" fill="#5c3a21"/>
+                <rect x="22" y="12" width="5" height="3" fill="#f5ead4"/>
+                <rect x="28" y="16" width="2" height="6" fill="#8c6239"/>
+              </svg>
+            </div>
+            <div class="hidden items-center gap-2 sm:flex">
+              <div class="relative flex items-center justify-center">
+                <div class="candle-glow absolute h-10 w-10 rounded-full bg-[#ffbe55]/20 blur-sm"></div>
+                <svg viewBox="0 0 32 32" class="relative h-10 w-10 drop-shadow-[2px_3px_0_rgba(0,0,0,0.55)]" shape-rendering="crispEdges">
+                  <rect x="15" y="3" width="2" height="3" fill="#fff3b0"/>
+                  <rect x="14" y="5" width="4" height="3" fill="#ffb74d"/>
+                  <rect x="14" y="9" width="4" height="11" fill="#f7eed7"/>
+                  <rect x="15" y="10" width="1" height="9" fill="#ffffff"/>
+                  <rect x="17" y="11" width="1" height="4" fill="#e6d6b8"/>
+                  <rect x="8" y="8" width="2" height="2" fill="#ffe082"/>
+                  <rect x="8" y="11" width="2" height="6" fill="#f7eed7"/>
+                  <rect x="22" y="8" width="2" height="2" fill="#ffe082"/>
+                  <rect x="22" y="11" width="2" height="6" fill="#f7eed7"/>
+                  <rect x="8" y="17" width="16" height="2" fill="#d9a043"/>
+                  <rect x="14" y="19" width="4" height="6" fill="#b8812e"/>
+                  <rect x="10" y="25" width="12" height="3" fill="#d9a043"/>
+                  <rect x="11" y="26" width="10" height="1" fill="#ffe082"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tavern-stitch mx-auto flex min-h-[195px] max-w-3xl flex-col items-center justify-center gap-4 px-3 py-5">
+            <div id="tableInfoTop" class="rounded bg-black/35 px-3 py-1 text-center text-xs font-bold text-[#e6e0d0]">
+              새 트릭입니다. 원하는 숫자의 카드를 내세요.
+            </div>
+            <div id="tableCards" class="flex flex-wrap items-center justify-center gap-3"></div>
+            <div id="tableInfoBottom" class="text-center text-xs font-medium text-[#b8decb]"></div>
+          </div>
+
+          <!-- Revolution / Taxation Action Banner inside Table -->
+          <div id="specialPhasePanel" class="mt-4 hidden border-2 border-[#f0c05a]/60 bg-[#1a1520]/90 p-4 text-center shadow-[4px_4px_0_rgba(0,0,0,0.5)]">
+            <h3 id="specialPhaseTitle" class="text-sm font-bold text-[#f0c05a]"></h3>
+            <p id="specialPhaseDesc" class="mt-1 text-xs text-slate-200"></p>
+            <div id="specialPhaseActions" class="mt-3 flex flex-wrap items-center justify-center gap-2"></div>
+          </div>
         </div>
       </div>
 
@@ -539,90 +627,159 @@
   <script>
     // ==================== CONSTANTS & RANK METADATA ====================
     const CARD_ART = {
-      1: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 6v5M16 11l3 4M48 11l-3 4" opacity="0.6"/>
-            <path d="M12 44L8 20l13 10 11-15 11 15 13-10-4 24H12z" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M12 44h40v6H12z" fill="currentColor" fill-opacity="0.25"/>
-            <circle cx="32" cy="14" r="2.2" fill="currentColor"/>
-            <circle cx="8" cy="19" r="1.8" fill="currentColor"/>
-            <circle cx="56" cy="19" r="1.8" fill="currentColor"/>
-            <circle cx="32" cy="35" r="2.5" fill="currentColor" fill-opacity="0.5"/>
+      1: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="15" y="2" width="2" height="3" fill="#fff5ba"/>
+            <rect x="6" y="6" width="2" height="2" fill="#fff5ba"/>
+            <rect x="24" y="6" width="2" height="2" fill="#fff5ba"/>
+            <rect x="14" y="6" width="4" height="3" fill="#f5c756"/>
+            <rect x="5" y="9" width="3" height="4" fill="#e0a938"/>
+            <rect x="24" y="9" width="3" height="4" fill="#e0a938"/>
+            <rect x="10" y="10" width="4" height="4" fill="#f5c756"/>
+            <rect x="18" y="10" width="4" height="4" fill="#f5c756"/>
+            <rect x="5" y="13" width="22" height="8" fill="#d4952a"/>
+            <rect x="7" y="14" width="18" height="2" fill="#ffe285"/>
+            <rect x="8" y="16" width="3" height="3" fill="#d94862"/>
+            <rect x="14" y="15" width="4" height="4" fill="#5ec4f2"/>
+            <rect x="21" y="16" width="3" height="3" fill="#d94862"/>
+            <rect x="6" y="21" width="20" height="4" fill="#8f5324"/>
+            <rect x="8" y="22" width="16" height="2" fill="#b86b35"/>
+            <rect x="5" y="25" width="22" height="3" fill="#703d18"/>
           </svg>`,
-      2: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 8c-9 8-14 18-14 28h28c0-10-5-20-14-28z" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M32 16v14M26 22h12"/>
-            <path d="M16 36h32v7H16z" fill="currentColor" fill-opacity="0.24"/>
-            <path d="M22 43l-4 12M42 43l4 12" opacity="0.75"/>
+      2: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="15" y="2" width="2" height="4" fill="#ffe082"/>
+            <rect x="13" y="3" width="6" height="2" fill="#ffe082"/>
+            <rect x="12" y="6" width="8" height="4" fill="#c97549"/>
+            <rect x="9" y="10" width="14" height="6" fill="#b35c34"/>
+            <rect x="8" y="16" width="16" height="6" fill="#964725"/>
+            <rect x="14" y="8" width="4" height="12" fill="#f5c756"/>
+            <rect x="10" y="12" width="12" height="3" fill="#f5c756"/>
+            <rect x="7" y="22" width="18" height="3" fill="#e6b349"/>
+            <rect x="8" y="25" width="4" height="5" fill="#c97549"/>
+            <rect x="20" y="25" width="4" height="5" fill="#c97549"/>
           </svg>`,
-      3: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 50L48 16M48 16l-6 1M48 16l-1 6"/>
-            <path d="M50 50L16 16M16 16l6 1M16 16l1 6"/>
-            <path d="M21 20h22v14c0 9-11 15-11 15s-11-6-11-15V20z" fill="currentColor" fill-opacity="0.2"/>
-            <path d="M32 25v14M27 31h10" opacity="0.8"/>
+      3: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="4" y="4" width="4" height="2" fill="#e2e8f0"/>
+            <rect x="24" y="4" width="4" height="2" fill="#e2e8f0"/>
+            <rect x="6" y="6" width="4" height="3" fill="#cbd5e1"/>
+            <rect x="22" y="6" width="4" height="3" fill="#cbd5e1"/>
+            <rect x="8" y="8" width="16" height="13" fill="#63568a"/>
+            <rect x="10" y="10" width="12" height="10" fill="#8274ab"/>
+            <rect x="14" y="10" width="4" height="10" fill="#f0c05a"/>
+            <rect x="11" y="13" width="10" height="3" fill="#f0c05a"/>
+            <rect x="10" y="21" width="12" height="4" fill="#4f4370"/>
+            <rect x="12" y="25" width="8" height="3" fill="#3b3157"/>
+            <rect x="6" y="24" width="4" height="4" fill="#d9a043"/>
+            <rect x="22" y="24" width="4" height="4" fill="#d9a043"/>
           </svg>`,
-      4: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 38c4-12 11-18 18-22 7 4 14 10 18 22H14z" fill="currentColor" fill-opacity="0.15"/>
-            <path d="M14 38h36v5H14z" fill="currentColor" fill-opacity="0.25"/>
-            <circle cx="32" cy="14" r="2.3" fill="currentColor"/>
-            <circle cx="21" cy="23" r="1.8" fill="currentColor"/>
-            <circle cx="43" cy="23" r="1.8" fill="currentColor"/>
-            <path d="M26 48c0-3 12-3 12 0 0 4-6 7-6 7s-6-3-6-7z" fill="currentColor" fill-opacity="0.2"/>
+      4: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="14" y="4" width="4" height="3" fill="#ffd6e5"/>
+            <rect x="10" y="7" width="12" height="3" fill="#cfa4f2"/>
+            <rect x="7" y="10" width="18" height="4" fill="#b382db"/>
+            <rect x="5" y="14" width="22" height="4" fill="#f0c05a"/>
+            <rect x="8" y="15" width="2" height="2" fill="#e05270"/>
+            <rect x="15" y="15" width="2" height="2" fill="#ffffff"/>
+            <rect x="22" y="15" width="2" height="2" fill="#e05270"/>
+            <rect x="12" y="20" width="8" height="5" fill="#d95b78"/>
+            <rect x="14" y="21" width="4" height="3" fill="#ff9eb5"/>
+            <rect x="14" y="25" width="4" height="4" fill="#4f8a68"/>
           </svg>`,
-      5: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 52V28c0-10 16-20 16-20s16 10 16 20v24H16z" fill="currentColor" fill-opacity="0.12"/>
-            <path d="M26 30h12v22H26z" fill="currentColor" fill-opacity="0.2"/>
-            <path d="M32 23v7"/>
-            <path d="M32 13c2.5 3 2.5 6 0 8-2.5-2-2.5-5 0-8z" fill="currentColor" fill-opacity="0.5"/>
+      5: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="12" y="3" width="8" height="2" fill="#7078a8"/>
+            <rect x="9" y="5" width="14" height="5" fill="#4d5480"/>
+            <rect x="7" y="10" width="18" height="16" fill="#2e3354"/>
+            <rect x="15" y="6" width="2" height="4" fill="#fff099"/>
+            <rect x="14" y="8" width="4" height="3" fill="#ffa94d"/>
+            <rect x="13" y="12" width="6" height="11" fill="#f2e9d8"/>
+            <rect x="14" y="13" width="2" height="9" fill="#ffffff"/>
+            <rect x="10" y="23" width="12" height="3" fill="#c49a5c"/>
+            <rect x="8" y="26" width="16" height="3" fill="#8f6b36"/>
           </svg>`,
-      6: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 22c0-7 5-12 12-12s12 5 12 12v18l-12 12-12-12V22z" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M20 28h24M32 18v24"/>
-            <path d="M24 34h5M35 34h5" opacity="0.8"/>
-            <path d="M32 10c-2-4-7-5-10-2" opacity="0.7"/>
+      6: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="11" y="2" width="7" height="3" fill="#d95f6c"/>
+            <rect x="9" y="4" width="4" height="3" fill="#b34450"/>
+            <rect x="9" y="6" width="14" height="5" fill="#9bc0d9"/>
+            <rect x="7" y="11" width="18" height="12" fill="#6388a3"/>
+            <rect x="9" y="13" width="14" height="3" fill="#18222e"/>
+            <rect x="11" y="14" width="3" height="1" fill="#f0c05a"/>
+            <rect x="18" y="14" width="3" height="1" fill="#f0c05a"/>
+            <rect x="14" y="11" width="4" height="12" fill="#b8d9ed"/>
+            <rect x="9" y="23" width="14" height="5" fill="#426075"/>
           </svg>`,
-      7: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="20" cy="46" r="6" fill="currentColor" fill-opacity="0.16"/>
-            <circle cx="44" cy="46" r="6" fill="currentColor" fill-opacity="0.16"/>
-            <path d="M24 41L43 13M40 41L21 13"/>
-            <circle cx="32" cy="30" r="2" fill="currentColor"/>
-            <path d="M12 22c6-4 10 4 16 0" opacity="0.55" stroke-dasharray="2 3"/>
+      7: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="8" y="4" width="3" height="8" fill="#dbe6f0"/>
+            <rect x="21" y="4" width="3" height="8" fill="#dbe6f0"/>
+            <rect x="11" y="10" width="10" height="5" fill="#88b6ba"/>
+            <rect x="14" y="12" width="4" height="3" fill="#f0c05a"/>
+            <rect x="7" y="16" width="7" height="8" fill="#d49b4b"/>
+            <rect x="18" y="16" width="7" height="8" fill="#d49b4b"/>
+            <rect x="9" y="18" width="3" height="4" fill="#1b3336"/>
+            <rect x="20" y="18" width="3" height="4" fill="#1b3336"/>
+            <rect x="4" y="25" width="24" height="2" fill="#f2a7bc" opacity="0.75"/>
           </svg>`,
-      8: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="12" y="34" width="18" height="10" rx="2" fill="currentColor" fill-opacity="0.18"/>
-            <rect x="34" y="34" width="18" height="10" rx="2" fill="currentColor" fill-opacity="0.18"/>
-            <rect x="22" y="22" width="20" height="10" rx="2" fill="currentColor" fill-opacity="0.24"/>
-            <path d="M14 52l14-14M44 12l6 6-14 14-6-6 14-14z" fill="currentColor" fill-opacity="0.15"/>
+      8: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="8" y="5" width="16" height="5" fill="#a2b4c9"/>
+            <rect x="9" y="6" width="14" height="2" fill="#c3d3e6"/>
+            <rect x="4" y="11" width="10" height="6" fill="#7a8ca3"/>
+            <rect x="16" y="11" width="12" height="6" fill="#91a3b8"/>
+            <rect x="5" y="18" width="13" height="6" fill="#67798f"/>
+            <rect x="20" y="18" width="8" height="6" fill="#7a8ca3"/>
+            <rect x="12" y="24" width="14" height="4" fill="#526275"/>
+            <rect x="21" y="4" width="6" height="4" fill="#d9a043"/>
           </svg>`,
-      9: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 28h28v10c0 9-6 14-14 14s-14-5-14-14V28z" fill="currentColor" fill-opacity="0.2"/>
-            <path d="M14 28h36M14 32c-3 0-3 5 0 5M50 32c3 0 3 5 0 5"/>
-            <path d="M24 20c0-4 3-4 3-8M32 21c0-4 3-4 3-8M40 20c0-4 3-4 3-8" opacity="0.7"/>
+      9: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="10" y="3" width="3" height="4" fill="#e6f2ed"/>
+            <rect x="16" y="2" width="3" height="5" fill="#ffffff"/>
+            <rect x="21" y="4" width="2" height="3" fill="#e6f2ed"/>
+            <rect x="6" y="9" width="20" height="4" fill="#9cc4b4"/>
+            <rect x="8" y="13" width="16" height="9" fill="#527566"/>
+            <rect x="10" y="14" width="4" height="6" fill="#709988"/>
+            <rect x="4" y="12" width="3" height="4" fill="#8cb5a4"/>
+            <rect x="25" y="12" width="3" height="4" fill="#8cb5a4"/>
+            <rect x="10" y="22" width="12" height="4" fill="#3a5449"/>
+            <rect x="9" y="26" width="14" height="2" fill="#e06c4b"/>
           </svg>`,
-      10: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 52V20c0-6 8-6 8 0" />
-            <path d="M28 38c0-6 5-10 12-10 6 0 11 4 11 10 0 5-4 8-9 8H34c-4 0-6-3-6-8z" fill="currentColor" fill-opacity="0.18"/>
-            <circle cx="47" cy="36" r="4" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M34 46v6M44 46v6"/>
+      10: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="22" y="4" width="4" height="4" fill="#fff099"/>
+            <rect x="5" y="6" width="2" height="20" fill="#c49a5c"/>
+            <rect x="6" y="5" width="4" height="2" fill="#c49a5c"/>
+            <rect x="9" y="11" width="13" height="9" fill="#f0f4ef"/>
+            <rect x="8" y="13" width="15" height="5" fill="#dce8de"/>
+            <rect x="21" y="12" width="6" height="5" fill="#3b3632"/>
+            <rect x="23" y="13" width="1" height="1" fill="#ffffff"/>
+            <rect x="11" y="20" width="3" height="6" fill="#3b3632"/>
+            <rect x="18" y="20" width="3" height="6" fill="#3b3632"/>
+            <rect x="6" y="26" width="20" height="2" fill="#4f755a"/>
           </svg>`,
-      11: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 50L44 22"/>
-            <path d="M32 14c8 1 15 8 16 16l-5-4-7-7-4-5z" fill="currentColor" fill-opacity="0.22"/>
-            <polygon points="22,16 28,22 22,28 16,22" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M38 42l8-6 6 6-8 6z" fill="currentColor" fill-opacity="0.16"/>
+      11: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="7" y="5" width="14" height="4" fill="#c3d0e0"/>
+            <rect x="19" y="8" width="4" height="6" fill="#9aa8ba"/>
+            <rect x="14" y="9" width="3" height="17" fill="#8c6239"/>
+            <rect x="11" y="17" width="3" height="9" fill="#6b4826"/>
+            <rect x="20" y="19" width="7" height="7" fill="#4da8d6"/>
+            <rect x="22" y="20" width="3" height="4" fill="#99e6ff"/>
+            <rect x="23" y="21" width="1" height="2" fill="#ffffff"/>
           </svg>`,
-      12: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 50c-2-12-2-24 2-36M28 50V12M34 50c2-12 2-24-2-36" opacity="0.85"/>
-            <path d="M18 35h20" stroke-width="2.2"/>
-            <path d="M40 16c10 2 14 14 6 22l-4-3c5-5 3-13-4-15l2-4z" fill="currentColor" fill-opacity="0.2"/>
-            <path d="M42 38l-6 12"/>
+      12: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="10" y="4" width="3" height="8" fill="#f0d070"/>
+            <rect x="15" y="5" width="3" height="8" fill="#d9ad48"/>
+            <rect x="8" y="13" width="12" height="3" fill="#a8792d"/>
+            <rect x="11" y="16" width="6" height="10" fill="#d9ad48"/>
+            <rect x="20" y="7" width="5" height="3" fill="#cbd5e1"/>
+            <rect x="23" y="10" width="3" height="10" fill="#94a3b8"/>
+            <rect x="21" y="20" width="3" height="7" fill="#7c532e"/>
+            <rect x="6" y="26" width="20" height="2" fill="#5e5246"/>
           </svg>`,
-      13: `<svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 42c-2-12 4-24 10-28 2 6 4 10 6 12 2-2 4-6 6-12 6 4 12 16 10 28H16z" fill="currentColor" fill-opacity="0.18"/>
-            <path d="M16 42h32v5H16z" fill="currentColor" fill-opacity="0.28"/>
-            <circle cx="14" cy="18" r="2.5" fill="currentColor"/>
-            <circle cx="32" cy="11" r="2.5" fill="currentColor"/>
-            <circle cx="50" cy="18" r="2.5" fill="currentColor"/>
-            <path d="M26 14c-6-4-10-1-12 2M38 14c6-4 10-1 12 2"/>
+      13: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
+            <rect x="14" y="3" width="4" height="4" fill="#ffe066"/>
+            <rect x="4" y="7" width="4" height="4" fill="#ffe066"/>
+            <rect x="24" y="7" width="4" height="4" fill="#ffe066"/>
+            <rect x="6" y="10" width="7" height="10" fill="#d65a74"/>
+            <rect x="19" y="10" width="7" height="10" fill="#7c63b8"/>
+            <rect x="12" y="7" width="8" height="13" fill="#e8925a"/>
+            <rect x="14" y="9" width="4" height="9" fill="#f5b878"/>
+            <rect x="7" y="20" width="18" height="5" fill="#f0c05a"/>
+            <rect x="9" y="22" width="14" height="2" fill="#ffe89e"/>
+            <rect x="10" y="25" width="12" height="3" fill="#9c6a24"/>
           </svg>`
     };
 
@@ -743,19 +900,19 @@
     }
 
     const RANK_INFO = {
-      1:  { name: '달무티',   en: 'Dalmuti',    color: 'from-[#c49a5c]/45 to-[#8f6d3b]/35', border: 'border-[#d6b278]/55', text: 'text-[#efe1c4]', icon: '👑' },
-      2:  { name: '대주교',   en: 'Archbishop', color: 'from-[#b5845a]/45 to-[#7d5636]/35', border: 'border-[#cca07a]/50', text: 'text-[#edd9c7]', icon: '⛪' },
-      3:  { name: '시종장',   en: 'Marshal',    color: 'from-[#7f74a6]/45 to-[#534b75]/35', border: 'border-[#a59bc7]/50', text: 'text-[#e0dcf0]', icon: '⚔️' },
-      4:  { name: '남작부인', en: 'Baroness',   color: 'from-[#8c6e9c]/45 to-[#5e476b]/35', border: 'border-[#b397c2]/50', text: 'text-[#e6d9ed]', icon: '💍' },
-      5:  { name: '수녀원장', en: 'Abbess',     color: 'from-[#737ca8]/45 to-[#4c5378]/35', border: 'border-[#9ca5cf]/50', text: 'text-[#dce0f2]', icon: '🕯️' },
-      6:  { name: '기사',     en: 'Knight',     color: 'from-[#6388a3]/45 to-[#405c70]/35', border: 'border-[#8eb2cc]/50', text: 'text-[#d7e6f0]', icon: '🛡️' },
-      7:  { name: '재봉사',   en: 'Seamstress', color: 'from-[#5e8f94]/45 to-[#3d6166]/35', border: 'border-[#88b6ba]/50', text: 'text-[#d6eaec]', icon: '🪡' },
-      8:  { name: '석공',     en: 'Mason',      color: 'from-[#67798f]/45 to-[#435163]/35', border: 'border-[#91a3b8]/50', text: 'text-[#dbe3ec]', icon: '🧱' },
-      9:  { name: '요리사',   en: 'Cook',       color: 'from-[#638c7b]/45 to-[#405e51]/35', border: 'border-[#8cb5a4]/50', text: 'text-[#d8ebe3]', icon: '🍲' },
-      10: { name: '양치기',   en: 'Shepherd',   color: 'from-[#6c8a72]/45 to-[#465c4b]/35', border: 'border-[#94b39a]/50', text: 'text-[#dce8de]', icon: '🐑' },
-      11: { name: '광부',     en: 'Miner',      color: 'from-[#6e7382]/45 to-[#474b57]/35', border: 'border-[#959aa8]/45', text: 'text-[#dfe1e8]', icon: '⛏️' },
-      12: { name: '농노',     en: 'Peasant',    color: 'from-[#7a746c]/45 to-[#4f4b45]/35', border: 'border-[#a19b92]/45', text: 'text-[#e6e2dc]', icon: '🌾' },
-      13: { name: '어릿광대', en: 'Jester',     color: 'from-[#a66877]/50 via-[#7f6d99]/40 to-[#b08e5d]/45', border: 'border-[#cca0ab]/55', text: 'text-[#f2e4e8]', icon: '🃏' }
+      1:  { name: '달무티',   en: 'Dalmuti',    color: 'from-[#fbf3dc] to-[#ecd8a6]', border: 'border-[#b8862d]', ink: 'text-[#7c4d0e]', inner: 'border-[#c9983e]/55', ribbon: 'bg-[#8f5c14] text-[#fff6dc]', icon: '👑' },
+      2:  { name: '대주교',   en: 'Archbishop', color: 'from-[#f9efe4] to-[#ead2bc]', border: 'border-[#a65e38]', ink: 'text-[#75381b]', inner: 'border-[#b87148]/50', ribbon: 'bg-[#7d3e1e] text-[#fdf2e9]', icon: '⛪' },
+      3:  { name: '시종장',   en: 'Marshal',    color: 'from-[#f2eef8] to-[#dcd3eb]', border: 'border-[#6b5b95]', ink: 'text-[#44366b]', inner: 'border-[#8272ad]/50', ribbon: 'bg-[#4c3d75] text-[#f3effa]', icon: '⚔️' },
+      4:  { name: '남작부인', en: 'Baroness',   color: 'from-[#f6eef7] to-[#e3d1e8]', border: 'border-[#875c94]', ink: 'text-[#5c3569]', inner: 'border-[#9d71ab]/50', ribbon: 'bg-[#643b73] text-[#f8f0fa]', icon: '💍' },
+      5:  { name: '수녀원장', en: 'Abbess',     color: 'from-[#eef0f9] to-[#d4d9ed]', border: 'border-[#556191]', ink: 'text-[#333d66]', inner: 'border-[#6b77a8]/50', ribbon: 'bg-[#3b4673] text-[#eef1fa]', icon: '🕯️' },
+      6:  { name: '기사',     en: 'Knight',     color: 'from-[#edf4f9] to-[#d0e0ed]', border: 'border-[#466f8f]', ink: 'text-[#254966]', inner: 'border-[#5c86a6]/50', ribbon: 'bg-[#2c5373] text-[#edf6fc]', icon: '🛡️' },
+      7:  { name: '재봉사',   en: 'Seamstress', color: 'from-[#ecf5f5] to-[#cfe3e3]', border: 'border-[#3f757a]', ink: 'text-[#204f54]', inner: 'border-[#558c91]/50', ribbon: 'bg-[#25595e] text-[#ecf7f7]', icon: '🪡' },
+      8:  { name: '석공',     en: 'Mason',      color: 'from-[#eff2f6] to-[#d6dde6]', border: 'border-[#4d6075]', ink: 'text-[#2c3c4f]', inner: 'border-[#63768c]/50', ribbon: 'bg-[#34465c] text-[#f0f4f8]', icon: '🧱' },
+      9:  { name: '요리사',   en: 'Cook',       color: 'from-[#edf5f1] to-[#cfe3d9]', border: 'border-[#40705c]', ink: 'text-[#204a38]', inner: 'border-[#558772]/50', ribbon: 'bg-[#265441] text-[#edf7f2]', icon: '🍲' },
+      10: { name: '양치기',   en: 'Shepherd',   color: 'from-[#eff5ef] to-[#d5e3d7]', border: 'border-[#4c6e53]', ink: 'text-[#29472f]', inner: 'border-[#628569]/50', ribbon: 'bg-[#305237] text-[#eff7f0]', icon: '🐑' },
+      11: { name: '광부',     en: 'Miner',      color: 'from-[#f0f1f4] to-[#d8dae0]', border: 'border-[#545969]', ink: 'text-[#313542]', inner: 'border-[#6a6f80]/45', ribbon: 'bg-[#3b3f4f] text-[#f2f3f7]', icon: '⛏️' },
+      12: { name: '농노',     en: 'Peasant',    color: 'from-[#f3f0eb] to-[#ded8ce]', border: 'border-[#665f56]', ink: 'text-[#3d3831]', inner: 'border-[#7d756b]/45', ribbon: 'bg-[#4a433b] text-[#f5f2ed]', icon: '🌾' },
+      13: { name: '어릿광대', en: 'Jester',     color: 'from-[#faeef2] via-[#f2ecf7] to-[#faf2e3]', border: 'border-[#9e475e]', ink: 'text-[#78243b]', inner: 'border-[#b55e75]/55', ribbon: 'bg-[#822841] text-[#fff0f4]', icon: '🃏' }
     };
 
     function getTitleByPlacement(idx, total) {
@@ -860,8 +1017,12 @@
       speedTimer: null,
       speedTick: null,
       speedSecLeft: 0,
+      roomCode: '',
+      fbPollTimer: null,
+      lastSeq: -1,
+      seenActionIds: new Set(),
       hostSlots: [],
-      guestPeer: { pc: null, dc: null, connected: false, roster: [] }
+      guestRoster: []
     };
 
     try {
@@ -881,176 +1042,93 @@
       document.getElementById('btnLeave').classList.toggle('hidden', isHome);
     }
 
-    // ==================== WEBRTC HELPERS (Serverless Discord Code Exchange) ====================
-    const RTC_CONFIG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+    // ==================== FIREBASE RTDB REST MULTIPLAYER ====================
+    const FIREBASE_DB_URL = 'https://dalmuti-e865f-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-    function toBase64Url(bytes) {
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-    function fromBase64Url(str) {
-      const pad = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
-      const bin = atob(pad);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes;
-    }
-    async function encodeSignal(obj) {
-      const jsonBytes = new TextEncoder().encode(JSON.stringify(obj));
-      if (typeof CompressionStream !== 'undefined') {
-        try {
-          const cs = new CompressionStream('deflate-raw');
-          const writer = cs.writable.getWriter();
-          writer.write(jsonBytes);
-          writer.close();
-          const buf = await new Response(cs.readable).arrayBuffer();
-          return 'DM1:' + toBase64Url(new Uint8Array(buf));
-        } catch (_) {}
-      }
-      return 'DM0:' + toBase64Url(jsonBytes);
-    }
-    async function decodeSignal(str) {
-      const match = String(str || '').match(/DM([01]):([A-Za-z0-9_\s-]+)/);
-      if (match) {
-        const ver = match[1];
-        const token = match[2].replace(/\s+/g, '');
-        const bytes = fromBase64Url(token);
-        if (ver === '1' && typeof DecompressionStream !== 'undefined') {
-          const ds = new DecompressionStream('deflate-raw');
-          const writer = ds.writable.getWriter();
-          writer.write(bytes);
-          writer.close();
-          const buf = await new Response(ds.readable).arrayBuffer();
-          return JSON.parse(new TextDecoder().decode(buf));
-        }
-        return JSON.parse(new TextDecoder().decode(bytes));
-      }
-      const clean = str.trim();
-      const json = decodeURIComponent(escape(atob(clean)));
-      return JSON.parse(json);
+    async function fbRequest(path, method = 'GET', body = undefined) {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body !== undefined) opts.body = JSON.stringify(body);
+      const res = await fetch(`${FIREBASE_DB_URL}${path}.json`, opts);
+      if (!res.ok) throw new Error(`HTTP_${res.status}`);
+      return res.json();
     }
 
-    function waitIceComplete(pc, timeoutMs = 2500) {
-      return new Promise(resolve => {
-        if (pc.iceGatheringState === 'complete') return resolve();
-        let done = false;
-        const finish = () => { if (!done) { done = true; resolve(); } };
-        pc.addEventListener('icegatheringstatechange', () => {
-          if (pc.iceGatheringState === 'complete') finish();
-        });
-        setTimeout(finish, timeoutMs);
-      });
-    }
-
-    // ==================== HOST P2P LOBBY ====================
-    function setupHostLobby(totalPlayers) {
+    async function setupHostLobby(totalPlayers) {
       cleanupConnections();
       App.mode = 'host';
       App.myId = 'p0';
+      App.roomCode = String(Math.floor(1000 + Math.random() * 9000));
       App.hostSlots = [];
       for (let i = 1; i < totalPlayers; i++) {
         App.hostSlots.push({
           idx: i,
           id: `p${i}`,
           status: 'bot',
-          pc: null,
-          dc: null,
           peerName: `AI 봇 ${i}`,
-          autoPass: true,
-          offerCode: ''
+          autoPass: true
         });
       }
+      document.getElementById('hostRoomCodeDisplay').textContent = App.roomCode;
       renderHostSlots();
       showView('viewHostLobby');
-    }
 
-    async function hostGenerateOffer(slotIdx) {
-      const slot = App.hostSlots.find(s => s.idx === slotIdx);
-      if (!slot) return;
-      if (slot.pc) { try { slot.pc.close(); } catch (_) {} }
-
-      const pc = new RTCPeerConnection(RTC_CONFIG);
-      const dc = pc.createDataChannel('dalmuti', { ordered: true });
-      slot.pc = pc;
-      slot.dc = dc;
-      slot.status = 'waiting';
-      slot.offerCode = '생성 중...';
-      renderHostSlots();
-
-      dc.onopen = () => {
-        slot.status = 'connected';
-        showToast(`${slot.peerName} 님이 연결되었습니다!`, 'success');
-        renderHostSlots();
-        broadcastRoster();
-      };
-      dc.onclose = () => {
-        if (slot.status === 'connected') {
-          slot.status = 'bot';
-          slot.peerName = `AI 봇 ${slot.idx} (연결끊김)`;
-          showToast(`플레이어 연결이 끊겨 AI로 전환됩니다.`, 'warn');
-          if (App.game) {
-            const p = App.game.players.find(pl => pl.id === slot.id);
-            if (p) { p.isBot = true; p.name = slot.peerName; }
-            broadcastGameState();
-            scheduleAiIfNeeded();
-          }
-          renderHostSlots();
-        }
-      };
-      dc.onmessage = (ev) => {
-        try {
-          const msg = JSON.parse(ev.data);
-          handleHostReceive(slot, msg);
-        } catch (_) {}
-      };
-
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      await waitIceComplete(pc);
-      slot.offerCode = await encodeSignal({ sdp: pc.localDescription, hostName: App.myNickname, slotId: slot.id });
-      renderHostSlots();
-    }
-
-    async function hostAcceptAnswer(slotIdx, answerText) {
-      const slot = App.hostSlots.find(s => s.idx === slotIdx);
-      if (!slot || !slot.pc) return showToast('먼저 초대 코드를 생성해주세요.', 'warn');
-      if (slot.status === 'connected' || slot.pc.signalingState === 'stable' || slot.connecting) {
-        return;
-      }
-      slot.connecting = true;
-      let data;
       try {
-        data = await decodeSignal(answerText);
-        if (!data || !data.sdp) throw new Error('NO_SDP');
-      } catch (_) {
-        slot.connecting = false;
-        return showToast('코드를 해석할 수 없습니다. 응답 코드 전체가 복사되었는지 확인해주세요.', 'error');
-      }
-      if (data.sdp.type !== 'answer') {
-        slot.connecting = false;
-        return showToast('초대 코드(DM1)를 넣으셨습니다! 친구가 보낸 응답 코드를 넣어주세요.', 'warn');
-      }
-      try {
-        slot.peerName = data.name || `친구 ${slotIdx}`;
-        await slot.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
-        showToast('연결을 시도하는 중입니다... 잠시만 기다려주세요.', 'info');
+        await fbRequest(`/rooms/${App.roomCode}`, 'PUT', {
+          createdAt: Date.now(),
+          totalPlayers,
+          hostName: App.myNickname,
+          players: {
+            p0: { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled }
+          },
+          actions: {},
+          state: null
+        });
+        showToast(`방 번호 ${App.roomCode} 생성 완료!`, 'success');
+        startHostPolling();
       } catch (err) {
-        slot.connecting = false;
-        showToast('연결 수락 실패: 이 슬롯의 초대 코드로 만든 응답 코드인지 확인해주세요.', 'error');
+        showToast('Firebase 연결 실패: 인터넷 또는 DB 보안 규칙을 확인해주세요.', 'error');
       }
     }
 
-    function broadcastRoster() {
-      const roster = [
-        { id: 'p0', name: App.myNickname, isBot: false },
-        ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected' }))
-      ];
-      App.hostSlots.forEach(s => {
-        if (s.dc && s.dc.readyState === 'open') {
-          s.dc.send(JSON.stringify({ type: 'ROSTER', roster }));
-        }
-      });
+    function startHostPolling() {
+      if (App.fbPollTimer) clearInterval(App.fbPollTimer);
+      App.fbPollTimer = setInterval(async () => {
+        if (App.mode !== 'host' || !App.roomCode) return;
+        try {
+          if (!App.game) {
+            const playersObj = await fbRequest(`/rooms/${App.roomCode}/players`);
+            if (playersObj) {
+              let changed = false;
+              App.hostSlots.forEach(slot => {
+                const remote = playersObj[slot.id];
+                if (remote && !remote.isBot) {
+                  if (slot.status !== 'connected' || slot.peerName !== remote.name) {
+                    if (slot.status !== 'connected') showToast(`${remote.name} 님이 입장했습니다!`, 'success');
+                    slot.status = 'connected';
+                    slot.peerName = remote.name;
+                    slot.autoPass = remote.autoPass !== false;
+                    changed = true;
+                  }
+                }
+              });
+              if (changed) renderHostSlots();
+            }
+          } else {
+            const actionsObj = await fbRequest(`/rooms/${App.roomCode}/actions`);
+            if (actionsObj) {
+              const keys = Object.keys(actionsObj).sort();
+              for (const k of keys) {
+                if (App.seenActionIds.has(k)) continue;
+                App.seenActionIds.add(k);
+                const act = actionsObj[k];
+                if (act && act.playerId) {
+                  handleHostReceive({ id: act.playerId }, act);
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }, 850);
     }
 
     function renderHostSlots() {
@@ -1058,157 +1136,139 @@
       container.innerHTML = '';
 
       const hostEl = document.createElement('div');
-      hostEl.className = 'rounded-xl border border-amber-500/40 bg-slate-900/80 p-4';
+      hostEl.className = 'glass-sub p-4 border-[#f0c05a]/45';
       hostEl.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-300">방장</span>
+            <span class="rounded bg-[#c49a5c]/25 px-2 py-0.5 text-[11px] font-bold text-[#f0c05a]">방장</span>
             <span class="text-sm font-bold text-white">${formatNicknameHtml(App.myNickname)}</span>
           </div>
-          <span class="text-xs font-semibold text-emerald-400">준비 완료</span>
+          <span class="text-xs font-semibold text-[#9bc4b3]">준비 완료</span>
         </div>
       `;
       container.appendChild(hostEl);
 
       App.hostSlots.forEach(slot => {
         const el = document.createElement('div');
-        el.className = `rounded-xl border p-4 ${slot.status === 'connected' ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-slate-700/80 bg-slate-900/70'}`;
-
+        el.className = `glass-sub p-4 ${slot.status === 'connected' ? 'border-[#7ca392]/60 bg-[#5d8574]/15' : ''}`;
         if (slot.status === 'connected') {
           el.innerHTML = `
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">친구</span>
+                <span class="rounded bg-[#5d8574]/35 px-2 py-0.5 text-[11px] font-bold text-[#b8decb]">친구</span>
                 <span class="text-sm font-bold text-white">${formatNicknameHtml(slot.peerName)}</span>
               </div>
-              <span class="flex items-center gap-1 text-xs font-semibold text-emerald-400">● 연결됨</span>
-            </div>
-          `;
-        } else if (slot.status === 'bot') {
-          el.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="rounded bg-slate-700 px-2 py-0.5 text-[11px] font-bold text-slate-300">빈자리 (AI)</span>
-                <span class="ml-1.5 text-sm font-semibold text-slate-300">${escapeHtml(slot.peerName)}</span>
-              </div>
-              <button type="button" data-gen-offer="${slot.idx}" class="rounded-lg bg-[#5865f2] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#4752c4]">
-                친구 초대 코드 생성
-              </button>
+              <span class="text-xs font-semibold text-[#9bc4b3]">● 입장함</span>
             </div>
           `;
         } else {
           el.innerHTML = `
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-indigo-300">슬롯 ${slot.idx + 1} — 초대 대기 중</span>
-                <button type="button" data-copy-offer="${slot.idx}" class="rounded bg-slate-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-600">초대 코드 복사</button>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="rounded bg-white/10 px-2 py-0.5 text-[11px] font-bold text-slate-300">대기 / AI</span>
+                <span class="ml-1.5 text-sm font-semibold text-slate-400">${escapeHtml(slot.peerName)}</span>
               </div>
-              <textarea readonly rows="2" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2 font-mono text-[10px] text-indigo-200">${escapeHtml(slot.offerCode)}</textarea>
-              <div class="flex gap-2">
-                <input type="text" data-answer-input="${slot.idx}" placeholder="친구의 응답 코드 붙여넣기..." class="flex-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 font-mono text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
-                <button type="button" data-accept-answer="${slot.idx}" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500">연결</button>
-              </div>
+              <span class="text-[11px] text-slate-500">친구 입장 대기 중</span>
             </div>
           `;
         }
         container.appendChild(el);
       });
-
-      container.querySelectorAll('[data-gen-offer]').forEach(btn => {
-        btn.addEventListener('click', () => hostGenerateOffer(Number(btn.dataset.genOffer)));
-      });
-      container.querySelectorAll('[data-copy-offer]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = App.hostSlots.find(x => x.idx === Number(btn.dataset.copyOffer));
-          if (s) copyText(s.offerCode, '초대 코드');
-        });
-      });
-      container.querySelectorAll('[data-accept-answer]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.acceptAnswer);
-          const inp = container.querySelector(`[data-answer-input="${idx}"]`);
-          if (inp && inp.value.trim()) hostAcceptAnswer(idx, inp.value);
-        });
-      });
-      container.querySelectorAll('[data-answer-input]').forEach(inp => {
-        inp.addEventListener('input', () => {
-          if (/DM[01]:[A-Za-z0-9_-]{20,}/.test(inp.value)) {
-            hostAcceptAnswer(Number(inp.dataset.answerInput), inp.value);
-          }
-        });
-      });
     }
 
-    // ==================== GUEST P2P LOBBY ====================
+    // ==================== GUEST LOBBY (FIREBASE ROOM) ====================
     function setupGuestLobby() {
       cleanupConnections();
       App.mode = 'guest';
-      document.getElementById('inputGuestOffer').value = '';
-      document.getElementById('outputGuestAnswer').value = '';
-      document.getElementById('guestStep2').classList.add('hidden');
+      document.getElementById('inputRoomCode').value = '';
       document.getElementById('guestConnectedBox').classList.add('hidden');
       showView('viewGuestLobby');
     }
 
-    let isGuestAnswering = false;
-    async function guestCreateAnswer() {
-      if (isGuestAnswering) return;
-      const raw = document.getElementById('inputGuestOffer').value.trim();
-      if (!raw) return showToast('호스트의 초대 코드를 붙여넣어 주세요.', 'warn');
-      isGuestAnswering = true;
+    async function joinRoomByCode(codeRaw) {
+      const code = String(codeRaw || '').trim();
+      if (!/^[0-9]{4}$/.test(code)) return showToast('4자리 숫자 방 번호를 입력해주세요.', 'warn');
       try {
-        const data = await decodeSignal(raw);
-        if (!data || !data.sdp) throw new Error('Invalid');
-        if (data.sdp.type !== 'offer') {
-          isGuestAnswering = false;
-          return showToast('응답 코드가 아니라 호스트의 초대 코드를 붙여넣어 주세요.', 'warn');
+        const room = await fbRequest(`/rooms/${code}`);
+        if (!room) return showToast('존재하지 않는 방 번호입니다.', 'error');
+        const playersObj = room.players || {};
+        const total = room.totalPlayers || 6;
+
+        // Reconnect if same nickname exists, else claim next free slot p1..p{total-1}
+        let assignedId = null;
+        for (let i = 1; i < total; i++) {
+          const pid = `p${i}`;
+          if (playersObj[pid] && playersObj[pid].name === App.myNickname) {
+            assignedId = pid;
+            break;
+          }
         }
-        App.myId = data.slotId || 'p1';
+        if (!assignedId) {
+          for (let i = 1; i < total; i++) {
+            const pid = `p${i}`;
+            if (!playersObj[pid]) {
+              assignedId = pid;
+              break;
+            }
+          }
+        }
+        if (!assignedId) return showToast('방이 이미 꽉 찼습니다.', 'warn');
 
-        const pc = new RTCPeerConnection(RTC_CONFIG);
-        App.guestPeer.pc = pc;
+        App.roomCode = code;
+        App.myId = assignedId;
+        await fbRequest(`/rooms/${code}/players/${assignedId}`, 'PUT', {
+          id: assignedId,
+          name: App.myNickname,
+          isBot: false,
+          autoPass: App.autoPassEnabled
+        });
 
-        pc.ondatachannel = (ev) => {
-          const dc = ev.channel;
-          App.guestPeer.dc = dc;
-          dc.onopen = () => {
-            App.guestPeer.connected = true;
-            sendToHost({ type: 'SET_AUTOPASS', enabled: App.autoPassEnabled });
-            document.getElementById('guestConnStatus').classList.add('hidden');
-            document.getElementById('guestConnectedBox').classList.remove('hidden');
-            showToast('호스트 방에 입장했습니다!', 'success');
-          };
-          dc.onclose = () => {
-            showToast('호스트와의 연결이 끊어졌습니다.', 'error');
-          };
-          dc.onmessage = (msgEv) => {
-            try {
-              const msg = JSON.parse(msgEv.data);
-              handleGuestReceive(msg);
-            } catch (_) {}
-          };
-        };
-
-        await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        await waitIceComplete(pc);
-
-        const answerCode = await encodeSignal({ sdp: pc.localDescription, name: App.myNickname });
-        document.getElementById('outputGuestAnswer').value = answerCode;
-        document.getElementById('guestStep2').classList.remove('hidden');
-        copyText(answerCode, '응답 코드');
-      } catch (_) {
-        showToast('초대 코드를 해석할 수 없습니다. 전체가 복사되었는지 확인하세요.', 'error');
-      } finally {
-        isGuestAnswering = false;
+        document.getElementById('guestJoinedCode').textContent = code;
+        document.getElementById('guestConnectedBox').classList.remove('hidden');
+        showToast(`${code}번 방에 입장했습니다!`, 'success');
+        startGuestPolling();
+      } catch (err) {
+        showToast('방 입장 실패: 네트워크 또는 Firebase 규칙을 확인해주세요.', 'error');
       }
     }
 
-    function sendToHost(payload) {
-      if (App.guestPeer.dc && App.guestPeer.dc.readyState === 'open') {
-        App.guestPeer.dc.send(JSON.stringify(payload));
-      }
+    function startGuestPolling() {
+      if (App.fbPollTimer) clearInterval(App.fbPollTimer);
+      App.fbPollTimer = setInterval(async () => {
+        if (App.mode !== 'guest' || !App.roomCode) return;
+        try {
+          const room = await fbRequest(`/rooms/${App.roomCode}`);
+          if (!room) return;
+          if (room.players) {
+            const box = document.getElementById('guestLobbyRoster');
+            const list = Object.values(room.players);
+            box.innerHTML = list.map(r => `
+              <span class="rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-slate-200">
+                ${formatNicknameHtml(r.name)}
+              </span>
+            `).join('');
+          }
+          if (room.state && room.state.seq !== undefined && room.state.seq !== App.lastSeq) {
+            App.lastSeq = room.state.seq;
+            handleGuestReceive({ type: 'STATE', state: room.state });
+          }
+          if (room.lastEmote && room.lastEmote.id && !App.seenActionIds.has(room.lastEmote.id)) {
+            App.seenActionIds.add(room.lastEmote.id);
+            showEmoteOnPlayer(room.lastEmote.playerId, room.lastEmote.emote);
+          }
+        } catch (_) {}
+      }, 850);
+    }
+
+    async function sendToHost(payload) {
+      if (!App.roomCode) return;
+      try {
+        await fbRequest(`/rooms/${App.roomCode}/actions`, 'POST', {
+          ...payload,
+          playerId: App.myId,
+          ts: Date.now()
+        });
+      } catch (_) {}
     }
 
     function cleanupConnections() {
@@ -1216,12 +1276,11 @@
       if (App.autoPassTimer) { clearTimeout(App.autoPassTimer); App.autoPassTimer = null; }
       if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
       if (App.speedTick) { clearInterval(App.speedTick); App.speedTick = null; }
-      if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
-      if (App.speedTick) { clearInterval(App.speedTick); App.speedTick = null; }
-      App.hostSlots.forEach(s => { if (s.pc) try { s.pc.close(); } catch (_) {} });
+      if (App.fbPollTimer) { clearInterval(App.fbPollTimer); App.fbPollTimer = null; }
       App.hostSlots = [];
-      if (App.guestPeer.pc) { try { App.guestPeer.pc.close(); } catch (_) {} }
-      App.guestPeer = { pc: null, dc: null, connected: false, roster: [] };
+      App.roomCode = '';
+      App.lastSeq = -1;
+      App.seenActionIds.clear();
       App.game = null;
     }
 
@@ -1299,6 +1358,7 @@
         phase: 'playing',
         turnIndex: 0,
         trick: null,
+        trickHistory: [],
         lastPlayedIndex: -1,
         finishedCount: 0,
         revCandidates: [],
@@ -1343,6 +1403,7 @@
         p.nextRoundFlags = {};
       });
       g.trick = null;
+      g.trickHistory = [];
       g.lastPlayedIndex = -1;
       g.finishedCount = 0;
       g.taxPending = [];
@@ -2008,6 +2069,8 @@
         player.augUsed = true;
         addLog(`[증강·안전한 선공] 이 카드는 2단계 이상 강한 카드로만 막을 수 있습니다!`);
       }
+      g.trickHistory = g.trickHistory || [];
+      g.trickHistory.push({ playedByName: player.name, rank: evalRes.rank, count: declaredCount, cards: [...cards] });
       g.lastPlayedIndex = pIdx;
       g.players.forEach(pl => { pl.passedCurrentBeat = false; });
 
@@ -2166,6 +2229,7 @@
         }
 
         g.trick = null;
+        g.trickHistory = [];
         g.players.forEach(p => { p.passed = false; p.passedCurrentBeat = false; });
         g.lastPlayedIndex = pIdx;
         player.augUsed = true;
@@ -2303,6 +2367,7 @@
         }
 
         g.trick = null;
+        g.trickHistory = [];
         g.players.forEach(p => { p.passed = false; p.passedCurrentBeat = false; });
 
         let nextLead = g.lastPlayedIndex;
@@ -2499,6 +2564,7 @@
         phase: g.phase,
         turnIndex: g.turnIndex,
         trick: g.trick,
+        trickHistory: g.trickHistory || [],
         lastPlayedIndex: g.lastPlayedIndex,
         revCandidates: g.revCandidates,
         taxPending: g.taxPending,
@@ -2519,36 +2585,27 @@
           augment: p.augment,
           augUsed: p.augUsed,
           augUsesLeft: p.augUsesLeft,
-          augmentChoices: p.id === targetId ? p.augmentChoices : [],
-          augRerollsLeft: p.id === targetId ? (p.augRerollsLeft || 0) : 0,
-          augIntel: p.id === targetId ? p.augIntel : '',
+          augmentChoices: p.augmentChoices || [],
+          augRerollsLeft: p.augRerollsLeft || 0,
+          augIntel: p.augIntel || '',
           handCount: p.hand.length,
-          hand: p.id === targetId ? p.hand : []
+          hand: p.hand || []
         }))
       };
     }
 
+    let stateSeqCounter = 1;
     function broadcastGameState() {
-      if (App.mode !== 'host' || !App.game) return;
-      App.hostSlots.forEach(slot => {
-        if (slot.dc && slot.dc.readyState === 'open') {
-          const payload = {
-            type: 'STATE',
-            state: sanitizeStateForPlayer(App.game, slot.id)
-          };
-          slot.dc.send(JSON.stringify(payload));
-        }
-      });
+      if (App.mode !== 'host' || !App.game || !App.roomCode) return;
+      const statePayload = sanitizeStateForPlayer(App.game, null);
+      statePayload.seq = stateSeqCounter++;
+      fbRequest(`/rooms/${App.roomCode}/state`, 'PUT', statePayload).catch(() => {});
     }
 
     function broadcastEmote(playerId, emote) {
       showEmoteOnPlayer(playerId, emote);
-      if (App.mode === 'host') {
-        App.hostSlots.forEach(s => {
-          if (s.dc && s.dc.readyState === 'open') {
-            s.dc.send(JSON.stringify({ type: 'EMOTE', playerId, emote }));
-          }
-        });
+      if (App.mode === 'host' && App.roomCode) {
+        fbRequest(`/rooms/${App.roomCode}/lastEmote`, 'PUT', { id: `em_${Date.now()}_${Math.random()}`, playerId, emote }).catch(() => {});
       } else if (App.mode === 'guest') {
         sendToHost({ type: 'EMOTE', playerId, emote });
       }
@@ -2578,11 +2635,9 @@
         }
       } else if (msg.type === 'EMOTE') {
         showEmoteOnPlayer(slot.id, msg.emote);
-        App.hostSlots.forEach(s => {
-          if (s.id !== slot.id && s.dc && s.dc.readyState === 'open') {
-            s.dc.send(JSON.stringify({ type: 'EMOTE', playerId: slot.id, emote: msg.emote }));
-          }
-        });
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastEmote`, 'PUT', { id: `em_${Date.now()}_${Math.random()}`, playerId: slot.id, emote: msg.emote }).catch(() => {});
+        }
       }
     }
 
@@ -2665,7 +2720,7 @@
         document.getElementById('badgeTurnTimer').classList.add('hidden');
       }
 
-      const netLabel = App.mode === 'solo' ? '로컬 AI 모드' : (App.mode === 'host' ? 'P2P 호스트 (디스코드)' : 'P2P 게스트 (디스코드)');
+      const netLabel = App.mode === 'solo' ? '로컬 AI 모드' : (App.mode === 'host' ? `호스트 · 방 ${App.roomCode}` : `게스트 · 방 ${App.roomCode}`);
       document.getElementById('netStatusPill').textContent = netLabel;
 
       const currPlayer = g.players[g.turnIndex];
@@ -2735,11 +2790,44 @@
       tableCards.innerHTML = '';
 
       if (g.trick) {
+        const hist = (g.trickHistory && g.trickHistory.length) ? g.trickHistory : [{ playedByName: g.trick.playedByName, rank: g.trick.rank, count: g.trick.count, cards: g.trick.cards }];
+        const totalOnTable = hist.reduce((s, h) => s + h.cards.length, 0);
         const info = g.trick.rank === 0 ? { name: g.reverseRankOrder ? '어릿광대' : '달무티 암살' } : (RANK_INFO[g.trick.rank] || { name: '특수' });
-        tableTop.innerHTML = `<strong class="text-amber-300">${formatNicknameHtml(g.trick.playedByName)}</strong>님이 낸 카드 (${info.name} ${g.trick.rank} × ${g.trick.count}장)`;
-        g.trick.cards.forEach(c => {
-          tableCards.appendChild(createCardEl(c, false, true));
+        tableTop.innerHTML = `<strong class="text-[#f0c05a]">${formatNicknameHtml(g.trick.playedByName)}</strong>님이 낸 카드 (${info.name} ${g.trick.rank} × ${g.trick.count}장) · <span class="text-[#a8cbb8]">누적 ${totalOnTable}장</span>`;
+
+        const pileWrap = document.createElement('div');
+        pileWrap.className = 'relative flex min-h-[128px] w-full items-center justify-center sm:min-h-[156px]';
+
+        // Previous plays layered underneath like a real card pile
+        const prevPlays = hist.slice(Math.max(0, hist.length - 5), hist.length - 1);
+        prevPlays.forEach((play, pIdx) => {
+          const layer = document.createElement('div');
+          const offsetX = ((pIdx % 2 === 0 ? -1 : 1) * (10 + pIdx * 5));
+          const offsetY = -10 + pIdx * 3;
+          const rot = (pIdx % 2 === 0 ? -5 : 5) - pIdx;
+          layer.className = 'pointer-events-none absolute flex items-center justify-center gap-1.5 opacity-60 brightness-75';
+          layer.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg)`;
+          layer.style.zIndex = String(pIdx + 1);
+          play.cards.forEach(c => {
+            const el = createCardEl(c, false, true);
+            el.classList.remove('card-disabled');
+            layer.appendChild(el);
+          });
+          pileWrap.appendChild(layer);
         });
+
+        // Latest play cleanly on top
+        const topLayer = document.createElement('div');
+        topLayer.className = 'relative z-20 flex flex-wrap items-center justify-center gap-2';
+        g.trick.cards.forEach((c, cIdx) => {
+          const el = createCardEl(c, false, true);
+          el.classList.remove('card-disabled');
+          el.style.transform = `rotate(${cIdx % 2 === 0 ? -2 : 2}deg)`;
+          topLayer.appendChild(el);
+        });
+        pileWrap.appendChild(topLayer);
+        tableCards.appendChild(pileWrap);
+
         if (g.reverseRankOrder) {
           const minPlayable = Math.min(13, g.trick.rank + (g.trick.minRankGap || 1));
           tableBot.textContent = `🔄 역전 룰! 더 높은 숫자(${minPlayable} 이상) ${g.trick.count}장을 내거나 패스하세요.${g.trick.forbidDalmuti ? ' (12 농노 금지)' : ''}`;
@@ -3042,18 +3130,21 @@
       const info = RANK_INFO[card.rank];
       const art = CARD_ART[card.rank] || '';
       const el = document.createElement('div');
-      el.className = `card-tile relative flex h-28 w-[74px] flex-col items-center justify-between overflow-hidden rounded-xl border bg-gradient-to-br p-1.5 shadow-lg sm:h-36 sm:w-24 sm:p-2 ${info.color} ${info.border} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
+      el.className = `card-tile relative flex h-32 w-[78px] flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${info.color} ${info.border} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
       const numLabel = card.rank === 13 ? 'J' : card.rank;
       el.innerHTML = `
-        <div class="pointer-events-none absolute inset-1 rounded-lg border border-white/15"></div>
-        <div class="relative z-10 flex w-full items-start justify-between">
-          <span class="inline-flex min-w-[24px] items-center justify-center rounded-md border border-white/15 bg-black/50 px-1.5 py-0.5 text-sm font-black leading-none text-white shadow-sm sm:min-w-[28px] sm:text-base">${numLabel}</span>
-          <span class="mt-0.5 text-[11px] opacity-85">${info.icon}</span>
+        <div class="pointer-events-none absolute inset-1 border ${info.inner}"></div>
+        <div class="relative z-10 flex w-full items-start justify-between leading-none ${info.ink}">
+          <div class="flex flex-col items-center">
+            <span class="text-sm font-black tracking-tight sm:text-base">${numLabel}</span>
+            <span class="text-[9px] sm:text-[10px]">${info.icon}</span>
+          </div>
+          <span class="rotate-180 text-[10px] font-black opacity-60 sm:text-xs">${numLabel}</span>
         </div>
-        <div class="relative z-10 flex flex-1 items-center justify-center ${info.text} drop-shadow-sm">
+        <div class="relative z-10 flex flex-1 items-center justify-center rounded border border-black/10 bg-[#1c1824]/90 px-1.5 py-0.5 shadow-inner">
           ${art}
         </div>
-        <div class="relative z-10 w-full rounded-md bg-black/45 px-1 py-0.5 text-center text-[10px] font-bold tracking-tight text-slate-100 sm:text-[11px]">
+        <div class="relative z-10 w-full rounded-sm px-1 py-0.5 text-center text-[9px] font-bold tracking-tight shadow-sm sm:text-[10px] ${info.ribbon}">
           ${info.name}
         </div>
       `;
@@ -3216,14 +3307,18 @@
         setupGuestLobby();
       });
 
-      document.getElementById('btnGuestMakeAnswer').addEventListener('click', guestCreateAnswer);
-      document.getElementById('inputGuestOffer').addEventListener('input', (e) => {
-        if (/DM[01]:[A-Za-z0-9_-]{20,}/.test(e.target.value)) {
-          guestCreateAnswer();
-        }
+      document.getElementById('btnCopyRoomCode').addEventListener('click', () => {
+        copyText(App.roomCode, '방 번호');
       });
-      document.getElementById('btnCopyGuestAnswer').addEventListener('click', () => {
-        copyText(document.getElementById('outputGuestAnswer').value, '응답 코드');
+      document.getElementById('btnJoinRoomCode').addEventListener('click', () => {
+        syncNickname();
+        joinRoomByCode(document.getElementById('inputRoomCode').value);
+      });
+      document.getElementById('inputRoomCode').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          syncNickname();
+          joinRoomByCode(document.getElementById('inputRoomCode').value);
+        }
       });
 
       document.getElementById('btnClearSelect').addEventListener('click', () => {
