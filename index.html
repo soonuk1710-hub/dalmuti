@@ -204,6 +204,8 @@
     .nick-fire_neon { background: linear-gradient(90deg, #ff7b54, #ffd166, #ff5d8f, #ff7b54); background-size: 200% auto; -webkit-background-clip: text; color: transparent; animation: nickShimmer 2s linear infinite; }
     @keyframes flexPop { 0% { transform: translateY(8px) scale(0.85); opacity: 0; } 18% { transform: translateY(0) scale(1.04); opacity: 1; } 85% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-6px) scale(0.95); opacity: 0; } }
     .flex-bubble { animation: flexPop 5s ease-out forwards; }
+    @keyframes avatarJump { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-6px) scale(1.12); } }
+    .avatar-jump { animation: avatarJump 0.45s ease-out; }
   </style>
 </head>
 <body class="min-h-[100dvh] overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -230,7 +232,7 @@
         </button>
         <button id="btnProfile" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-2 py-1 text-[11px] font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-          <span>업적·꾸미기 (<span id="hdrAchCount">0</span>/18)</span>
+          <span>캐릭·상점·업적 (<span id="hdrAchCount">0</span>/18 · 💰<span id="hdrCoins">100</span>)</span>
         </button>
         <button id="btnRules" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
@@ -674,6 +676,7 @@
         </div>
       </div>
       <div id="roundOverList" class="mt-4 space-y-2"></div>
+      <div id="roundOverCoinBox" class="mt-3 hidden rounded-xl border border-[#f0c05a]/40 bg-[#c49a5c]/15 px-3.5 py-2 text-center text-xs font-bold text-[#ffe58f]"></div>
       <div id="roundOverRulesBox" class="glass-sub mt-4 hidden p-3">
         <div class="mb-2 text-[11px] font-bold text-[#f0c05a]">⚙️ 다음 라운드 룰 설정 (방장 변경 가능)</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
@@ -712,10 +715,11 @@
     <div class="glass-panel max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center gap-3">
-          <h3 class="text-lg font-bold text-white">🏆 업적 &amp; 꾸미기</h3>
-          <div class="flex gap-1 rounded-lg bg-black/30 p-1 text-xs">
-            <button id="tabAch" type="button" class="rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]">업적 목록</button>
-            <button id="tabCustom" type="button" class="rounded px-3 py-1 font-bold text-slate-300 hover:text-white">내 꾸미기</button>
+          <h3 class="text-lg font-bold text-white">🧑 캐릭터 · 상점 · 업적</h3>
+          <div class="flex flex-wrap gap-1 rounded-lg bg-black/30 p-1 text-xs">
+            <button id="tabShop" type="button" class="rounded px-2.5 py-1 font-bold bg-[#c49a5c] text-[#12141c]">🧑 캐릭터·상점</button>
+            <button id="tabAch" type="button" class="rounded px-2.5 py-1 font-bold text-slate-300 hover:text-white">🏆 업적</button>
+            <button id="tabCustom" type="button" class="rounded px-2.5 py-1 font-bold text-slate-300 hover:text-white">🎨 스킨·칭호</button>
           </div>
         </div>
         <button id="btnCloseProfile" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white">
@@ -723,7 +727,25 @@
         </button>
       </div>
 
-      <div id="panelAch" class="mt-4 grid gap-2.5 sm:grid-cols-2"></div>
+      <div id="panelShop" class="mt-4 space-y-4">
+        <div class="glass-sub flex flex-wrap items-center justify-between gap-3 p-3.5">
+          <div class="flex items-center gap-3">
+            <div id="shopAvatarPreview" class="flex h-16 w-16 items-center justify-center rounded-xl border border-[#d6b278]/50 bg-black/40 p-1"></div>
+            <div>
+              <div class="text-xs font-bold text-white">내 도트 캐릭터</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">파츠를 구매하면 즉시 장착되고 친구들에게도 보입니다.</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnRandomAvatar" type="button" class="rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-slate-700">🎲 랜덤 코디</button>
+            <span class="rounded-lg border border-[#f0c05a]/40 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-extrabold text-[#f0c05a]">💰 <span id="shopCoinsDisplay">100</span> 코인</span>
+          </div>
+        </div>
+        <div id="shopCatFilter" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        <div id="shopPartsContainer" class="space-y-4"></div>
+      </div>
+
+      <div id="panelAch" class="mt-4 hidden grid gap-2.5 sm:grid-cols-2"></div>
 
       <div id="panelCustom" class="mt-4 hidden space-y-5">
         <div>
@@ -829,10 +851,137 @@
       rev_master: { name: '🔄 역전 장인', badge: '🔄 역전 장인' }
     };
 
+    const DEFAULT_AVATAR = { bg: 'slate', skin: 'light', eyes: 'normal', outfit: 'peon', hat: 'hair_brown', prop: 'none', pet: 'none' };
+    const AVATAR_CATEGORIES = [
+      { key: 'bg',     label: '🖼️ 배경' },
+      { key: 'skin',   label: '🧑 피부톤' },
+      { key: 'eyes',   label: '👀 표정' },
+      { key: 'outfit', label: '👕 의상' },
+      { key: 'hat',    label: '👑 모자·헤어' },
+      { key: 'prop',   label: '🍺 손 소품' },
+      { key: 'pet',    label: '🐾 펫·오라' }
+    ];
+    const AVATAR_PARTS = {
+      bg: {
+        slate:   { name: '밤하늘',      price: 0,   svg: '<rect width="32" height="32" fill="#231f2e"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#473e5c" stroke-width="2"/>' },
+        tavern:  { name: '선술집',      price: 50,  svg: '<rect width="32" height="32" fill="#362214"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#a66f38" stroke-width="2"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/>' },
+        emerald: { name: '에메랄드',    price: 100, svg: '<rect width="32" height="32" fill="#143326"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#5ea885" stroke-width="2"/>' },
+        snow:    { name: '겨울 눈꽃',   price: 140, svg: '<rect width="32" height="32" fill="#162b40"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#7dd3fc" stroke-width="2"/><rect x="5" y="5" width="2" height="2" fill="#e0f2fe"/><rect x="24" y="10" width="2" height="2" fill="#e0f2fe"/><rect x="6" y="22" width="2" height="2" fill="#bae6fd"/>' },
+        sunset:  { name: '노을 성벽',   price: 160, svg: '<rect width="32" height="32" fill="#4a1e2e"/><rect y="16" width="32" height="16" fill="#7c2d3b"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#fb923c" stroke-width="2"/>' },
+        royal:   { name: '황금빛',      price: 180, svg: '<rect width="32" height="32" fill="#382910"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#f0c05a" stroke-width="2"/><rect x="5" y="5" width="2" height="2" fill="#fff3b0"/><rect x="25" y="7" width="2" height="2" fill="#fff3b0"/>' },
+        chaos:   { name: '혼돈 소용돌이', price: 220, svg: '<rect width="32" height="32" fill="#291236"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#c75da8" stroke-width="2"/><rect x="4" y="24" width="2" height="2" fill="#7ee8fa"/><rect x="26" y="4" width="2" height="2" fill="#ff85c0"/>' },
+        neon:    { name: '네온 사이버',  price: 260, svg: '<rect width="32" height="32" fill="#0d111f"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#22d3ee" stroke-width="2"/><rect x="4" y="4" width="2" height="2" fill="#f43f5e"/><rect x="26" y="26" width="2" height="2" fill="#22d3ee"/>' }
+      },
+      skin: {
+        light:       { name: '밝은 톤',   price: 0,   fill: '#f5cfa8', shade: '#deb085' },
+        warm:        { name: '따뜻한 톤', price: 0,   fill: '#e0a97b', shade: '#c4895a' },
+        tan:         { name: '구릿빛',    price: 40,  fill: '#b87c4f', shade: '#996036' },
+        pale:        { name: '달빛 유령', price: 80,  fill: '#d6e4f0', shade: '#adc2d6' },
+        goblin:      { name: '고블린',    price: 120, fill: '#7fb069', shade: '#5c8a47' },
+        knight_dark: { name: '흑기사',    price: 150, fill: '#475569', shade: '#334155' },
+        gold_statue: { name: '황금 동상', price: 280, fill: '#f5c756', shade: '#c99324' }
+      },
+      eyes: {
+        normal:  { name: '기본',       price: 0,   svg: '<rect x="12" y="13" width="2" height="3" fill="#1f1a24"/><rect x="18" y="13" width="2" height="3" fill="#1f1a24"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
+        smug:    { name: '비틱 썩소',  price: 60,  svg: '<rect x="11" y="12" width="3" height="1" fill="#1f1a24"/><rect x="18" y="11" width="3" height="1" fill="#1f1a24"/><rect x="12" y="14" width="2" height="2" fill="#1f1a24"/><rect x="18" y="14" width="2" height="2" fill="#1f1a24"/><rect x="14" y="18" width="5" height="1" fill="#703522"/><rect x="18" y="17" width="1" height="1" fill="#703522"/>' },
+        angry:   { name: '승부욕',     price: 70,  svg: '<rect x="11" y="12" width="3" height="1" fill="#7f1d1d"/><rect x="18" y="12" width="3" height="1" fill="#7f1d1d"/><rect x="12" y="13" width="2" height="3" fill="#1f1a24"/><rect x="18" y="13" width="2" height="3" fill="#1f1a24"/><rect x="14" y="18" width="4" height="1" fill="#7f1d1d"/>' },
+        wink:    { name: '윙크',       price: 80,  svg: '<rect x="12" y="13" width="2" height="3" fill="#1f1a24"/><rect x="17" y="14" width="4" height="1" fill="#1f1a24"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
+        sparkle: { name: '초롱초롱',   price: 90,  svg: '<rect x="12" y="13" width="2" height="3" fill="#1e293b"/><rect x="18" y="13" width="2" height="3" fill="#1e293b"/><rect x="12" y="13" width="1" height="1" fill="#ffffff"/><rect x="18" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#be4b62"/>' },
+        cyclops: { name: '외눈 고글',  price: 130, svg: '<rect x="10" y="13" width="12" height="2" fill="#334155"/><rect x="14" y="12" width="4" height="4" fill="#38bdf8"/><rect x="15" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
+        shades:  { name: '선글라스',   price: 150, svg: '<rect x="10" y="12" width="5" height="4" fill="#111118"/><rect x="17" y="12" width="5" height="4" fill="#111118"/><rect x="15" y="13" width="2" height="1" fill="#f0c05a"/><rect x="11" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
+        laser:   { name: '레이저 눈빛', price: 260, svg: '<rect x="12" y="13" width="2" height="2" fill="#ef4444"/><rect x="18" y="13" width="2" height="2" fill="#ef4444"/><rect x="10" y="14" width="2" height="1" fill="#fca5a5"/><rect x="20" y="14" width="2" height="1" fill="#fca5a5"/><rect x="14" y="18" width="4" height="1" fill="#7f1d1d"/>' }
+      },
+      outfit: {
+        peon:        { name: '농노 조끼',   price: 0,   svg: '<rect x="9" y="21" width="14" height="10" fill="#6e5a46"/><rect x="13" y="21" width="6" height="10" fill="#8c755d"/><rect x="11" y="23" width="2" height="6" fill="#4f3e2e"/><rect x="19" y="23" width="2" height="6" fill="#4f3e2e"/>' },
+        merchant:    { name: '상인 코트',   price: 80,  svg: '<rect x="8" y="21" width="16" height="10" fill="#2c4f6b"/><rect x="14" y="21" width="4" height="10" fill="#ebd2a4"/><rect x="15" y="23" width="2" height="2" fill="#f0c05a"/>' },
+        knight:      { name: '기사 갑옷',   price: 140, svg: '<rect x="8" y="21" width="16" height="10" fill="#9aa5b8"/><rect x="10" y="22" width="12" height="8" fill="#cbd5e1"/><rect x="14" y="21" width="4" height="10" fill="#64748b"/>' },
+        jester:      { name: '광대 복장',   price: 160, svg: '<rect x="8" y="21" width="8" height="10" fill="#b83b5e"/><rect x="16" y="21" width="8" height="10" fill="#f0c05a"/><rect x="10" y="21" width="12" height="2" fill="#e2e8f0"/>' },
+        ninja:       { name: '닌자 도복',   price: 170, svg: '<rect x="8" y="21" width="16" height="10" fill="#1e293b"/><rect x="11" y="21" width="10" height="3" fill="#b83b5e"/><rect x="14" y="24" width="4" height="7" fill="#334155"/>' },
+        robe:        { name: '마법사 로브', price: 190, svg: '<rect x="8" y="21" width="16" height="10" fill="#4338ca"/><rect x="13" y="21" width="6" height="10" fill="#312e81"/><rect x="15" y="23" width="2" height="4" fill="#fde047"/>' },
+        tuxedo:      { name: '귀족 턱시도', price: 210, svg: '<rect x="8" y="21" width="16" height="10" fill="#18181b"/><rect x="13" y="21" width="6" height="9" fill="#f8fafc"/><rect x="14" y="22" width="4" height="2" fill="#dc2626"/>' },
+        royal:       { name: '달무티 망토', price: 250, svg: '<rect x="7" y="21" width="18" height="10" fill="#8f1d24"/><rect x="12" y="21" width="8" height="10" fill="#f5ead4"/><rect x="10" y="21" width="12" height="2" fill="#f0c05a"/>' },
+        dragon_mail: { name: '용린 갑옷',   price: 320, svg: '<rect x="7" y="21" width="18" height="10" fill="#14532d"/><rect x="10" y="22" width="12" height="8" fill="#166534"/><rect x="14" y="21" width="4" height="10" fill="#f0c05a"/>' }
+      },
+      hat: {
+        hair_brown:  { name: '기본 헤어',   price: 0,   svg: '<rect x="9" y="7" width="14" height="4" fill="#5c3a21"/><rect x="8" y="9" width="2" height="6" fill="#5c3a21"/><rect x="22" y="9" width="2" height="6" fill="#5c3a21"/>' },
+        bandana:     { name: '붉은 두건',   price: 60,  svg: '<rect x="9" y="7" width="14" height="4" fill="#b83b5e"/><rect x="22" y="8" width="3" height="2" fill="#b83b5e"/>' },
+        hair_silver: { name: '은발 장발',   price: 70,  svg: '<rect x="9" y="7" width="14" height="4" fill="#cbd5e1"/><rect x="8" y="9" width="2" height="9" fill="#cbd5e1"/><rect x="22" y="9" width="2" height="9" fill="#cbd5e1"/>' },
+        beret:       { name: '베레모',      price: 90,  svg: '<rect x="8" y="6" width="15" height="4" fill="#3a6b56"/><rect x="14" y="4" width="2" height="2" fill="#3a6b56"/>' },
+        cat_ears:    { name: '고양이 귀',   price: 130, svg: '<rect x="9" y="8" width="14" height="3" fill="#334155"/><rect x="9" y="4" width="3" height="4" fill="#334155"/><rect x="20" y="4" width="3" height="4" fill="#334155"/><rect x="10" y="5" width="1" height="2" fill="#f472b6"/><rect x="21" y="5" width="1" height="2" fill="#f472b6"/>' },
+        viking:      { name: '바이킹 투구', price: 150, svg: '<rect x="9" y="6" width="14" height="4" fill="#64748b"/><rect x="6" y="4" width="3" height="4" fill="#f8fafc"/><rect x="23" y="4" width="3" height="4" fill="#f8fafc"/>' },
+        wizard:      { name: '마법사 모자', price: 160, svg: '<rect x="7" y="8" width="18" height="2" fill="#4f46e5"/><rect x="10" y="5" width="12" height="3" fill="#4338ca"/><rect x="13" y="2" width="6" height="3" fill="#4338ca"/><rect x="15" y="6" width="2" height="2" fill="#fde047"/>' },
+        jester_hat:  { name: '광대 모자',   price: 180, svg: '<rect x="8" y="6" width="8" height="4" fill="#b83b5e"/><rect x="16" y="6" width="8" height="4" fill="#f0c05a"/><rect x="6" y="4" width="3" height="3" fill="#fde047"/><rect x="23" y="4" width="3" height="3" fill="#fde047"/>' },
+        halo:        { name: '천사 링',     price: 240, svg: '<rect x="10" y="3" width="12" height="2" fill="#fde047"/><rect x="12" y="2" width="8" height="1" fill="#fef08a"/><rect x="9" y="7" width="14" height="3" fill="#5c3a21"/>' },
+        horns:       { name: '마왕의 뿔',   price: 280, svg: '<rect x="8" y="4" width="3" height="5" fill="#991b1b"/><rect x="21" y="4" width="3" height="5" fill="#991b1b"/><rect x="7" y="2" width="2" height="3" fill="#ef4444"/><rect x="23" y="2" width="2" height="3" fill="#ef4444"/><rect x="9" y="8" width="14" height="2" fill="#1e293b"/>' },
+        crown:       { name: '황금 왕관',   price: 300, svg: '<rect x="9" y="6" width="14" height="4" fill="#f0c05a"/><rect x="9" y="4" width="3" height="2" fill="#ffe58f"/><rect x="14" y="3" width="4" height="3" fill="#ffe58f"/><rect x="20" y="4" width="3" height="2" fill="#ffe58f"/><rect x="15" y="7" width="2" height="2" fill="#ef4444"/>' }
+      },
+      prop: {
+        none:     { name: '없음',       price: 0,   svg: '' },
+        mug:      { name: '맥주잔',     price: 70,  svg: '<rect x="24" y="20" width="5" height="7" fill="#a66f38"/><rect x="24" y="18" width="5" height="2" fill="#f5ead4"/><rect x="29" y="22" width="2" height="3" fill="#704820"/>' },
+        cards:    { name: '카드패',     price: 100, svg: '<rect x="24" y="19" width="4" height="6" fill="#f7eed7"/><rect x="26" y="21" width="4" height="6" fill="#ebd2a4"/><rect x="27" y="22" width="2" height="2" fill="#b83b5e"/>' },
+        fan:      { name: '부채',       price: 110, svg: '<rect x="23" y="20" width="7" height="5" fill="#e11d48"/><rect x="25" y="25" width="3" height="3" fill="#ebd2a4"/>' },
+        coin_bag: { name: '돈주머니',   price: 120, svg: '<rect x="24" y="21" width="6" height="6" fill="#d9a043"/><rect x="25" y="19" width="4" height="2" fill="#b8812e"/><rect x="26" y="23" width="2" height="2" fill="#fef08a"/>' },
+        dagger:   { name: '단검',       price: 150, svg: '<rect x="26" y="14" width="2" height="8" fill="#cbd5e1"/><rect x="24" y="22" width="6" height="2" fill="#f0c05a"/><rect x="26" y="24" width="2" height="4" fill="#5c3a21"/>' },
+        staff:    { name: '마법 지팡이', price: 190, svg: '<rect x="26" y="15" width="2" height="14" fill="#78350f"/><rect x="24" y="12" width="6" height="4" fill="#6366f1"/><rect x="26" y="13" width="2" height="2" fill="#a5f3fc"/>' },
+        scepter:  { name: '황금 홀',    price: 240, svg: '<rect x="26" y="16" width="2" height="12" fill="#d9a043"/><rect x="25" y="13" width="4" height="4" fill="#fde047"/><rect x="26" y="14" width="2" height="2" fill="#38bdf8"/>' },
+        trophy:   { name: '우승 트로피', price: 300, svg: '<rect x="24" y="17" width="6" height="5" fill="#f0c05a"/><rect x="26" y="22" width="2" height="4" fill="#d9a043"/><rect x="24" y="26" width="6" height="2" fill="#78350f"/>' }
+      },
+      pet: {
+        none:    { name: '없음',       price: 0,   svg: '' },
+        sparkle: { name: '황금 별빛',  price: 90,  svg: '<rect x="4" y="14" width="2" height="2" fill="#fde047"/><rect x="3" y="15" width="4" height="1" fill="#fef08a"/><rect x="5" y="12" width="1" height="4" fill="#fef08a"/>' },
+        ghost:   { name: '꼬마 유령',  price: 140, svg: '<rect x="2" y="14" width="5" height="6" fill="#e2e8f0"/><rect x="3" y="16" width="1" height="1" fill="#1e293b"/><rect x="5" y="16" width="1" height="1" fill="#1e293b"/>' },
+        cat:     { name: '검정 고양이', price: 200, svg: '<rect x="2" y="23" width="5" height="5" fill="#18181b"/><rect x="2" y="21" width="1" height="2" fill="#18181b"/><rect x="6" y="21" width="1" height="2" fill="#18181b"/><rect x="3" y="24" width="1" height="1" fill="#fde047"/><rect x="5" y="24" width="1" height="1" fill="#fde047"/>' },
+        bat:     { name: '흡혈 박쥐',  price: 220, svg: '<rect x="3" y="12" width="4" height="3" fill="#4c1d95"/><rect x="1" y="12" width="2" height="2" fill="#6d28d9"/><rect x="7" y="12" width="2" height="2" fill="#6d28d9"/><rect x="4" y="13" width="1" height="1" fill="#ef4444"/><rect x="6" y="13" width="1" height="1" fill="#ef4444"/>' },
+        dragon:  { name: '황금 드래곤', price: 350, svg: '<rect x="2" y="13" width="5" height="5" fill="#f59e0b"/><rect x="1" y="14" width="2" height="3" fill="#fbbf24"/><rect x="4" y="14" width="1" height="1" fill="#7f1d1d"/><rect x="3" y="11" width="1" height="2" fill="#fef08a"/><rect x="5" y="11" width="1" height="2" fill="#fef08a"/>' }
+      }
+    };
+
+    function renderAvatarSvg(avatar, sizeClass = 'h-8 w-8') {
+      const av = { ...DEFAULT_AVATAR, ...(avatar || {}) };
+      const bgSvg = (AVATAR_PARTS.bg[av.bg] || AVATAR_PARTS.bg.slate).svg;
+      const sk = AVATAR_PARTS.skin[av.skin] || AVATAR_PARTS.skin.light;
+      const headSvg = `<rect x="10" y="9" width="12" height="12" fill="${sk.fill}"/><rect x="10" y="19" width="12" height="2" fill="${sk.shade}"/>`;
+      const eyesSvg = (AVATAR_PARTS.eyes[av.eyes] || AVATAR_PARTS.eyes.normal).svg;
+      const outSvg = (AVATAR_PARTS.outfit[av.outfit] || AVATAR_PARTS.outfit.peon).svg;
+      const hatSvg = (AVATAR_PARTS.hat[av.hat] || AVATAR_PARTS.hat.hair_brown).svg;
+      const propSvg = (AVATAR_PARTS.prop[av.prop] || AVATAR_PARTS.prop.none).svg;
+      const petSvg = (AVATAR_PARTS.pet[av.pet] || AVATAR_PARTS.pet.none).svg;
+      return `<svg viewBox="0 0 32 32" class="${sizeClass} shrink-0 rounded-lg" shape-rendering="crispEdges">${bgSvg}${outSvg}${headSvg}${eyesSvg}${hatSvg}${propSvg}${petSvg}</svg>`;
+    }
+
+    function randomBotAvatar() {
+      const pick = obj => {
+        const keys = Object.keys(obj);
+        return keys[Math.floor(Math.random() * keys.length)];
+      };
+      return {
+        bg: pick(AVATAR_PARTS.bg),
+        skin: pick(AVATAR_PARTS.skin),
+        eyes: pick(AVATAR_PARTS.eyes),
+        outfit: pick(AVATAR_PARTS.outfit),
+        hat: pick(AVATAR_PARTS.hat),
+        prop: pick(AVATAR_PARTS.prop),
+        pet: pick(AVATAR_PARTS.pet)
+      };
+    }
+
+    function defaultOwnedParts() {
+      const owned = [];
+      Object.entries(AVATAR_PARTS).forEach(([cat, items]) => {
+        Object.entries(items).forEach(([id, info]) => {
+          if (info.price === 0) owned.push(`${cat}:${id}`);
+        });
+      });
+      return owned;
+    }
+
     const ProfileStore = {
       unlocked: new Set(),
       gamesPlayed: 0,
+      coins: 100,
+      ownedParts: new Set(defaultOwnedParts()),
       equipped: { nick: 'none', skin: 'parchment', title: 'none' },
+      avatar: { ...DEFAULT_AVATAR },
       load() {
         try {
           const raw = localStorage.getItem('dalmuti_profile_v1');
@@ -840,7 +989,10 @@
             const d = JSON.parse(raw);
             this.unlocked = new Set(d.unlocked || []);
             this.gamesPlayed = d.gamesPlayed || 0;
+            this.coins = d.coins !== undefined ? d.coins : 100;
+            this.ownedParts = new Set([...defaultOwnedParts(), ...(d.ownedParts || [])]);
             this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
+            this.avatar = { ...DEFAULT_AVATAR, ...(d.avatar || {}) };
           }
         } catch (_) {}
       },
@@ -849,7 +1001,10 @@
           localStorage.setItem('dalmuti_profile_v1', JSON.stringify({
             unlocked: Array.from(this.unlocked),
             gamesPlayed: this.gamesPlayed,
-            equipped: this.equipped
+            coins: this.coins,
+            ownedParts: Array.from(this.ownedParts),
+            equipped: this.equipped,
+            avatar: this.avatar
           }));
         } catch (_) {}
       },
@@ -857,14 +1012,18 @@
         if (id === 'none' || id === 'parchment') return true;
         return ACHIEVEMENTS.some(a => a.rewardType === type && a.rewardId === id && this.unlocked.has(a.id));
       },
+      hasPart(cat, id) {
+        return this.ownedParts.has(`${cat}:${id}`);
+      },
       unlock(achId) {
         if (this.unlocked.has(achId)) return;
         const ach = ACHIEVEMENTS.find(a => a.id === achId);
         if (!ach) return;
         this.unlocked.add(achId);
+        this.coins += 100;
         this.save();
         updateHeaderAchCount();
-        showToast(`🏆 업적 달성 [${ach.name}]! 보상: ${ach.rewardLabel}`, 'success');
+        showToast(`🏆 업적 달성 [${ach.name}]! (+100 코인 & ${ach.rewardLabel})`, 'success');
         SoundFX.win();
       }
     };
@@ -873,6 +1032,8 @@
     function updateHeaderAchCount() {
       const el = document.getElementById('hdrAchCount');
       if (el) el.textContent = String(ProfileStore.unlocked.size);
+      const cel = document.getElementById('hdrCoins');
+      if (cel) cel.textContent = String(ProfileStore.coins);
     }
 
     const CARD_ART = {
@@ -1367,7 +1528,7 @@
           totalPlayers,
           hostName: App.myNickname,
           players: {
-            p0: { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled }
+            p0: { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, avatar: ProfileStore.avatar }
           },
           actions: {},
           state: null
@@ -1409,6 +1570,7 @@
                     slot.autoPlay = !!remote.autoPlay;
                     slot.nickEffect = remote.nickEffect || 'none';
                     slot.customTitle = remote.customTitle || 'none';
+                    slot.avatar = remote.avatar || { ...DEFAULT_AVATAR };
                     changed = true;
                   }
                 } else if (slot.status === 'connected' && (!remote || isRemoteDisconnected(remote))) {
@@ -1481,6 +1643,7 @@
       hostEl.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
+            ${renderAvatarSvg(ProfileStore.avatar, 'h-8 w-8')}
             <span class="rounded bg-[#c49a5c]/25 px-2 py-0.5 text-[11px] font-bold text-[#f0c05a]">방장</span>
             <span class="text-sm font-bold text-white">${formatNicknameHtml(App.myNickname, ProfileStore.equipped.nick, ProfileStore.equipped.title)}</span>
           </div>
@@ -1496,6 +1659,7 @@
           el.innerHTML = `
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
+                ${renderAvatarSvg(slot.avatar, 'h-8 w-8')}
                 <span class="rounded bg-[#5d8574]/35 px-2 py-0.5 text-[11px] font-bold text-[#b8decb]">친구</span>
                 <span class="text-sm font-bold text-white">${formatNicknameHtml(slot.peerName, slot.nickEffect, slot.customTitle)}</span>
               </div>
@@ -1568,7 +1732,8 @@
           left: false,
           lastSeen: Date.now(),
           nickEffect: ProfileStore.equipped.nick,
-          customTitle: ProfileStore.equipped.title
+          customTitle: ProfileStore.equipped.title,
+          avatar: ProfileStore.avatar
         });
 
         document.getElementById('guestJoinedCode').textContent = code;
@@ -1610,6 +1775,7 @@
             autoPlay: App.autoPlayEnabled,
             nickEffect: ProfileStore.equipped.nick,
             customTitle: ProfileStore.equipped.title,
+            avatar: ProfileStore.avatar,
             lastSeen: Date.now(),
             online: true,
             left: false
@@ -1622,7 +1788,8 @@
             const box = document.getElementById('guestLobbyRoster');
             const list = Object.values(room.players).filter(r => r && r.name && !r.left && r.online !== false);
             box.innerHTML = list.map(r => `
-              <span class="rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-slate-200">
+              <span class="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-slate-200">
+                ${renderAvatarSvg(r.avatar, 'h-6 w-6')}
                 ${formatNicknameHtml(r.name, r.nickEffect, r.customTitle)}
               </span>
             `).join('');
@@ -1736,6 +1903,7 @@
           disconnected: false,
           nickEffect: p.nickEffect || 'none',
           customTitle: p.customTitle || 'none',
+          avatar: p.avatar || (p.isBot ? randomBotAvatar() : { ...DEFAULT_AVATAR }),
           augment: null,
           augmentChoices: [],
           augRerollsLeft: 1,
@@ -3159,6 +3327,7 @@
           handCount: p.hand.length,
           nickEffect: p.nickEffect || 'none',
           customTitle: p.customTitle || 'none',
+          avatar: p.avatar || { ...DEFAULT_AVATAR },
           hand: p.hand || []
         }))
       };
@@ -3187,6 +3356,8 @@
         b.className = 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#f0c05a]/70 bg-[#1a1520]/95 px-2.5 py-1 text-[11px] font-extrabold text-[#ffe58f] shadow-xl';
         b.textContent = `✨ 비틱! ${cardText}`;
         box.appendChild(b);
+        const av = box.querySelector('.player-avatar-wrap');
+        if (av) { av.classList.remove('avatar-jump'); void av.offsetWidth; av.classList.add('avatar-jump'); }
         setTimeout(() => b.remove(), 5000);
       }
       SoundFX.flex();
@@ -3438,6 +3609,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 truncate">
+              <span class="player-avatar-wrap shrink-0">${renderAvatarSvg(p.avatar, 'h-8 w-8')}</span>
               <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
               ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}${p.disconnected ? '<span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">🔌 퇴장(오토)</span>' : (p.autoPlay ? '<span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#f0c05a]">🤖 오토</span>' : '')}
               ${p.isBot ? '<span class="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">AI</span>' : ''}
@@ -3823,7 +3995,19 @@
         if (!App.roundAchChecked) {
           App.roundAchChecked = true;
           ProfileStore.gamesPlayed += 1;
+          let earnedCoins = 10;
+          if (myPlayer) {
+            if (myPlayer.outOrder === 0) earnedCoins = 50;
+            else if (myPlayer.outOrder === 1) earnedCoins = 30;
+            else if (myPlayer.outOrder === 2) earnedCoins = 15;
+            if (myPlayer.outOrder === g.players.length - 1) earnedCoins += 5;
+            earnedCoins += (myPlayer.slamCount || 0) * 5;
+            if (g.specialWin && g.specialWin.playerId === App.myId) earnedCoins += 40;
+          }
+          ProfileStore.coins += earnedCoins;
+          App.lastEarnedCoins = earnedCoins;
           ProfileStore.save();
+          updateHeaderAchCount();
           if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
           if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
           if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
@@ -3847,12 +4031,18 @@
         const specialBanner = g.specialWin
           ? `<div class="mb-3 rounded-xl border border-[#d6b278]/50 bg-[#c49a5c]/15 p-3 text-xs text-[#ebd2a4]"><strong>${escapeHtml(g.specialWin.name)}</strong> — ${escapeHtml(g.specialWin.desc)}</div>`
           : '';
+        const coinBox = document.getElementById('roundOverCoinBox');
+        if (coinBox) {
+          coinBox.textContent = `💰 이번 라운드 보상: +${App.lastEarnedCoins || 10} 코인 (보유: ${ProfileStore.coins} 코인)`;
+          coinBox.classList.remove('hidden');
+        }
         document.getElementById('roundOverList').innerHTML = specialBanner + sorted.map((p, idx) => {
           const r = getTitleByPlacement(idx, sorted.length);
           return `
             <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-[#ebd2a4]">${idx + 1}위</span>
+                ${renderAvatarSvg(p.avatar, 'h-7 w-7')}
                 <span class="font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
               </div>
               <span class="rounded border px-2 py-0.5 font-bold ${r.badge}">${r.label}</span>
@@ -4097,7 +4287,93 @@
 
       updateHeaderAchCount();
 
+      let activeShopCat = 'all';
+      function renderShopPanel() {
+        const prev = document.getElementById('shopAvatarPreview');
+        if (prev) prev.innerHTML = renderAvatarSvg(ProfileStore.avatar, 'h-14 w-14');
+        const cDisp = document.getElementById('shopCoinsDisplay');
+        if (cDisp) cDisp.textContent = String(ProfileStore.coins);
+
+        const filterEl = document.getElementById('shopCatFilter');
+        if (filterEl) {
+          const filters = [{ key: 'all', label: '전체' }, ...AVATAR_CATEGORIES];
+          filterEl.innerHTML = filters.map(f => `
+            <button type="button" data-shop-filter="${f.key}" class="rounded-md border px-2 py-1 font-bold transition ${activeShopCat === f.key ? 'border-[#f0c05a] bg-[#c49a5c]/25 text-[#f0c05a]' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}">${f.label}</button>
+          `).join('');
+          filterEl.querySelectorAll('[data-shop-filter]').forEach(b => b.addEventListener('click', () => {
+            activeShopCat = b.dataset.shopFilter;
+            renderShopPanel();
+          }));
+        }
+
+        const cont = document.getElementById('shopPartsContainer');
+        if (!cont) return;
+        const catsToShow = activeShopCat === 'all' ? AVATAR_CATEGORIES : AVATAR_CATEGORIES.filter(c => c.key === activeShopCat);
+        cont.innerHTML = catsToShow.map(cat => {
+          const items = AVATAR_PARTS[cat.key];
+          const cards = Object.entries(items).map(([id, info]) => {
+            const owned = ProfileStore.hasPart(cat.key, id);
+            const active = ProfileStore.avatar[cat.key] === id;
+            const previewAv = { ...ProfileStore.avatar, [cat.key]: id };
+            return `
+              <button type="button" data-shop-cat="${cat.key}" data-shop-id="${id}" class="glass-sub flex items-center gap-2 p-2 text-left text-xs transition ${active ? 'border-[#f0c05a] bg-[#c49a5c]/20' : 'hover:border-white/30'}">
+                ${renderAvatarSvg(previewAv, 'h-9 w-9')}
+                <div class="min-w-0 flex-1">
+                  <div class="truncate font-bold text-white">${escapeHtml(info.name)}</div>
+                  <div class="text-[10px] ${active ? 'font-bold text-[#f0c05a]' : (owned ? 'text-[#9bc4b3]' : 'text-amber-300')}">
+                    ${active ? '✓ 장착 중' : (owned ? '보유 (클릭 장착)' : `💰 ${info.price} 코인`)}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('');
+          return `<div><h4 class="text-xs font-bold text-slate-300">${cat.label}</h4><div class="mt-1.5 grid gap-2 grid-cols-2 sm:grid-cols-3">${cards}</div></div>`;
+        }).join('');
+
+        cont.querySelectorAll('[data-shop-cat]').forEach(btn => btn.addEventListener('click', () => {
+          const cat = btn.dataset.shopCat;
+          const id = btn.dataset.shopId;
+          const info = AVATAR_PARTS[cat] && AVATAR_PARTS[cat][id];
+          if (!info) return;
+          if (!ProfileStore.hasPart(cat, id)) {
+            if (ProfileStore.coins < info.price) {
+              showToast(`코인이 부족합니다! (${info.price} 코인 필요)`, 'warn');
+              return;
+            }
+            ProfileStore.coins -= info.price;
+            ProfileStore.ownedParts.add(`${cat}:${id}`);
+            showToast(`🛒 [${info.name}] 구매 및 장착 완료!`, 'success');
+            SoundFX.flex();
+          }
+          ProfileStore.avatar[cat] = id;
+          ProfileStore.save();
+          updateHeaderAchCount();
+          if (App.game) {
+            const me = App.game.players.find(p => p.id === App.myId);
+            if (me) { me.avatar = { ...ProfileStore.avatar }; renderGame(); }
+          }
+          renderShopPanel();
+        }));
+      }
+
+      document.getElementById('btnRandomAvatar').addEventListener('click', () => {
+        AVATAR_CATEGORIES.forEach(cat => {
+          const ownedIds = Object.keys(AVATAR_PARTS[cat.key]).filter(id => ProfileStore.hasPart(cat.key, id));
+          if (ownedIds.length > 0) {
+            ProfileStore.avatar[cat.key] = ownedIds[Math.floor(Math.random() * ownedIds.length)];
+          }
+        });
+        ProfileStore.save();
+        if (App.game) {
+          const me = App.game.players.find(p => p.id === App.myId);
+          if (me) { me.avatar = { ...ProfileStore.avatar }; renderGame(); }
+        }
+        renderShopPanel();
+        showToast('🎲 보유한 파츠로 랜덤 코디 적용!', 'info');
+      });
+
       function renderProfileModal() {
+        renderShopPanel();
         const achEl = document.getElementById('panelAch');
         achEl.innerHTML = ACHIEVEMENTS.map(a => {
           const done = ProfileStore.unlocked.has(a.id);
@@ -4179,18 +4455,19 @@
         m.classList.add('hidden');
         m.classList.remove('flex');
       });
-      document.getElementById('tabAch').addEventListener('click', () => {
-        document.getElementById('panelAch').classList.remove('hidden');
-        document.getElementById('panelCustom').classList.add('hidden');
-        document.getElementById('tabAch').className = 'rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]';
-        document.getElementById('tabCustom').className = 'rounded px-3 py-1 font-bold text-slate-300 hover:text-white';
-      });
-      document.getElementById('tabCustom').addEventListener('click', () => {
-        document.getElementById('panelCustom').classList.remove('hidden');
-        document.getElementById('panelAch').classList.add('hidden');
-        document.getElementById('tabCustom').className = 'rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]';
-        document.getElementById('tabAch').className = 'rounded px-3 py-1 font-bold text-slate-300 hover:text-white';
-      });
+      function switchProfileTab(activeId) {
+        const map = { tabShop: 'panelShop', tabAch: 'panelAch', tabCustom: 'panelCustom' };
+        Object.entries(map).forEach(([tId, pId]) => {
+          const isAct = tId === activeId;
+          document.getElementById(pId).classList.toggle('hidden', !isAct);
+          document.getElementById(tId).className = isAct
+            ? 'rounded px-2.5 py-1 font-bold bg-[#c49a5c] text-[#12141c]'
+            : 'rounded px-2.5 py-1 font-bold text-slate-300 hover:text-white';
+        });
+      }
+      document.getElementById('tabShop').addEventListener('click', () => switchProfileTab('tabShop'));
+      document.getElementById('tabAch').addEventListener('click', () => switchProfileTab('tabAch'));
+      document.getElementById('tabCustom').addEventListener('click', () => switchProfileTab('tabCustom'));
 
       if (window.lucide) lucide.createIcons();
       document.getElementById('inputNickname').value = App.myNickname;
@@ -4217,7 +4494,7 @@
         const augmentMode = document.getElementById('soloChkAugment').checked;
         const specialWinRule = document.getElementById('soloChkSpecialWin').checked;
         const chaosMode = document.getElementById('soloChkChaos').checked;
-        const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, autoPlay: App.autoPlayEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title }];
+        const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, autoPlay: App.autoPlayEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title, avatar: { ...ProfileStore.avatar } }];
         for (let i = 1; i < total; i++) defs.push({ id: `p${i}`, name: `AI 봇 ${i}`, isBot: true });
         App.mode = 'solo';
         App.myId = 'p0';
@@ -4237,8 +4514,8 @@
         const specialWinRule = document.getElementById('hostChkSpecialWin').checked;
         const chaosMode = document.getElementById('hostChkChaos').checked;
         const defs = [
-          { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, autoPlay: App.autoPlayEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title },
-          ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false, autoPlay: !!s.autoPlay, nickEffect: s.nickEffect || 'none', customTitle: s.customTitle || 'none' }))
+          { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, autoPlay: App.autoPlayEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title, avatar: { ...ProfileStore.avatar } },
+          ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false, autoPlay: !!s.autoPlay, nickEffect: s.nickEffect || 'none', customTitle: s.customTitle || 'none', avatar: s.avatar || (s.status === 'connected' ? { ...DEFAULT_AVATAR } : randomBotAvatar()) }))
         ];
         showView('viewGame');
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
@@ -4406,6 +4683,7 @@
             autoPlay: App.autoPlayEnabled,
             nickEffect: ProfileStore.equipped.nick,
             customTitle: ProfileStore.equipped.title,
+            avatar: ProfileStore.avatar,
             lastSeen: Date.now(),
             online: true,
             left: false
