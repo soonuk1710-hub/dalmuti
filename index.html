@@ -301,7 +301,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="whitespace-nowrap text-base font-extrabold tracking-tight text-[#ffe5a3] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] sm:text-lg">⚔️ 달무티 온라인</h1>
-          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하려고 만든 증강 달무티</p>
+          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하기 좋은 증강 달무티</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -1292,9 +1292,9 @@
     };
 
     const TIER_META = {
-      silver: { label: '실버', badge: 'bg-slate-400/20 text-slate-200 border-slate-400/40', card: 'border-slate-400/35 hover:border-slate-300/70 bg-slate-400/5' },
-      gold:   { label: '골드', badge: 'bg-[#c49a5c]/25 text-[#ebd2a4] border-[#d6b278]/50', card: 'border-[#d6b278]/40 hover:border-[#ebd2a4]/80 bg-[#c49a5c]/10' },
-      prism:  { label: '프리즘', badge: 'bg-[#a66877]/30 text-[#f2d4dc] border-[#cca0ab]/55', card: 'border-[#cca0ab]/45 hover:border-[#f2d4dc]/80 bg-gradient-to-br from-[#7f6d99]/20 via-[#a66877]/15 to-[#c49a5c]/15' }
+      silver: { label: '실버', badge: 'bg-slate-300/20 text-white border-slate-300/60', card: 'border-2 border-slate-300/55 hover:border-white bg-[#1d222e]/95 shadow-lg', title: 'text-white', desc: 'text-slate-100' },
+      gold:   { label: '골드', badge: 'bg-[#f0c05a]/25 text-[#ffe599] border-[#f0c05a]/70', card: 'border-2 border-[#f0c05a]/70 hover:border-[#ffe599] bg-[#291e12]/95 shadow-lg shadow-[#f0c05a]/10', title: 'text-[#ffe599]', desc: 'text-[#f7ebd4]' },
+      prism:  { label: '프리즘', badge: 'bg-[#e07aa8]/25 text-[#ffd6eb] border-[#e07aa8]/75', card: 'border-2 border-[#e07aa8]/75 hover:border-[#ffb8dc] bg-gradient-to-br from-[#2b1a36]/95 via-[#2e1828]/95 to-[#2b2116]/95 shadow-lg shadow-[#e07aa8]/15', title: 'text-[#ffd6eb]', desc: 'text-[#faebf4]' }
     };
 
     const AUGMENTS = [
@@ -4204,10 +4204,10 @@
           document.getElementById('augModalTitle').textContent = '다른 플레이어의 선택을 기다리는 중...';
           const tm = TIER_META[myPlayer.augment.tier];
           grid.innerHTML = `
-            <div class="col-span-full rounded-xl border p-4 text-center ${tm.card}">
-              <span class="rounded border px-2 py-0.5 text-[10px] font-bold ${tm.badge}">${tm.label}</span>
-              <div class="mt-2 text-base font-bold text-white">${escapeHtml(myPlayer.augment.name)}</div>
-              <p class="mt-1 text-xs text-slate-300">${escapeHtml(myPlayer.augment.desc)}</p>
+            <div class="col-span-full rounded-xl p-5 text-center ${tm.card}">
+              <span class="rounded border px-2.5 py-0.5 text-[11px] font-bold ${tm.badge}">${tm.label}</span>
+              <div class="mt-2.5 text-lg font-extrabold ${tm.title}">${escapeHtml(myPlayer.augment.name)}</div>
+              <p class="mt-2 text-sm leading-relaxed ${tm.desc}">${escapeHtml(myPlayer.augment.desc)}</p>
             </div>`;
         } else {
           document.getElementById('augModalTitle').textContent = `라운드 ${g.round} 증강 선택 (3개 중 1개)`;
@@ -4215,16 +4215,22 @@
             const aug = getAugById(augId);
             if (!aug) return;
             const tm = TIER_META[aug.tier];
+            const typeBadge = aug.active
+              ? '<span class="rounded border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">⚡ 액티브</span>'
+              : '<span class="rounded border border-slate-500/40 bg-slate-700/40 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">🛡️ 패시브</span>';
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `flex flex-col justify-between rounded-xl border p-4 text-left transition ${tm.card}`;
+            btn.className = `flex flex-col justify-between rounded-xl p-4 text-left transition hover:-translate-y-0.5 ${tm.card}`;
             btn.innerHTML = `
               <div>
-                <span class="inline-block rounded border px-2 py-0.5 text-[10px] font-bold ${tm.badge}">${tm.label}</span>
-                <div class="mt-2.5 text-sm font-extrabold text-white">${escapeHtml(aug.name)}</div>
-                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${escapeHtml(aug.desc)}</p>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block rounded border px-2 py-0.5 text-[11px] font-extrabold ${tm.badge}">${tm.label}</span>
+                  ${typeBadge}
+                </div>
+                <div class="mt-3 text-base font-extrabold leading-snug ${tm.title}">${escapeHtml(aug.name)}</div>
+                <p class="mt-2 text-[13px] leading-relaxed ${tm.desc}">${escapeHtml(aug.desc)}</p>
               </div>
-              <div class="mt-4 text-right text-[11px] font-bold text-[#ebd2a4]">선택하기 →</div>
+              <div class="mt-4 rounded-lg border border-white/10 bg-black/30 px-3 py-1.5 text-center text-xs font-extrabold text-[#ffe299]">이 증강 선택 →</div>
             `;
             btn.addEventListener('click', () => {
               if (App.mode === 'guest') sendToHost({ type: 'PICK_AUGMENT', augId: aug.id });
@@ -4235,9 +4241,15 @@
         }
 
         const prev = document.getElementById('augHandPreview');
-        prev.innerHTML = myPlayer.hand.map(c => {
-          const num = c.rank === 13 ? 'J' : c.rank;
-          return `<span class="rounded-md border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] font-bold text-slate-100">${num} ${RANK_INFO[c.rank].name}</span>`;
+        const grouped = {};
+        myPlayer.hand.forEach(c => { grouped[c.rank] = (grouped[c.rank] || 0) + 1; });
+        prev.innerHTML = Object.keys(grouped).map(Number).sort((a, b) => a - b).map(r => {
+          const num = r === 13 ? 'J' : r;
+          const cnt = grouped[r];
+          const cls = r <= 3
+            ? 'border-[#f0c05a]/60 bg-[#c49a5c]/25 text-[#ffe599]'
+            : (r === 13 ? 'border-rose-400/60 bg-rose-500/20 text-rose-200' : 'border-white/20 bg-white/10 text-slate-100');
+          return `<span class="rounded-md border px-2.5 py-1 text-xs font-bold ${cls}">${RANK_INFO[r].icon} ${num} ${RANK_INFO[r].name}${cnt > 1 ? ` ×${cnt}` : ''}</span>`;
         }).join('');
       } else {
         modalAug.classList.add('hidden');
