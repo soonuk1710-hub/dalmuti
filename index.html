@@ -209,37 +209,37 @@
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
   <!-- Top Header -->
   <header class="sticky top-0 z-40 border-b-4 border-[#3a3045] bg-[#1e1924]/95">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/25 text-[#ebd2a4] shadow-lg shadow-black/20 backdrop-blur-md">
-          <i data-lucide="crown" class="h-5 w-5"></i>
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+      <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/25 text-[#ebd2a4] shadow-lg shadow-black/20 backdrop-blur-md sm:h-9 sm:w-9">
+          <i data-lucide="crown" class="h-4 w-4 sm:h-5 sm:w-5"></i>
         </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-400">증바람 질릴 때 하려고 만든 증강 달무티</p>
+        <div class="min-w-0">
+          <h1 class="whitespace-nowrap text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
+          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하려고 만든 증강 달무티</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="btnAutoPass" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-3 py-1.5 text-xs font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnAutoPass" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-2 py-1 text-[11px] font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
           <i id="iconAutoPass" data-lucide="skip-forward" class="h-3.5 w-3.5 text-[#9bc4b3]"></i>
           <span id="labelAutoPass">자동 패스 ON</span>
         </button>
-        <button id="btnAutoPlay" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-700" title="자리를 비울 때 AI가 내 차례를 대신 플레이합니다">
+        <button id="btnAutoPlay" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs" title="자리를 비울 때 AI가 내 차례를 대신 플레이합니다">
           <i id="iconAutoPlay" data-lucide="bot" class="h-3.5 w-3.5 text-slate-500"></i>
           <span id="labelAutoPlay">오토 플레이 OFF</span>
         </button>
-        <button id="btnProfile" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35">
+        <button id="btnProfile" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-2 py-1 text-[11px] font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
           <span>업적·꾸미기 (<span id="hdrAchCount">0</span>/18)</span>
         </button>
-        <button id="btnRules" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
+        <button id="btnRules" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
           <span>규칙</span>
         </button>
-        <button id="btnSound" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700" title="효과음 켜기/끄기">
+        <button id="btnSound" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="효과음 켜기/끄기">
           <i id="iconSound" data-lucide="volume-2" class="h-3.5 w-3.5 text-emerald-400"></i>
         </button>
-        <button id="btnLeave" type="button" class="hidden inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20">
+        <button id="btnLeave" type="button" class="hidden inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-medium text-rose-300 transition hover:bg-rose-500/20 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
           <span>나가기</span>
         </button>
@@ -695,9 +695,12 @@
           </label>
         </div>
       </div>
-      <div class="mt-5 flex justify-end gap-2">
+      <div class="mt-5 flex flex-col gap-2">
         <button id="btnNextRound" type="button" class="w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400">
           다음 라운드 시작 (세금 &amp; 혁명)
+        </button>
+        <button id="btnBackToLobby" type="button" class="hidden w-full rounded-xl border border-slate-600/80 bg-slate-800/80 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+          🚪 인원 유지하고 로비로 돌아가기 (친구 추가 입장)
         </button>
       </div>
       <p id="guestWaitNextRound" class="mt-3 hidden text-center text-xs text-slate-400">호스트가 다음 라운드를 시작할 때까지 기다리는 중...</p>
@@ -1544,7 +1547,8 @@
         if (!assignedId) {
           for (let i = 1; i < total; i++) {
             const pid = `p${i}`;
-            if (!playersObj[pid]) {
+            const rp = playersObj[pid];
+            if (!rp || rp.isBot || rp.left === true || rp.online === false) {
               assignedId = pid;
               break;
             }
@@ -3272,6 +3276,17 @@
           </span>
         `).join('');
       } else if (msg.type === 'STATE') {
+        if (msg.state && msg.state.phase === 'lobby') {
+          App.game = null;
+          document.getElementById('modalRoundOver').classList.add('hidden');
+          document.getElementById('modalRoundOver').classList.remove('flex');
+          document.getElementById('modalAugment').classList.add('hidden');
+          document.getElementById('modalAugment').classList.remove('flex');
+          showView('viewGuestLobby');
+          document.getElementById('guestConnectedBox').classList.remove('hidden');
+          showToast('방장이 인원을 유지한 채 로비로 돌아갔습니다.', 'info');
+          return;
+        }
         const wasPlaying = !document.getElementById('viewGame').classList.contains('hidden');
         if (!wasPlaying) showView('viewGame');
         const prevTurn = App.game ? App.game.turnIndex : -1;
@@ -3846,6 +3861,7 @@
           document.getElementById('roChkChaos').checked = !!g.chaosMode;
         }
         document.getElementById('btnNextRound').classList.toggle('hidden', isGuest);
+        document.getElementById('btnBackToLobby').classList.toggle('hidden', App.mode !== 'host');
         document.getElementById('guestWaitNextRound').classList.toggle('hidden', !isGuest);
       } else {
         App.roundAchChecked = false;
@@ -4018,8 +4034,8 @@
         const icon = document.getElementById('iconAutoPass');
         lbl.textContent = App.autoPassEnabled ? '자동 패스 ON' : '자동 패스 OFF';
         btn.className = App.autoPassEnabled
-          ? 'inline-flex items-center gap-1.5 rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-3 py-1.5 text-xs font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35'
-          : 'inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-700';
+          ? 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-2 py-1 text-[11px] font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs'
+          : 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs';
         icon.classList.toggle('text-[#9bc4b3]', App.autoPassEnabled);
         icon.classList.toggle('text-slate-500', !App.autoPassEnabled);
       }
@@ -4047,8 +4063,8 @@
         if (!btn || !lbl || !icon) return;
         lbl.textContent = App.autoPlayEnabled ? '오토 플레이 ON' : '오토 플레이 OFF';
         btn.className = App.autoPlayEnabled
-          ? 'inline-flex items-center gap-1.5 rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/25 px-3 py-1.5 text-xs font-bold text-[#ebd2a4] transition hover:bg-[#c49a5c]/35'
-          : 'inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-700';
+          ? 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/25 px-2 py-1 text-[11px] font-bold text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs'
+          : 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs';
         icon.classList.toggle('text-[#f0c05a]', App.autoPlayEnabled);
         icon.classList.toggle('text-slate-500', !App.autoPlayEnabled);
       }
@@ -4296,6 +4312,54 @@
           App.game.chaosMode = document.getElementById('roChkChaos').checked;
           startNextRound();
         }
+      });
+
+      document.getElementById('btnBackToLobby').addEventListener('click', () => {
+        if (App.mode !== 'host' || !App.game) return;
+        if (App.aiTimer) { clearTimeout(App.aiTimer); App.aiTimer = null; }
+        if (App.autoPassTimer) { clearTimeout(App.autoPassTimer); App.autoPassTimer = null; }
+        if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
+        if (App.speedTick) { clearInterval(App.speedTick); App.speedTick = null; }
+
+        document.getElementById('hostChkDalmuti').checked = document.getElementById('roChkDalmuti').checked;
+        document.getElementById('hostChkAugment').checked = document.getElementById('roChkAugment').checked;
+        document.getElementById('hostChkSpecialWin').checked = document.getElementById('roChkSpecialWin').checked;
+        document.getElementById('hostChkChaos').checked = document.getElementById('roChkChaos').checked;
+
+        App.hostSlots.forEach((slot, idx) => {
+          const p = App.game.players.find(pl => pl.id === slot.id);
+          if (p && !p.isBot && !p.disconnected) {
+            slot.status = 'connected';
+            slot.peerName = p.name;
+            slot.autoPass = p.autoPass !== false;
+            slot.autoPlay = !!p.autoPlay;
+            slot.nickEffect = p.nickEffect || 'none';
+            slot.customTitle = p.customTitle || 'none';
+          } else {
+            slot.status = 'waiting';
+            slot.peerName = `AI 봇 ${idx + 1}`;
+            slot.autoPass = true;
+            slot.autoPlay = false;
+            slot.nickEffect = 'none';
+            slot.customTitle = 'none';
+            if (App.roomCode) fbRequest(`/rooms/${App.roomCode}/players/${slot.id}`, 'DELETE').catch(() => {});
+          }
+        });
+
+        App.game = null;
+        App.seenActionIds.clear();
+        document.getElementById('modalRoundOver').classList.add('hidden');
+        document.getElementById('modalRoundOver').classList.remove('flex');
+        document.getElementById('modalAugment').classList.add('hidden');
+        document.getElementById('modalAugment').classList.remove('flex');
+
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/actions`, 'PUT', {}).catch(() => {});
+          fbRequest(`/rooms/${App.roomCode}/state`, 'PUT', { phase: 'lobby', seq: stateSeqCounter++ }).catch(() => {});
+        }
+        renderHostSlots();
+        showView('viewHostLobby');
+        showToast('현재 인원을 유지한 채 로비로 돌아왔습니다.', 'success');
       });
 
       document.querySelectorAll('.emote-btn').forEach(btn => {
