@@ -152,6 +152,11 @@
     .nick-red { background-image: linear-gradient(90deg, #f27988, #f7b2a6, #f27988); filter: drop-shadow(0 0 7px rgba(242, 121, 136, 0.6)); }
     .nick-anbak { background-image: linear-gradient(90deg, #a5d8ff, #d0bfff, #99e9f2, #a5d8ff); filter: drop-shadow(0 0 7px rgba(165, 216, 255, 0.6)); }
     .nick-gongju { background-image: linear-gradient(90deg, #ffc9de, #fff0b3, #f3b8e8, #ffc9de); filter: drop-shadow(0 0 8px rgba(255, 201, 222, 0.65)); }
+    .nick-gold_crown { background-image: linear-gradient(90deg, #ffe082, #f0c05a, #fff3b0, #ffe082); filter: drop-shadow(0 0 7px rgba(240, 192, 90, 0.65)); }
+    .nick-fire_rev   { background-image: linear-gradient(90deg, #ff9f43, #ff6b6b, #feca57, #ff9f43); filter: drop-shadow(0 0 7px rgba(255, 107, 107, 0.65)); }
+    .nick-jester_rgb { background-image: linear-gradient(90deg, #ff7979, #badc58, #7ed6df, #e056fd, #ff7979); filter: drop-shadow(0 0 7px rgba(224, 86, 253, 0.55)); }
+    .nick-prism_aura { background-image: linear-gradient(90deg, #a29bfe, #fd79a8, #81ecec, #a29bfe); filter: drop-shadow(0 0 7px rgba(162, 155, 254, 0.65)); }
+    .nick-moon_star  { background-image: linear-gradient(90deg, #d6e4ff, #ffeaa7, #a29bfe, #d6e4ff); filter: drop-shadow(0 0 7px rgba(255, 234, 167, 0.6)); }
     @keyframes nickShimmer {
       0% { background-position: 0% center; }
       100% { background-position: 220% center; }
@@ -178,6 +183,10 @@
         <button id="btnAutoPass" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-3 py-1.5 text-xs font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
           <i id="iconAutoPass" data-lucide="skip-forward" class="h-3.5 w-3.5 text-[#9bc4b3]"></i>
           <span id="labelAutoPass">자동 패스 ON</span>
+        </button>
+        <button id="btnProfile" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35">
+          <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
+          <span>업적·꾸미기 (<span id="hdrAchCount">0</span>/12)</span>
         </button>
         <button id="btnRules" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
@@ -590,6 +599,41 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ACHIEVEMENTS & CUSTOMIZE ==================== -->
+  <div id="modalProfile" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3">
+          <h3 class="text-lg font-bold text-white">🏆 업적 &amp; 꾸미기</h3>
+          <div class="flex gap-1 rounded-lg bg-black/30 p-1 text-xs">
+            <button id="tabAch" type="button" class="rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]">업적 목록</button>
+            <button id="tabCustom" type="button" class="rounded px-3 py-1 font-bold text-slate-300 hover:text-white">내 꾸미기</button>
+          </div>
+        </div>
+        <button id="btnCloseProfile" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div id="panelAch" class="mt-4 grid gap-2.5 sm:grid-cols-2"></div>
+
+      <div id="panelCustom" class="mt-4 hidden space-y-5">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#f0c05a]">✨ 닉네임 이펙트</h4>
+          <div id="customNickGrid" class="mt-2 grid gap-2 sm:grid-cols-3"></div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#a3c7b8]">🃏 카드 스킨</h4>
+          <div id="customSkinGrid" class="mt-2 grid gap-2 sm:grid-cols-3"></div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#b4bce0]">🏷️ 프로필 칭호</h4>
+          <div id="customTitleGrid" class="mt-2 grid gap-2 sm:grid-cols-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: RULES ==================== -->
   <div id="modalRules" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="glass-panel max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6">
@@ -626,6 +670,86 @@
 
   <script>
     // ==================== CONSTANTS & RANK METADATA ====================
+    const ACHIEVEMENTS = [
+      { id: 'ach_first_win',  name: '첫 왕좌',       desc: '아무 모드에서나 첫 1위(위대한 달무티)를 달성하세요.', rewardType: 'nick', rewardId: 'gold_crown', rewardLabel: '닉네임: 황금 왕관 오라' },
+      { id: 'ach_peon',       name: '인생은 불공평해', desc: '게임에서 꼴찌(농노)를 경험하세요.',                  rewardType: 'skin', rewardId: 'straw',      rewardLabel: '카드 스킨: 빈티지 짚더미' },
+      { id: 'ach_rev',        name: '체제 전복자',    desc: '혁명 또는 역전 혁명을 선언하세요.',                  rewardType: 'nick', rewardId: 'fire_rev',   rewardLabel: '닉네임: 불꽃 혁명' },
+      { id: 'ach_no_pass',    name: '거침없는 질주',  desc: '단 한 번도 패스하지 않고 1위로 탈출하세요.',         rewardType: 'skin', rewardId: 'midnight',   rewardLabel: '카드 스킨: 미드나잇 벨벳' },
+      { id: 'ach_jester_win', name: '광대의 미소',    desc: '마지막 카드로 어릿광대만 내고 탈출하세요.',          rewardType: 'nick', rewardId: 'jester_rgb', rewardLabel: '닉네임: 무지개 어릿광대' },
+      { id: 'ach_big_play',   name: '물량 공세',      desc: '한 번에 같은 계급 5장 이상을 투하하세요.',           rewardType: 'skin', rewardId: 'emerald',    rewardLabel: '카드 스킨: 에메랄드 펠트' },
+      { id: 'ach_aug_prism',  name: '프리즘 수집가',  desc: '증강 모드에서 프리즘 등급 증강을 선택하세요.',       rewardType: 'nick', rewardId: 'prism_aura', rewardLabel: '닉네임: 프리즘 오로라' },
+      { id: 'ach_mystery',    name: '도박사의 직감',  desc: '미스터리 뽑기로 승급 증강을 획득하세요.',            rewardType: 'title', rewardId: 'gambler',   rewardLabel: '칭호: 🎲 운명론자' },
+      { id: 'ach_chaos_win',  name: '혼돈의 지배자',  desc: '혼돈 모드(Chaos)가 켜진 판에서 1위를 달성하세요.',   rewardType: 'skin', rewardId: 'chaos_neon', rewardLabel: '카드 스킨: 혼돈의 네온 다크' },
+      { id: 'ach_special_win',name: '기적의 주인공',  desc: '특수 승리 룰 조건으로 1위를 달성하세요.',            rewardType: 'nick', rewardId: 'moon_star',  rewardLabel: '닉네임: 달빛 별빛' },
+      { id: 'ach_3_games',    name: '선술집 단골',    desc: '총 3판의 게임을 완료하세요.',                        rewardType: 'title', rewardId: 'regular',   rewardLabel: '칭호: 🍺 단골손님' },
+      { id: 'ach_multi',      name: '디스코드 정모',  desc: '온라인 멀티플레이로 1판 이상 완료하세요.',           rewardType: 'skin', rewardId: 'royal_black',rewardLabel: '카드 스킨: 로열 골드 블랙' }
+    ];
+
+    const NICK_EFFECTS = {
+      none:       { name: '기본',          cls: '',                pre: '',   post: '' },
+      gold_crown: { name: '황금 왕관 오라', cls: 'nick-gold_crown', pre: '✨', post: '👑' },
+      fire_rev:   { name: '불꽃 혁명',      cls: 'nick-fire_rev',   pre: '🔥', post: '⚡' },
+      jester_rgb: { name: '무지개 어릿광대', cls: 'nick-jester_rgb', pre: '🃏', post: '🎪' },
+      prism_aura: { name: '프리즘 오로라',  cls: 'nick-prism_aura', pre: '💎', post: '✨' },
+      moon_star:  { name: '달빛 별빛',      cls: 'nick-moon_star',  pre: '🌙', post: '⭐' }
+    };
+
+    const CARD_SKINS = {
+      parchment:   { name: '클래식 양피지',    override: null },
+      straw:       { name: '빈티지 짚더미',    bg: 'from-[#e8dcc2] to-[#ccb88e]', border: 'border-[#7a6238]', inner: 'border-[#8f7443]/50', ink: 'text-[#47371b]', ribbon: 'bg-[#6b532b] text-[#faf2df]' },
+      midnight:    { name: '미드나잇 벨벳',    bg: 'from-[#222842] to-[#14182b]', border: 'border-[#7b89b8]', inner: 'border-[#9aa8d6]/40', ink: 'text-[#dce3f7]', ribbon: 'bg-[#36416b] text-[#edf1fc]' },
+      emerald:     { name: '에메랄드 펠트',    bg: 'from-[#1f4a37] to-[#122e22]', border: 'border-[#d4a64a]', inner: 'border-[#e0b865]/45', ink: 'text-[#f2e8cf]', ribbon: 'bg-[#8f6820] text-[#fff6dc]' },
+      chaos_neon:  { name: '혼돈의 네온 다크', bg: 'from-[#2c1a3d] to-[#170d24]', border: 'border-[#e066a3]', inner: 'border-[#6ee7f0]/40', ink: 'text-[#f7d4eb]', ribbon: 'bg-[#7d2458] text-[#ffe6f5]' },
+      royal_black: { name: '로열 골드 블랙',   bg: 'from-[#242126] to-[#121014]', border: 'border-[#f0c05a]', inner: 'border-[#f0c05a]/45', ink: 'text-[#ffe6a3]', ribbon: 'bg-[#b38222] text-[#141008]' }
+    };
+
+    const PROFILE_TITLES = {
+      none:    { name: '칭호 없음', badge: '' },
+      gambler: { name: '🎲 운명론자', badge: '🎲 운명론자' },
+      regular: { name: '🍺 단골손님', badge: '🍺 단골손님' }
+    };
+
+    const ProfileStore = {
+      unlocked: new Set(),
+      gamesPlayed: 0,
+      equipped: { nick: 'none', skin: 'parchment', title: 'none' },
+      load() {
+        try {
+          const raw = localStorage.getItem('dalmuti_profile_v1');
+          if (raw) {
+            const d = JSON.parse(raw);
+            this.unlocked = new Set(d.unlocked || []);
+            this.gamesPlayed = d.gamesPlayed || 0;
+            this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
+          }
+        } catch (_) {}
+      },
+      save() {
+        try {
+          localStorage.setItem('dalmuti_profile_v1', JSON.stringify({
+            unlocked: Array.from(this.unlocked),
+            gamesPlayed: this.gamesPlayed,
+            equipped: this.equipped
+          }));
+        } catch (_) {}
+      },
+      hasReward(type, id) {
+        if (id === 'none' || id === 'parchment') return true;
+        return ACHIEVEMENTS.some(a => a.rewardType === type && a.rewardId === id && this.unlocked.has(a.id));
+      },
+      unlock(achId) {
+        if (this.unlocked.has(achId)) return;
+        const ach = ACHIEVEMENTS.find(a => a.id === achId);
+        if (!ach) return;
+        this.unlocked.add(achId);
+        this.save();
+        updateHeaderAchCount();
+        showToast(`🏆 업적 달성 [${ach.name}]! 보상: ${ach.rewardLabel}`, 'success');
+        SoundFX.win();
+      }
+    };
+    ProfileStore.load();
+
     const CARD_ART = {
       1: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
             <rect x="15" y="2" width="2" height="3" fill="#fff5ba"/>
@@ -1107,6 +1231,8 @@
                     slot.status = 'connected';
                     slot.peerName = remote.name;
                     slot.autoPass = remote.autoPass !== false;
+                    slot.nickEffect = remote.nickEffect || 'none';
+                    slot.customTitle = remote.customTitle || 'none';
                     changed = true;
                   }
                 }
@@ -1141,7 +1267,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="rounded bg-[#c49a5c]/25 px-2 py-0.5 text-[11px] font-bold text-[#f0c05a]">방장</span>
-            <span class="text-sm font-bold text-white">${formatNicknameHtml(App.myNickname)}</span>
+            <span class="text-sm font-bold text-white">${formatNicknameHtml(App.myNickname, ProfileStore.equipped.nick, ProfileStore.equipped.title)}</span>
           </div>
           <span class="text-xs font-semibold text-[#9bc4b3]">준비 완료</span>
         </div>
@@ -1156,7 +1282,7 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="rounded bg-[#5d8574]/35 px-2 py-0.5 text-[11px] font-bold text-[#b8decb]">친구</span>
-                <span class="text-sm font-bold text-white">${formatNicknameHtml(slot.peerName)}</span>
+                <span class="text-sm font-bold text-white">${formatNicknameHtml(slot.peerName, slot.nickEffect, slot.customTitle)}</span>
               </div>
               <span class="text-xs font-semibold text-[#9bc4b3]">● 입장함</span>
             </div>
@@ -1220,7 +1346,9 @@
           id: assignedId,
           name: App.myNickname,
           isBot: false,
-          autoPass: App.autoPassEnabled
+          autoPass: App.autoPassEnabled,
+          nickEffect: ProfileStore.equipped.nick,
+          customTitle: ProfileStore.equipped.title
         });
 
         document.getElementById('guestJoinedCode').textContent = code;
@@ -1348,6 +1476,8 @@
           playedOnce: false,
           augUsesLeft: 1,
           autoPass: p.autoPass !== undefined ? p.autoPass : true,
+          nickEffect: p.nickEffect || 'none',
+          customTitle: p.customTitle || 'none',
           augment: null,
           augmentChoices: [],
           augRerollsLeft: 1,
@@ -1458,10 +1588,11 @@
         aug = rolled;
         const bonusTxt = didTrim ? ' (+최약 1장 제거!)' : '';
         addLog(`🎲 [미스터리 승급] ${p.name} → [${TIER_META[aug.tier].label}] ${aug.name} 획득!${bonusTxt}`);
-        if (p.id === App.myId) showToast(`🎲 미스터리 결과: [${TIER_META[aug.tier].label}] ${aug.name}!`, 'success');
+        if (p.id === App.myId) { showToast(`🎲 미스터리 결과: [${TIER_META[aug.tier].label}] ${aug.name}!`, 'success'); ProfileStore.unlock('ach_mystery'); }
       } else {
         addLog(`[증강] ${p.name}: [${TIER_META[aug.tier].label}] ${aug.name}`);
       }
+      if (p.id === App.myId && aug.tier === 'prism') ProfileStore.unlock('ach_aug_prism');
       p.augment = aug;
       p.augUsesLeft = aug.id === 'a49' ? 2 : 1;
       p.augmentChoices = [];
@@ -1792,6 +1923,7 @@
           g.reverseRankOrder = true;
           addLog(`🔄 [역전 혁명 이벤트] 이번 라운드는 숫자가 높을수록 강한 카드가 됩니다! (1 최약 → 12 최강)`);
         }
+        if (p.id === App.myId) ProfileStore.unlock('ach_rev');
         SoundFX.rev();
         g.phase = 'playing';
         g.turnIndex = pickInitialLeadIndex(false);
@@ -2092,7 +2224,9 @@
         addLog(`[증강·물량 압도] 4장 이상 투하로 바로 다음 플레이어는 자동 패스됩니다!`);
       }
 
+      if (player.id === App.myId && cards.length >= 5) ProfileStore.unlock('ach_big_play');
       if (player.hand.length === 0) {
+        if (player.id === App.myId && cards.every(c => c.rank === 13)) ProfileStore.unlock('ach_jester_win');
         player.outOrder = g.finishedCount++;
         const title = getTitleByPlacement(player.outOrder, g.players.length).label;
         if (g.specialWinRule && player.outOrder === 0 && !player.everPassed) {
@@ -2589,6 +2723,8 @@
           augRerollsLeft: p.augRerollsLeft || 0,
           augIntel: p.augIntel || '',
           handCount: p.hand.length,
+          nickEffect: p.nickEffect || 'none',
+          customTitle: p.customTitle || 'none',
           hand: p.hand || []
         }))
       };
@@ -2647,7 +2783,7 @@
         const box = document.getElementById('guestLobbyRoster');
         box.innerHTML = msg.roster.map(r => `
           <span class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200">
-            ${formatNicknameHtml(r.name)} ${r.isBot ? '(AI)' : ''}
+            ${formatNicknameHtml(r.name, r.nickEffect, r.customTitle)} ${r.isBot ? '(AI)' : ''}
           </span>
         `).join('');
       } else if (msg.type === 'STATE') {
@@ -2688,13 +2824,20 @@
       '공주원':          { cls: 'nick-gongju',  pre: '🌸', post: '👑' }
     };
 
-    function formatNicknameHtml(name) {
+    function formatNicknameHtml(name, nickEffect = 'none', customTitle = 'none') {
       const trimmed = String(name || '').trim();
       const spec = SPECIAL_NICKS[trimmed];
+      const titleBadge = (customTitle && PROFILE_TITLES[customTitle] && PROFILE_TITLES[customTitle].badge)
+        ? `<span class="mr-1 rounded border border-white/15 bg-white/10 px-1 py-0.5 text-[9px] font-bold text-[#ebd2a4]">${PROFILE_TITLES[customTitle].badge}</span>`
+        : '';
       if (spec) {
-        return `<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
+        return `${titleBadge}<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
       }
-      return escapeHtml(name);
+      const eff = NICK_EFFECTS[nickEffect];
+      if (eff && nickEffect !== 'none') {
+        return `${titleBadge}<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
+      }
+      return `${titleBadge}${escapeHtml(name)}`;
     }
 
     function renderGame() {
@@ -2755,7 +2898,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 truncate">
-              <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name)}</span>
+              <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
               ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}
               ${p.isBot ? '<span class="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">AI</span>' : ''}
             </div>
@@ -3097,6 +3240,22 @@
 
       const modalRO = document.getElementById('modalRoundOver');
       if (g.phase === 'round_over') {
+        if (!App.roundAchChecked) {
+          App.roundAchChecked = true;
+          ProfileStore.gamesPlayed += 1;
+          ProfileStore.save();
+          if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
+          if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
+          if (myPlayer) {
+            if (myPlayer.outOrder === 0) {
+              ProfileStore.unlock('ach_first_win');
+              if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
+              if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
+            }
+            if (myPlayer.outOrder === g.players.length - 1) ProfileStore.unlock('ach_peon');
+          }
+          if (g.specialWin && g.specialWin.playerId === App.myId) ProfileStore.unlock('ach_special_win');
+        }
         modalRO.classList.remove('hidden');
         modalRO.classList.add('flex');
         const sorted = [...g.players].sort((a, b) => a.outOrder - b.outOrder);
@@ -3121,6 +3280,7 @@
         document.getElementById('btnNextRound').classList.toggle('hidden', isGuest);
         document.getElementById('guestWaitNextRound').classList.toggle('hidden', !isGuest);
       } else {
+        App.roundAchChecked = false;
         modalRO.classList.add('hidden');
         modalRO.classList.remove('flex');
       }
@@ -3128,13 +3288,20 @@
 
     function createCardEl(card, selected, disabled) {
       const info = RANK_INFO[card.rank];
+      const skin = CARD_SKINS[ProfileStore.equipped.skin] || CARD_SKINS.parchment;
+      const useSkin = skin && skin.bg;
+      const bgCls = useSkin ? skin.bg : info.color;
+      const borderCls = useSkin ? skin.border : info.border;
+      const innerCls = useSkin ? skin.inner : info.inner;
+      const inkCls = useSkin ? skin.ink : info.ink;
+      const ribbonCls = useSkin ? skin.ribbon : info.ribbon;
       const art = CARD_ART[card.rank] || '';
       const el = document.createElement('div');
-      el.className = `card-tile relative flex h-32 w-[78px] flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${info.color} ${info.border} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
+      el.className = `card-tile relative flex h-32 w-[78px] flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${bgCls} ${borderCls} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
       const numLabel = card.rank === 13 ? 'J' : card.rank;
       el.innerHTML = `
-        <div class="pointer-events-none absolute inset-1 border ${info.inner}"></div>
-        <div class="relative z-10 flex w-full items-start justify-between leading-none ${info.ink}">
+        <div class="pointer-events-none absolute inset-1 border ${innerCls}"></div>
+        <div class="relative z-10 flex w-full items-start justify-between leading-none ${inkCls}">
           <div class="flex flex-col items-center">
             <span class="text-sm font-black tracking-tight sm:text-base">${numLabel}</span>
             <span class="text-[9px] sm:text-[10px]">${info.icon}</span>
@@ -3144,7 +3311,7 @@
         <div class="relative z-10 flex flex-1 items-center justify-center rounded border border-black/10 bg-[#1c1824]/90 px-1.5 py-0.5 shadow-inner">
           ${art}
         </div>
-        <div class="relative z-10 w-full rounded-sm px-1 py-0.5 text-center text-[9px] font-bold tracking-tight shadow-sm sm:text-[10px] ${info.ribbon}">
+        <div class="relative z-10 w-full rounded-sm px-1 py-0.5 text-center text-[9px] font-bold tracking-tight shadow-sm sm:text-[10px] ${ribbonCls}">
           ${info.name}
         </div>
       `;
@@ -3265,6 +3432,107 @@
         showToast(App.autoPassEnabled ? '자동 패스 켜짐' : '자동 패스 꺼짐');
       });
 
+      function updateHeaderAchCount() {
+        const el = document.getElementById('hdrAchCount');
+        if (el) el.textContent = String(ProfileStore.unlocked.size);
+      }
+      updateHeaderAchCount();
+
+      function renderProfileModal() {
+        const achEl = document.getElementById('panelAch');
+        achEl.innerHTML = ACHIEVEMENTS.map(a => {
+          const done = ProfileStore.unlocked.has(a.id);
+          return `
+            <div class="glass-sub p-3 ${done ? 'border-[#f0c05a]/55 bg-[#c49a5c]/15' : 'opacity-75'}">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-xs ${done ? 'text-[#f0c05a]' : 'text-slate-200'}">${done ? '✅ ' : '🔒 '}${escapeHtml(a.name)}</strong>
+                <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-[#b8decb]">${escapeHtml(a.rewardLabel)}</span>
+              </div>
+              <p class="mt-1 text-[11px] text-slate-400">${escapeHtml(a.desc)}</p>
+            </div>
+          `;
+        }).join('');
+
+        const nGrid = document.getElementById('customNickGrid');
+        nGrid.innerHTML = Object.entries(NICK_EFFECTS).map(([id, info]) => {
+          const unlocked = ProfileStore.hasReward('nick', id);
+          const active = ProfileStore.equipped.nick === id;
+          return `
+            <button type="button" data-eq-nick="${id}" ${unlocked ? '' : 'disabled'} class="glass-sub p-2.5 text-left text-xs transition ${active ? 'border-[#f0c05a] bg-[#c49a5c]/20' : ''} ${unlocked ? 'hover:border-white/30' : 'cursor-not-allowed opacity-45'}">
+              <div class="font-bold text-white">${unlocked ? '' : '🔒 '}${escapeHtml(info.name)}</div>
+              <div class="mt-1 text-[10px] text-slate-400">${active ? '✓ 장착 중' : (unlocked ? '클릭해 장착' : '업적 달성 시 해금')}</div>
+            </button>
+          `;
+        }).join('');
+
+        const sGrid = document.getElementById('customSkinGrid');
+        sGrid.innerHTML = Object.entries(CARD_SKINS).map(([id, info]) => {
+          const unlocked = ProfileStore.hasReward('skin', id);
+          const active = ProfileStore.equipped.skin === id;
+          return `
+            <button type="button" data-eq-skin="${id}" ${unlocked ? '' : 'disabled'} class="glass-sub p-2.5 text-left text-xs transition ${active ? 'border-[#7ca392] bg-[#5d8574]/25' : ''} ${unlocked ? 'hover:border-white/30' : 'cursor-not-allowed opacity-45'}">
+              <div class="font-bold text-white">${unlocked ? '' : '🔒 '}${escapeHtml(info.name)}</div>
+              <div class="mt-1 text-[10px] text-slate-400">${active ? '✓ 장착 중' : (unlocked ? '클릭해 장착' : '업적 달성 시 해금')}</div>
+            </button>
+          `;
+        }).join('');
+
+        const tGrid = document.getElementById('customTitleGrid');
+        tGrid.innerHTML = Object.entries(PROFILE_TITLES).map(([id, info]) => {
+          const unlocked = ProfileStore.hasReward('title', id);
+          const active = ProfileStore.equipped.title === id;
+          return `
+            <button type="button" data-eq-title="${id}" ${unlocked ? '' : 'disabled'} class="glass-sub p-2.5 text-left text-xs transition ${active ? 'border-[#8c96c6] bg-[#6e77a8]/25' : ''} ${unlocked ? 'hover:border-white/30' : 'cursor-not-allowed opacity-45'}">
+              <div class="font-bold text-white">${unlocked ? '' : '🔒 '}${escapeHtml(info.name)}</div>
+              <div class="mt-1 text-[10px] text-slate-400">${active ? '✓ 장착 중' : (unlocked ? '클릭해 장착' : '업적 달성 시 해금')}</div>
+            </button>
+          `;
+        }).join('');
+
+        nGrid.querySelectorAll('[data-eq-nick]').forEach(b => b.addEventListener('click', () => {
+          ProfileStore.equipped.nick = b.dataset.eqNick;
+          ProfileStore.save();
+          if (App.game) { const me = App.game.players.find(p => p.id === App.myId); if (me) { me.nickEffect = ProfileStore.equipped.nick; renderGame(); } }
+          renderProfileModal();
+        }));
+        sGrid.querySelectorAll('[data-eq-skin]').forEach(b => b.addEventListener('click', () => {
+          ProfileStore.equipped.skin = b.dataset.eqSkin;
+          ProfileStore.save();
+          if (App.game) renderGame();
+          renderProfileModal();
+        }));
+        tGrid.querySelectorAll('[data-eq-title]').forEach(b => b.addEventListener('click', () => {
+          ProfileStore.equipped.title = b.dataset.eqTitle;
+          ProfileStore.save();
+          if (App.game) { const me = App.game.players.find(p => p.id === App.myId); if (me) { me.customTitle = ProfileStore.equipped.title; renderGame(); } }
+          renderProfileModal();
+        }));
+      }
+
+      document.getElementById('btnProfile').addEventListener('click', () => {
+        renderProfileModal();
+        const m = document.getElementById('modalProfile');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('btnCloseProfile').addEventListener('click', () => {
+        const m = document.getElementById('modalProfile');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.getElementById('tabAch').addEventListener('click', () => {
+        document.getElementById('panelAch').classList.remove('hidden');
+        document.getElementById('panelCustom').classList.add('hidden');
+        document.getElementById('tabAch').className = 'rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]';
+        document.getElementById('tabCustom').className = 'rounded px-3 py-1 font-bold text-slate-300 hover:text-white';
+      });
+      document.getElementById('tabCustom').addEventListener('click', () => {
+        document.getElementById('panelCustom').classList.remove('hidden');
+        document.getElementById('panelAch').classList.add('hidden');
+        document.getElementById('tabCustom').className = 'rounded px-3 py-1 font-bold bg-[#c49a5c] text-[#12141c]';
+        document.getElementById('tabAch').className = 'rounded px-3 py-1 font-bold text-slate-300 hover:text-white';
+      });
+
       if (window.lucide) lucide.createIcons();
       document.getElementById('inputNickname').value = App.myNickname;
 
@@ -3275,7 +3543,7 @@
         const augmentMode = document.getElementById('chkAugmentMode').checked;
         const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
         const chaosMode = document.getElementById('chkChaosMode').checked;
-        const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled }];
+        const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title }];
         for (let i = 1; i < total; i++) defs.push({ id: `p${i}`, name: `AI 봇 ${i}`, isBot: true });
         App.mode = 'solo';
         App.myId = 'p0';
@@ -3295,8 +3563,8 @@
         const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
         const chaosMode = document.getElementById('chkChaosMode').checked;
         const defs = [
-          { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled },
-          ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false }))
+          { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title },
+          ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false, nickEffect: s.nickEffect || 'none', customTitle: s.customTitle || 'none' }))
         ];
         showView('viewGame');
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
