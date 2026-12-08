@@ -204,7 +204,7 @@
   </header>
 
   <!-- Hover / Tap Info Popover -->
-  <div id="infoPopover" class="glass-panel pointer-events-none fixed z-50 hidden max-w-[270px] rounded-xl p-3 shadow-2xl transition-opacity duration-150">
+  <div id="infoPopover" class="glass-panel pointer-events-none fixed z-[70] hidden max-w-[290px] rounded-xl p-3 shadow-2xl transition-opacity duration-150">
     <div class="flex items-center gap-1.5">
       <span id="popBadge" class="rounded border px-1.5 py-0.5 text-[10px] font-bold"></span>
       <span id="popOwner" class="text-[10px] text-slate-400"></span>
@@ -226,14 +226,14 @@
           <div class="max-w-xl space-y-3">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-[#8c96c6]/30 bg-[#6e77a8]/20 px-3 py-1 text-xs font-semibold text-[#c5cbe8]">
               <i data-lucide="headphones" class="h-3.5 w-3.5"></i>
-              카드를 직접 섞을 필요가 없는 온라인 달무티
+              직접 카드 섞을 필요 없는 온라인 달무티
             </span>
             <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              방 번호 4자리만 공유하고,<br class="sm:hidden" /> 계급 역전 한 판!
+              초대 코드 공유하고,<br class="sm:hidden" /> 계급 역전 한 판!
             </h2>
             <p class="text-sm leading-relaxed text-slate-300">
               위대한 달무티부터 농노까지, 80장의 카드와 세금·혁명 규칙을 그대로 구현했습니다.
-              친구들과 하거나, 친구가 없다면 혼자서 AI 봇과 연습해 보세요.
+              친구들과 바로 플레이하거나, 친구가 없다면 혼자서 AI 봇과 연습해 보세요.
             </p>
           </div>
 
@@ -242,44 +242,6 @@
             <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-1.5 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-[#c49a5c]/60 focus:outline-none" />
             <p class="mt-2 text-[11px] text-slate-400">게임 테이블과 순위표에 표시될 이름입니다.</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Special Modes & House Rules -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5">
-        <div class="mb-3 flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">특수 모드 &amp; 하우스 룰 설정</h3>
-          <span class="text-[11px] text-slate-400">방장(또는 혼자 연습) 시작 시 적용</span>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#d6b278]/40">
-            <input id="chkDalmutiCardRule" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#c49a5c]" />
-            <span class="text-xs leading-snug text-slate-200">
-              <strong class="block font-semibold text-[#ebd2a4]">하우스 룰: 1등 달무티 지급</strong>
-              <span class="mt-0.5 block text-[11px] text-slate-400">2라운드부터 위대한 달무티에게 1번 카드를 먼저 주고 분배합니다.</span>
-            </span>
-          </label>
-          <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#8c96c6]/40">
-            <input id="chkAugmentMode" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#8c96c6]" />
-            <span class="text-xs leading-snug text-slate-200">
-              <strong class="block font-semibold text-[#c5cbe8]">✨ 증강 모드 (50종)</strong>
-              <span class="mt-0.5 block text-[11px] text-slate-400">매 판 시작 시 실버·골드·프리즘 증강 3개 중 1개를 선택합니다.</span>
-            </span>
-          </label>
-          <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#7ca392]/40">
-            <input id="chkSpecialWinRule" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#7ca392]" />
-            <span class="text-xs leading-snug text-slate-200">
-              <strong class="block font-semibold text-[#b8d4c8]">👑 특수 승리 룰 (5종)</strong>
-              <span class="mt-0.5 block text-[11px] text-slate-400">왕의 행차·올컬렉션·농노 대봉기·광대의 피날레·퍼펙트 독주를 활성화합니다.</span>
-            </span>
-          </label>
-          <label class="glass-sub flex cursor-pointer items-start gap-2.5 rounded-xl p-3.5 transition hover:border-[#cca0ab]/45">
-            <input id="chkChaosMode" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/20 bg-white/10 accent-[#a66877]" />
-            <span class="text-xs leading-snug text-slate-200">
-              <strong class="block font-semibold text-[#f2d4dc]">🌀 혼돈 모드 (Chaos)</strong>
-              <span class="mt-0.5 block text-[11px] text-slate-400">혼돈의 법칙 8종 + 돌발 이벤트 6종 + 혼돈 전용 증강 6종이 추가됩니다.</span>
-            </span>
-          </label>
         </div>
       </div>
 
@@ -307,6 +269,7 @@
                 <option value="8" class="bg-[#181b26]">8명</option>
               </select>
             </div>
+
             <button id="btnCreateHostRoom" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#8c96c6]/40 bg-[#6e77a8]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#6e77a8]">
               <i data-lucide="plus-circle" class="h-4 w-4"></i>
               <span>4자리 방 만들기</span>
@@ -353,6 +316,7 @@
                 <option value="8" class="bg-[#181b26]">8명 (나 + AI 7)</option>
               </select>
             </div>
+
             <button id="btnStartSolo" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/80 px-4 py-2.5 text-sm font-bold text-[#12141c] shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#c49a5c]">
               <i data-lucide="play" class="h-4 w-4"></i>
               <span>바로 시작하기</span>
@@ -386,7 +350,29 @@
           </div>
         </div>
 
-        <div id="hostSlotsContainer" class="mt-5 grid gap-3 sm:grid-cols-2"></div>
+        <div class="glass-sub mt-4 p-3.5">
+          <div class="mb-2 text-xs font-bold text-[#f0c05a]">⚙️ 이 방의 특수 모드 &amp; 하우스 룰</div>
+          <div class="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+            <label data-rule-tip="dalmuti" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+              <input id="hostChkDalmuti" type="checkbox" class="h-3.5 w-3.5 accent-[#c49a5c]" />
+              <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">👑 1등 달무티</span>
+            </label>
+            <label data-rule-tip="augment" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+              <input id="hostChkAugment" type="checkbox" class="h-3.5 w-3.5 accent-[#8c96c6]" />
+              <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">✨ 증강 모드</span>
+            </label>
+            <label data-rule-tip="specialWin" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+              <input id="hostChkSpecialWin" type="checkbox" class="h-3.5 w-3.5 accent-[#7ca392]" />
+              <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">🏆 특수 승리</span>
+            </label>
+            <label data-rule-tip="chaos" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+              <input id="hostChkChaos" type="checkbox" class="h-3.5 w-3.5 accent-[#a66877]" />
+              <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">🌀 혼돈 모드</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="hostSlotsContainer" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
       </div>
     </section>
 
@@ -554,6 +540,56 @@
     </section>
   </main>
 
+  <!-- ==================== MODAL: SOLO SETUP ==================== -->
+  <div id="modalSoloSetup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#d6b278]">혼자서 AI와 연습</span>
+          <h3 class="text-lg font-extrabold text-white">방 룰 &amp; 특수 모드 선택</h3>
+        </div>
+        <button id="btnCancelSoloSetup" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 grid gap-2.5">
+        <label data-rule-tip="dalmuti" class="glass-sub flex cursor-pointer items-start gap-2.5 p-3 transition hover:border-slate-500/70">
+          <input id="soloChkDalmuti" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#c49a5c]" />
+          <span class="text-xs text-slate-200">
+            <strong class="block text-[#ebd2a4]">👑 하우스 룰: 1등 달무티 지급</strong>
+            <span class="text-[11px] text-slate-400">2라운드부터 위대한 달무티에게 1번 카드를 먼저 주고 분배합니다.</span>
+          </span>
+        </label>
+        <label data-rule-tip="augment" class="glass-sub flex cursor-pointer items-start gap-2.5 p-3 transition hover:border-slate-500/70">
+          <input id="soloChkAugment" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#8c96c6]" />
+          <span class="text-xs text-slate-200">
+            <strong class="block text-[#c5cbe8]">✨ 증강 모드 (50종)</strong>
+            <span class="text-[11px] text-slate-400">매 판 시작 시 실버·골드·프리즘 증강 3개 중 1개를 선택합니다.</span>
+          </span>
+        </label>
+        <label data-rule-tip="specialWin" class="glass-sub flex cursor-pointer items-start gap-2.5 p-3 transition hover:border-slate-500/70">
+          <input id="soloChkSpecialWin" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#7ca392]" />
+          <span class="text-xs text-slate-200">
+            <strong class="block text-[#b8d4c8]">🏆 특수 승리 룰 (5종)</strong>
+            <span class="text-[11px] text-slate-400">왕의 행차·올컬렉션·농노 대봉기·광대의 피날레·퍼펙트 독주를 활성화합니다.</span>
+          </span>
+        </label>
+        <label data-rule-tip="chaos" class="glass-sub flex cursor-pointer items-start gap-2.5 p-3 transition hover:border-slate-500/70">
+          <input id="soloChkChaos" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#a66877]" />
+          <span class="text-xs text-slate-200">
+            <strong class="block text-[#f2d4dc]">🌀 혼돈 모드 (Chaos)</strong>
+            <span class="text-[11px] text-slate-400">혼돈의 법칙 8종 + 돌발 이벤트 6종 + 혼돈 전용 증강 6종이 추가됩니다.</span>
+          </span>
+        </label>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btnConfirmSoloStart" type="button" class="w-full rounded-xl bg-[#c49a5c] px-4 py-2.5 text-sm font-extrabold text-[#12141c] transition hover:bg-[#d6b278]">
+          이 설정으로 게임 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: AUGMENT SELECTION ==================== -->
   <div id="modalAugment" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
     <div class="glass-panel max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-5 sm:p-6">
@@ -590,6 +626,27 @@
         </div>
       </div>
       <div id="roundOverList" class="mt-4 space-y-2"></div>
+      <div id="roundOverRulesBox" class="glass-sub mt-4 hidden p-3">
+        <div class="mb-2 text-[11px] font-bold text-[#f0c05a]">⚙️ 다음 라운드 룰 설정 (방장 변경 가능)</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label data-rule-tip="dalmuti" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+            <input id="roChkDalmuti" type="checkbox" class="h-3.5 w-3.5 accent-[#c49a5c]" />
+            <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">👑 1등 달무티 지급</span>
+          </label>
+          <label data-rule-tip="augment" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+            <input id="roChkAugment" type="checkbox" class="h-3.5 w-3.5 accent-[#8c96c6]" />
+            <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">✨ 증강 모드</span>
+          </label>
+          <label data-rule-tip="specialWin" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+            <input id="roChkSpecialWin" type="checkbox" class="h-3.5 w-3.5 accent-[#7ca392]" />
+            <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">🏆 특수 승리 룰</span>
+          </label>
+          <label data-rule-tip="chaos" class="flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-slate-200 transition hover:bg-white/5 hover:text-white">
+            <input id="roChkChaos" type="checkbox" class="h-3.5 w-3.5 accent-[#a66877]" />
+            <span class="underline decoration-slate-500/70 decoration-dotted underline-offset-4">🌀 혼돈 모드</span>
+          </label>
+        </div>
+      </div>
       <div class="mt-5 flex justify-end gap-2">
         <button id="btnNextRound" type="button" class="w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400">
           다음 라운드 시작 (세금 &amp; 혁명)
@@ -749,6 +806,11 @@
       }
     };
     ProfileStore.load();
+
+    function updateHeaderAchCount() {
+      const el = document.getElementById('hdrAchCount');
+      if (el) el.textContent = String(ProfileStore.unlocked.size);
+    }
 
     const CARD_ART = {
       1: `<svg viewBox="0 0 32 32" class="h-12 w-12 sm:h-16 sm:w-16" shape-rendering="crispEdges">
@@ -3103,6 +3165,7 @@
       const augBar = document.getElementById('myAugmentBar');
       const intelBox = document.getElementById('myAugIntelBox');
       if (myPlayer && myPlayer.augment) {
+        if (myPlayer.augment.tier === 'prism') ProfileStore.unlock('ach_aug_prism');
         augBar.classList.remove('hidden');
         augBar.classList.add('flex');
         const tm = TIER_META[myPlayer.augment.tier];
@@ -3277,6 +3340,13 @@
         }).join('');
 
         const isGuest = App.mode === 'guest';
+        document.getElementById('roundOverRulesBox').classList.toggle('hidden', isGuest);
+        if (!isGuest) {
+          document.getElementById('roChkDalmuti').checked = !!g.giveDalmutiCardToWinner;
+          document.getElementById('roChkAugment').checked = !!g.augmentMode;
+          document.getElementById('roChkSpecialWin').checked = !!g.specialWinRule;
+          document.getElementById('roChkChaos').checked = !!g.chaosMode;
+        }
         document.getElementById('btnNextRound').classList.toggle('hidden', isGuest);
         document.getElementById('guestWaitNextRound').classList.toggle('hidden', !isGuest);
       } else {
@@ -3404,6 +3474,46 @@
         e.stopPropagation();
         if (chaosBtn.dataset.popTitle) toggleInfoPopover(chaosBtn, getChaosInfo());
       });
+
+      const RULE_TOOLTIPS = {
+        dalmuti: {
+          badgeText: '하우스 룰',
+          badgeClass: 'border-[#c49a5c]/50 bg-[#c49a5c]/20 text-[#ebd2a4]',
+          owner: '2라운드부터 적용',
+          title: '👑 1등 달무티 지급',
+          desc: '2라운드부터 직전 라운드 1등(위대한 달무티)에게 1번 카드를 먼저 지급한 뒤 나머지 카드를 분배합니다.'
+        },
+        augment: {
+          badgeText: '증강 모드',
+          badgeClass: 'border-[#8c96c6]/50 bg-[#8c96c6]/20 text-[#c5cbe8]',
+          owner: '총 50종 · 1회 리롤',
+          title: '✨ 증강 모드',
+          desc: '매 라운드 시작 시 실버·골드·프리즘 등급 증강 3개 중 1개를 고릅니다. 미스터리 카드를 뽑으면 한 단계 높은 등급의 랜덤 증강을 얻습니다.'
+        },
+        specialWin: {
+          badgeText: '특수 승리',
+          badgeClass: 'border-[#7ca392]/50 bg-[#7ca392]/20 text-[#b8d4c8]',
+          owner: '즉시 라운드 승리 5종',
+          title: '🏆 특수 승리 룰',
+          desc: '조건을 달성하면 즉시 1등이 됩니다: 왕의 행차(1·2·3 동시 제출), 올컬렉션(1~12 전부 보유), 농노 대봉기(12 × 6장+), 광대의 피날레(어릿광대 단독 마무리), 퍼펙트 독주(패스 없이 완주).'
+        },
+        chaos: {
+          badgeText: '혼돈 모드',
+          badgeClass: 'border-[#a66877]/50 bg-[#a66877]/20 text-[#f2d4dc]',
+          owner: '법칙 8종 + 돌발 6종',
+          title: '🌀 혼돈 모드',
+          desc: '매 라운드 무작위 혼돈의 법칙 1개가 적용되고, 트릭 진행 중 돌발 이벤트가 발동합니다. 혼돈 전용 증강 6종도 함께 등장합니다.'
+        }
+      };
+
+      document.querySelectorAll('[data-rule-tip]').forEach(el => {
+        const tip = RULE_TOOLTIPS[el.dataset.ruleTip];
+        if (!tip) return;
+        el.addEventListener('mouseenter', () => showInfoPopover(el, tip, false));
+        el.addEventListener('mouseleave', () => hideInfoPopover(false));
+        el.addEventListener('focusin', () => showInfoPopover(el, tip, false));
+        el.addEventListener('focusout', () => hideInfoPopover(false));
+      });
       function updateAutoPassUI() {
         const btn = document.getElementById('btnAutoPass');
         const lbl = document.getElementById('labelAutoPass');
@@ -3432,10 +3542,6 @@
         showToast(App.autoPassEnabled ? '자동 패스 켜짐' : '자동 패스 꺼짐');
       });
 
-      function updateHeaderAchCount() {
-        const el = document.getElementById('hdrAchCount');
-        if (el) el.textContent = String(ProfileStore.unlocked.size);
-      }
       updateHeaderAchCount();
 
       function renderProfileModal() {
@@ -3538,11 +3644,26 @@
 
       document.getElementById('btnStartSolo').addEventListener('click', () => {
         syncNickname();
+        const m = document.getElementById('modalSoloSetup');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+
+      document.getElementById('btnCancelSoloSetup').addEventListener('click', () => {
+        const m = document.getElementById('modalSoloSetup');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btnConfirmSoloStart').addEventListener('click', () => {
+        const m = document.getElementById('modalSoloSetup');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
         const total = Number(document.getElementById('selectSoloPlayers').value);
-        const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
-        const augmentMode = document.getElementById('chkAugmentMode').checked;
-        const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
-        const chaosMode = document.getElementById('chkChaosMode').checked;
+        const giveDalmutiCardToWinner = document.getElementById('soloChkDalmuti').checked;
+        const augmentMode = document.getElementById('soloChkAugment').checked;
+        const specialWinRule = document.getElementById('soloChkSpecialWin').checked;
+        const chaosMode = document.getElementById('soloChkChaos').checked;
         const defs = [{ id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title }];
         for (let i = 1; i < total; i++) defs.push({ id: `p${i}`, name: `AI 봇 ${i}`, isBot: true });
         App.mode = 'solo';
@@ -3558,10 +3679,10 @@
       });
 
       document.getElementById('btnHostStartGame').addEventListener('click', () => {
-        const giveDalmutiCardToWinner = document.getElementById('chkDalmutiCardRule').checked;
-        const augmentMode = document.getElementById('chkAugmentMode').checked;
-        const specialWinRule = document.getElementById('chkSpecialWinRule').checked;
-        const chaosMode = document.getElementById('chkChaosMode').checked;
+        const giveDalmutiCardToWinner = document.getElementById('hostChkDalmuti').checked;
+        const augmentMode = document.getElementById('hostChkAugment').checked;
+        const specialWinRule = document.getElementById('hostChkSpecialWin').checked;
+        const chaosMode = document.getElementById('hostChkChaos').checked;
         const defs = [
           { id: 'p0', name: App.myNickname, isBot: false, autoPass: App.autoPassEnabled, nickEffect: ProfileStore.equipped.nick, customTitle: ProfileStore.equipped.title },
           ...App.hostSlots.map(s => ({ id: s.id, name: s.peerName, isBot: s.status !== 'connected', autoPass: s.autoPass !== false, nickEffect: s.nickEffect || 'none', customTitle: s.customTitle || 'none' }))
@@ -3616,7 +3737,13 @@
       });
 
       document.getElementById('btnNextRound').addEventListener('click', () => {
-        if (App.mode !== 'guest' && App.game) startNextRound();
+        if (App.mode !== 'guest' && App.game) {
+          App.game.giveDalmutiCardToWinner = document.getElementById('roChkDalmuti').checked;
+          App.game.augmentMode = document.getElementById('roChkAugment').checked;
+          App.game.specialWinRule = document.getElementById('roChkSpecialWin').checked;
+          App.game.chaosMode = document.getElementById('roChkChaos').checked;
+          startNextRound();
+        }
       });
 
       document.querySelectorAll('.emote-btn').forEach(btn => {
