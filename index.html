@@ -200,6 +200,10 @@
       text-shadow: -2px -2px 0 #12141c, 2px -2px 0 #12141c, -2px 2px 0 #12141c, 2px 2px 0 #12141c, 0 4px 12px rgba(220, 38, 38, 0.75);
       animation: slamStamp 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
     }
+    .nick-crown_gold { color: #ffe58f; text-shadow: 0 0 10px rgba(240, 192, 90, 0.9), 0 0 2px #8f6314; }
+    .nick-fire_neon { background: linear-gradient(90deg, #ff7b54, #ffd166, #ff5d8f, #ff7b54); background-size: 200% auto; -webkit-background-clip: text; color: transparent; animation: nickShimmer 2s linear infinite; }
+    @keyframes flexPop { 0% { transform: translateY(8px) scale(0.85); opacity: 0; } 18% { transform: translateY(0) scale(1.04); opacity: 1; } 85% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-6px) scale(0.95); opacity: 0; } }
+    .flex-bubble { animation: flexPop 5s ease-out forwards; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -226,7 +230,7 @@
         </button>
         <button id="btnProfile" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35">
           <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-          <span>업적·꾸미기 (<span id="hdrAchCount">0</span>/12)</span>
+          <span>업적·꾸미기 (<span id="hdrAchCount">0</span>/18)</span>
         </button>
         <button id="btnRules" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
@@ -266,7 +270,7 @@
           <div class="max-w-xl space-y-3">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-[#8c96c6]/30 bg-[#6e77a8]/20 px-3 py-1 text-xs font-semibold text-[#c5cbe8]">
               <i data-lucide="headphones" class="h-3.5 w-3.5"></i>
-              카드 섞을 필요가 없는 온라인 달무티
+              직접 카드 섞을 필요 없는 온라인 달무티
             </span>
             <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               초대 코드 공유하고,<br class="sm:hidden" /> 계급 역전 한 판!
@@ -546,6 +550,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btnFlexCard" type="button" class="rounded-lg border border-[#f0c05a]/45 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-bold text-[#f0c05a] transition hover:bg-[#c49a5c]/35 disabled:opacity-40" title="선택한 카드(미선택 시 최고 카드)를 다른 플레이어에게 자랑합니다">
+              ✨ 비틱하기
+            </button>
             <button id="btnClearSelect" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700 disabled:opacity-40">
               선택 해제
             </button>
@@ -780,7 +787,13 @@
       { id: 'ach_chaos_win',  name: '혼돈의 지배자',  desc: '혼돈 모드(Chaos)가 켜진 판에서 1위를 달성하세요.',   rewardType: 'skin', rewardId: 'chaos_neon', rewardLabel: '카드 스킨: 혼돈의 네온 다크' },
       { id: 'ach_special_win',name: '기적의 주인공',  desc: '특수 승리 룰 조건으로 1위를 달성하세요.',            rewardType: 'nick', rewardId: 'moon_star',  rewardLabel: '닉네임: 달빛 별빛' },
       { id: 'ach_3_games',    name: '선술집 단골',    desc: '총 3판의 게임을 완료하세요.',                        rewardType: 'title', rewardId: 'regular',   rewardLabel: '칭호: 🍺 단골손님' },
-      { id: 'ach_multi',      name: '디스코드 정모',  desc: '온라인 멀티플레이로 1판 이상 완료하세요.',           rewardType: 'skin', rewardId: 'royal_black',rewardLabel: '카드 스킨: 로열 골드 블랙' }
+      { id: 'ach_multi',      name: '디스코드 정모',  desc: '온라인 멀티플레이로 1판 이상 완료하세요.',           rewardType: 'skin', rewardId: 'royal_black',rewardLabel: '카드 스킨: 로열 골드 블랙' },
+      { id: 'ach_underdog',   name: '하극상 (인생 역전)', desc: '직전 라운드 농노였다가 다음 라운드 1위(위대한 달무티)를 달성하세요.', rewardType: 'title', rewardId: 'underdog',  rewardLabel: '칭호: 🗡️ 하극상' },
+      { id: 'ach_streak2',    name: '왕좌 사수',        desc: '위대한 달무티(1위) 상태로 2라운드 연속 1위를 유지하세요.',             rewardType: 'nick',  rewardId: 'crown_gold',rewardLabel: '닉네임: 👑 황금 왕관 테두리' },
+      { id: 'ach_slam3',      name: '타짜의 손놀림',    desc: '한 라운드에 3장 이상 동시 제출을 3회 이상 성공하세요.',              rewardType: 'skin',  rewardId: 'hwatu',     rewardLabel: '카드 스킨: 🎴 화투 홍단 테마' },
+      { id: 'ach_rev_win',    name: '역전의 명수',      desc: '역전 혁명(1→12)이 발동된 라운드에서 1위를 달성하세요.',               rewardType: 'title', rewardId: 'rev_master',rewardLabel: '칭호: 🔄 역전 장인' },
+      { id: 'ach_single4',    name: '눈치 백단',        desc: '한 라운드 동안 단독 1장 플레이만 4회 이상 성공하고 탈출하세요.',       rewardType: 'skin',  rewardId: 'moonlight', rewardLabel: '카드 스킨: 🌙 야광 달빛 테마' },
+      { id: 'ach_10_games',   name: '선술집 전설',      desc: '총 10판의 게임을 완료하세요.',                                       rewardType: 'nick',  rewardId: 'fire_neon', rewardLabel: '닉네임: 🔥 불꽃 네온' }
     ];
 
     const NICK_EFFECTS = {
@@ -789,7 +802,9 @@
       fire_rev:   { name: '불꽃 혁명',      cls: 'nick-fire_rev',   pre: '🔥', post: '⚡' },
       jester_rgb: { name: '무지개 어릿광대', cls: 'nick-jester_rgb', pre: '🃏', post: '🎪' },
       prism_aura: { name: '프리즘 오로라',  cls: 'nick-prism_aura', pre: '💎', post: '✨' },
-      moon_star:  { name: '달빛 별빛',      cls: 'nick-moon_star',  pre: '🌙', post: '⭐' }
+      moon_star:  { name: '달빛 별빛',      cls: 'nick-moon_star',  pre: '🌙', post: '⭐' },
+      crown_gold: { name: '황금 왕관 테두리', cls: 'nick-crown_gold', pre: '👑', post: '✨' },
+      fire_neon:  { name: '불꽃 네온',      cls: 'nick-fire_neon',  pre: '🔥', post: '🔥' }
     };
 
     const CARD_SKINS = {
@@ -798,13 +813,17 @@
       midnight:    { name: '미드나잇 벨벳',    bg: 'from-[#222842] to-[#14182b]', border: 'border-[#7b89b8]', inner: 'border-[#9aa8d6]/40', ink: 'text-[#dce3f7]', ribbon: 'bg-[#36416b] text-[#edf1fc]' },
       emerald:     { name: '에메랄드 펠트',    bg: 'from-[#1f4a37] to-[#122e22]', border: 'border-[#d4a64a]', inner: 'border-[#e0b865]/45', ink: 'text-[#f2e8cf]', ribbon: 'bg-[#8f6820] text-[#fff6dc]' },
       chaos_neon:  { name: '혼돈의 네온 다크', bg: 'from-[#2c1a3d] to-[#170d24]', border: 'border-[#e066a3]', inner: 'border-[#6ee7f0]/40', ink: 'text-[#f7d4eb]', ribbon: 'bg-[#7d2458] text-[#ffe6f5]' },
-      royal_black: { name: '로열 골드 블랙',   bg: 'from-[#242126] to-[#121014]', border: 'border-[#f0c05a]', inner: 'border-[#f0c05a]/45', ink: 'text-[#ffe6a3]', ribbon: 'bg-[#b38222] text-[#141008]' }
+      royal_black: { name: '로열 골드 블랙',   bg: 'from-[#242126] to-[#121014]', border: 'border-[#f0c05a]', inner: 'border-[#f0c05a]/45', ink: 'text-[#ffe6a3]', ribbon: 'bg-[#b38222] text-[#141008]' },
+      hwatu:       { name: '화투 홍단 테마',   bg: 'from-[#8f1d24] to-[#4a0b10]', border: 'border-[#f5c756]', inner: 'border-[#ff8a8a]/45', ink: 'text-[#fff3d6]', ribbon: 'bg-[#1a1414] text-[#ffd166]' },
+      moonlight:   { name: '야광 달빛 테마',   bg: 'from-[#0f2438] to-[#081320]', border: 'border-[#7ee8fa]', inner: 'border-[#a6f6ff]/40', ink: 'text-[#e3fcff]', ribbon: 'bg-[#123d59] text-[#a6f6ff]' }
     };
 
     const PROFILE_TITLES = {
       none:    { name: '칭호 없음', badge: '' },
       gambler: { name: '🎲 운명론자', badge: '🎲 운명론자' },
-      regular: { name: '🍺 단골손님', badge: '🍺 단골손님' }
+      regular:    { name: '🍺 단골손님', badge: '🍺 단골손님' },
+      underdog:   { name: '🗡️ 하극상',  badge: '🗡️ 하극상' },
+      rev_master: { name: '🔄 역전 장인', badge: '🔄 역전 장인' }
     };
 
     const ProfileStore = {
@@ -1080,7 +1099,19 @@
       { id: 'a53', tier: 'prism',  chaosOnly: true, name: '🦠 연쇄 증식', desc: '3장 이상 묶어 내서 트릭을 따내면 다른 모든 플레이어에게 12(농노) 1장을 추가합니다.' },
       { id: 'a54', tier: 'gold',   chaosOnly: true, name: '🎡 운명의 주사위', desc: '내 턴마다 20% 확률로 최약 카드가 1~3번으로 승격되거나 12(농노) 1장이 추가됩니다.' },
       { id: 'a55', tier: 'silver', chaosOnly: true, name: '💨 대리 패스', desc: '내가 패스할 때 50% 확률로 바로 다음 사람도 함께 자동 패스시킵니다.' },
-      { id: 'a56', tier: 'gold',   chaosOnly: true, name: '🪞 저주 반사', desc: '혼돈 폭탄·연쇄 증식 등 카드 추가 페널티를 받으면 랜덤 상대에게 반사합니다.' }
+      { id: 'a56', tier: 'gold',   chaosOnly: true, name: '🪞 저주 반사', desc: '혼돈 폭탄·연쇄 증식 등 카드 추가 페널티를 받으면 랜덤 상대에게 반사합니다.' },
+      // New Expansion Augments (11)
+      { id: 'a57', tier: 'silver', name: '세금 감찰관', desc: '세금 교환이 시작될 때 내 손패의 가장 약한 카드 1장이 1~4번 중 랜덤 카드로 승격됩니다.' },
+      { id: 'a58', tier: 'silver', name: '잔반 처리반', desc: '내 손패가 3장 이하가 되면 손에 남은 가장 약한 카드 1장의 숫자를 2만큼 낮춥니다(최소 1, 라운드 1회).' },
+      { id: 'a59', tier: 'silver', name: '장수 눈치싸움', desc: '직전 트릭에서 패스하지 않고 버틴 상태로 새 트릭이 시작되면 다음 제출 시 숫자 보정 -1을 받습니다.' },
+      { id: 'a60', tier: 'silver', name: '이중 포고 (1회)', desc: '내 차례에 발동하면 내 최약 카드 숫자를 이번 트릭 동안 테이블 봉인 숫자로 지정해 상대가 낼 수 없게 합니다.', active: true },
+      { id: 'a61', tier: 'gold',   name: '쌍둥이 분열 (1회)', desc: '내 차례에 발동하면 손패의 같은 숫자 2장을 각각 원래 숫자-1, 원래 숫자+1 카드 1장씩으로 분열시킵니다.', active: true },
+      { id: 'a62', tier: 'gold',   name: '세금 역청구', desc: '다음 라운드에서 내가 농노나 소작농이 되어도 세금으로 바치는 카드 장수가 0장이 됩니다.' },
+      { id: 'a63', tier: 'gold',   name: '연쇄 타격', desc: '3장 이상 동시 제출로 트릭을 진행하면 다음 선공 때 내는 카드 숫자가 2 더 강한 것으로 판정됩니다.' },
+      { id: 'a64', tier: 'gold',   name: '빈손 견제 (1회)', desc: '내 차례에 발동하면 현재 손패가 가장 적은 상대 1명의 다음 턴을 1회 강제 패스시킵니다.', active: true },
+      { id: 'a65', tier: 'prism',  name: '왕관 강탈', desc: '직전 라운드 1위(위대한 달무티)가 카드를 낼 때, 내 최약 카드와 상대의 최강 카드를 즉시 맞바꿉니다(라운드 1회).' },
+      { id: 'a66', tier: 'prism',  name: '대동단결', desc: '손패에 남은 서로 다른 숫자가 4종류 이하일 때, 내 선공 턴에 손패 전체를 1번에 전부 털어 탈출할 수 있습니다.' },
+      { id: 'a67', tier: 'prism',  name: '영구 컷 (1회)', desc: '내 차례에 테이블에 깔린 카드와 상관없이 발동하면 즉시 트릭을 끊고 내 선공으로 전환합니다.', active: true }
     ];
 
     const CHAOS_LAWS = [
@@ -1180,6 +1211,7 @@
         } catch (_) {}
       },
       card() { this.playTone(520, 0.08, 'triangle', 0.09); },
+      flex() { [587, 740, 880, 1175].forEach((f, i) => setTimeout(() => this.playTone(f, 0.14, 'sine', 0.08), i * 55)); },
       slam(count = 3) {
         if (!this.enabled) return;
         this.init();
@@ -1592,6 +1624,10 @@
             App.seenActionIds.add(room.lastEmote.id);
             showEmoteOnPlayer(room.lastEmote.playerId, room.lastEmote.emote);
           }
+          if (room.lastFlex && room.lastFlex.id && !App.seenActionIds.has(room.lastFlex.id)) {
+            App.seenActionIds.add(room.lastFlex.id);
+            showFlexOnPlayer(room.lastFlex.playerId, room.lastFlex.playerName, room.lastFlex.cards || []);
+          }
         } catch (_) {}
       }, 850);
     }
@@ -1737,11 +1773,22 @@
         p.augRerollsLeft = 1;
         p.augUsed = false;
         p.augUsesLeft = 1;
+        p.wasPeonLastRound = (!isFirstRound && p.roleIndex === g.players.length - 1);
+        p.wasDalmutiLastRound = (!isFirstRound && p.roleIndex === 0);
         p.everPassed = false;
         p.playedOnce = false;
+        p.slamCount = 0;
+        p.singlePlayCount = 0;
+        p.a58Done = false;
+        p.a59Buff = false;
+        p.a63Buff = false;
+        p.a65Done = false;
         p.augIntel = '';
         p.activeFlags = p.nextRoundFlags || {};
         p.nextRoundFlags = {};
+      });
+      g.players.forEach(pl => {
+        if (hasAug(pl, 'a59') && !pl.passed && pl.hand.length > 0) pl.a59Buff = true;
       });
       g.trick = null;
       g.trickHistory = [];
@@ -1933,6 +1980,9 @@
               addLog(`[증강·어릿광대 변성] ${p.name}님의 최약 카드 1장이 어릿광대로 변했습니다!`);
             }
           }
+        } else if (id === 'a62') {
+          p.nextRoundFlags = p.nextRoundFlags || {};
+          p.nextRoundFlags.taxExempt = true;
         } else if (id === 'a50') {
           const removed = Math.min(2, Math.max(0, p.hand.length - 1));
           for (let k = 0; k < removed; k++) popWeakestNonJester(p.hand);
@@ -2060,6 +2110,17 @@
         return;
       }
 
+      g.players.forEach(pl => {
+        if (hasAug(pl, 'a57') && pl.hand.length > 0) {
+          const weak = popWeakestNonJester(pl.hand);
+          if (weak) {
+            weak.rank = Math.floor(Math.random() * 4) + 1;
+            pl.hand.push(weak);
+            sortHand(pl.hand);
+            addLog(`[증강·세금 감찰관] ${pl.name}님의 최약 카드가 ${weak.rank}번으로 승격되었습니다!`);
+          }
+        }
+      });
       g.phase = 'taxation';
       g.taxPending.forEach(t => {
         const dPlayer = g.players.find(p => p.id === t.dalmutiId);
@@ -2170,6 +2231,16 @@
         }
       }
 
+      // Special: a66 대동단결 (lead with entire hand if <= 4 distinct ranks)
+      if (!currentTrick && player && hasAug(player, 'a66') && cards.length === player.hand.length && cards.length >= 2) {
+        const uniq = new Set(cards.map(c => c.rank));
+        if (uniq.size <= 4) {
+          const minR = Math.min(...cards.map(c => c.rank));
+          const maxR = Math.max(...cards.map(c => c.rank));
+          return { valid: true, rank: rev ? maxR : minR, count: cards.length, usedOneTime: false, uniteAll: true };
+        }
+      }
+
       // Special: a26 싱글 묶어 털기 (1회, lead with 2 distinct singletons)
       if (!currentTrick && player && hasAug(player, 'a26') && !player.augUsed && cards.length === 2) {
         const r1 = cards[0].rank, r2 = cards[1].rank;
@@ -2210,6 +2281,8 @@
         if (player && hasAug(player, 'a36') && player.hand.length <= 3) boost += 1;
         if (player && hasAug(player, 'a37') && cards.length >= 2 && firstRank % 2 === 0) boost += 1;
         if (player && hasAug(player, 'a38') && cards.length >= 2 && firstRank % 2 === 1) boost += 1;
+        if (player && player.a59Buff) boost += 1;
+        if (player && !currentTrick && player.a63Buff) boost += 2;
         if (boost > 0) {
           effectiveRank = rev ? Math.min(12, effectiveRank + boost) : Math.max(1, effectiveRank - boost);
         }
@@ -2227,6 +2300,11 @@
       }
 
       if (currentTrick) {
+        // a60 이중 포고 봉인 숫자
+        if (currentTrick.bannedRank && effectiveRank === currentTrick.bannedRank) {
+          return { valid: false, reason: `이중 포고 효과로 이번 트릭에서는 ${currentTrick.bannedRank}번을 낼 수 없습니다.` };
+        }
+
         // a14 평민 보호
         if (currentTrick.forbidDalmuti && effectiveRank === (rev ? 12 : 1)) {
           return { valid: false, reason: `평민 보호 효과로 이 트릭에서는 ${rev ? '12(농노)' : '1(달무티)'}을 낼 수 없습니다.` };
@@ -2361,11 +2439,49 @@
         }
       }
       player.playedOnce = true;
+      player.a59Buff = false;
+      if (isLead && player.a63Buff) player.a63Buff = false;
+      if (cards.length >= 3) {
+        player.slamCount = (player.slamCount || 0) + 1;
+        if (hasAug(player, 'a63')) player.a63Buff = true;
+        if (player.id === App.myId && player.slamCount >= 3) ProfileStore.unlock('ach_slam3');
+      }
+      if (cards.length === 1) {
+        player.singlePlayCount = (player.singlePlayCount || 0) + 1;
+      }
 
       cardIds.forEach(id => {
         const i = player.hand.findIndex(c => c.id === id);
         if (i !== -1) player.hand.splice(i, 1);
       });
+
+      // a58 잔반 처리반
+      if (hasAug(player, 'a58') && !player.a58Done && player.hand.length > 0 && player.hand.length <= 3) {
+        player.a58Done = true;
+        const w = popWeakestNonJester(player.hand);
+        if (w) {
+          w.rank = Math.max(1, w.rank - 2);
+          player.hand.push(w);
+          sortHand(player.hand);
+          addLog(`[증강·잔반 처리반] ${player.name}님의 최약 카드가 ${w.rank}번으로 강화되었습니다!`);
+        }
+      }
+
+      // a65 왕관 강탈 (when round>1 former 1st-place Dalmuti plays)
+      if (g.round > 1 && player.roleIndex === 0) {
+        const thief = g.players.find(o => o.id !== player.id && hasAug(o, 'a65') && !o.a65Done && o.hand.length > 0);
+        if (thief && player.hand.length > 0) {
+          thief.a65Done = true;
+          const myWeak = popWeakestNonJester(thief.hand);
+          const kingBest = player.hand.shift();
+          if (myWeak && kingBest) {
+            thief.hand.push(kingBest);
+            player.hand.push(myWeak);
+            sortHand(thief.hand); sortHand(player.hand);
+            addLog(`👑 [증강·왕관 강탈] ${thief.name}님이 ${player.name}님의 최강 카드를 빼앗았습니다!`);
+          }
+        }
+      }
 
       // a10 농노 총동원: if 4+ of rank 12 played, shed remaining 12s too
       if (hasAug(player, 'a10') && cards.filter(c => c.rank === 12).length >= 4) {
@@ -2406,8 +2522,10 @@
         usedJester: cards.some(c => c.rank === 13),
         forbidDalmuti: isLead && hasAug(player, 'a14') && evalRes.rank >= 9 && evalRes.rank <= 12,
         minRankGap: (isLead && hasAug(player, 'a33') && !player.augUsed) ? 2 : 1,
+        bannedRank: (prevTrick && prevTrick.bannedRank) ? prevTrick.bannedRank : (g.pendingBannedRank || null),
         firstPasserId: prevTrick ? prevTrick.firstPasserId : null
       };
+      g.pendingBannedRank = null;
       if (g.trick.minRankGap === 2) {
         player.augUsed = true;
         addLog(`[증강·안전한 선공] 이 카드는 2단계 이상 강한 카드로만 막을 수 있습니다!`);
@@ -2438,6 +2556,7 @@
       if (player.id === App.myId && cards.length >= 5) ProfileStore.unlock('ach_big_play');
       if (player.hand.length === 0) {
         if (player.id === App.myId && cards.every(c => c.rank === 13)) ProfileStore.unlock('ach_jester_win');
+        if (player.id === App.myId && (player.singlePlayCount || 0) >= 4) ProfileStore.unlock('ach_single4');
         player.outOrder = g.finishedCount++;
         const title = getTitleByPlacement(player.outOrder, g.players.length).label;
         if (g.specialWinRule && player.outOrder === 0 && !player.everPassed) {
@@ -2548,6 +2667,45 @@
           player.augUsed = true;
           syncAndRender();
         }
+      } else if (action === 'a60' && hasAug(player, 'a60') && player.hand.length > 0) {
+        const weak = player.hand[player.hand.length - 1];
+        const banR = weak.rank === 13 ? 12 : weak.rank;
+        if (g.trick) g.trick.bannedRank = banR;
+        else g.pendingBannedRank = banR;
+        player.augUsed = true;
+        addLog(`📜 [증강·이중 포고] ${player.name}님이 이번 트릭에서 ${banR}번 카드를 봉인했습니다!`);
+        syncAndRender();
+      } else if (action === 'a61' && hasAug(player, 'a61')) {
+        const counts = {};
+        player.hand.forEach(c => { if (c.rank !== 13) counts[c.rank] = (counts[c.rank] || 0) + 1; });
+        const targetRank = Object.keys(counts).map(Number).find(r => counts[r] >= 2);
+        if (!targetRank) return;
+        let removed = 0;
+        for (let i = player.hand.length - 1; i >= 0 && removed < 2; i--) {
+          if (player.hand[i].rank === targetRank) { player.hand.splice(i, 1); removed++; }
+        }
+        player.hand.push({ id: `splitA_${Date.now()}`, rank: Math.max(1, targetRank - 1) });
+        player.hand.push({ id: `splitB_${Date.now()}`, rank: Math.min(12, targetRank + 1) });
+        sortHand(player.hand);
+        player.augUsed = true;
+        addLog(`✂️ [증강·쌍둥이 분열] ${player.name}님이 ${targetRank}번 2장을 ${Math.max(1, targetRank - 1)}번·${Math.min(12, targetRank + 1)}번으로 분열시켰습니다!`);
+        syncAndRender();
+      } else if (action === 'a64' && hasAug(player, 'a64')) {
+        const opps = g.players.filter(o => o.id !== player.id && o.hand.length > 0 && !o.passed);
+        if (!opps.length) return;
+        opps.sort((a, b) => a.hand.length - b.hand.length);
+        const target = opps[0];
+        target.passed = true;
+        player.augUsed = true;
+        addLog(`🛑 [증강·빈손 견제] ${player.name}님이 ${target.name}님의 이번 트릭 턴을 강제 패스시켰습니다!`);
+        syncAndRender();
+      } else if (action === 'a67' && hasAug(player, 'a67') && g.trick) {
+        g.trick = null;
+        g.trickHistory = [];
+        g.players.forEach(pl => { pl.passed = false; pl.passedCurrentBeat = false; });
+        player.augUsed = true;
+        addLog(`⚡ [증강·영구 컷] ${player.name}님이 테이블을 즉시 끊고 선공을 잡았습니다!`);
+        syncAndRender();
       } else if (action === 'a43' && hasAug(player, 'a43') && g.trick) {
         // a53 연쇄 증식
         if (wonTrick && winner && hasAug(winner, 'a53') && wonTrick.cards && wonTrick.cards.length >= 3) {
@@ -2983,6 +3141,44 @@
       fbRequest(`/rooms/${App.roomCode}/state`, 'PUT', statePayload).catch(() => {});
     }
 
+    let lastFlexAt = 0;
+    function showFlexOnPlayer(playerId, playerName, cards) {
+      const box = document.getElementById(`player-box-${playerId}`);
+      const cardText = (cards || []).map(c => {
+        const num = c.rank === 13 ? 'J' : c.rank;
+        const rName = (RANK_INFO[c.rank] && RANK_INFO[c.rank].name) || '';
+        return `[${num} ${rName}]`;
+      }).join(' ');
+      if (box) {
+        const old = box.querySelector('.flex-bubble');
+        if (old) old.remove();
+        const b = document.createElement('div');
+        b.className = 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#f0c05a]/70 bg-[#1a1520]/95 px-2.5 py-1 text-[11px] font-extrabold text-[#ffe58f] shadow-xl';
+        b.textContent = `✨ 비틱! ${cardText}`;
+        box.appendChild(b);
+        setTimeout(() => b.remove(), 5000);
+      }
+      SoundFX.flex();
+      showToast(`✨ ${playerName}님의 비틱: ${cardText}`, 'info');
+      if (App.game && App.mode !== 'guest') {
+        addLog(`✨ [비틱] ${playerName}님이 ${cardText} 카드를 자랑했습니다!`);
+      }
+    }
+
+    function broadcastFlex(playerId, playerName, cards) {
+      showFlexOnPlayer(playerId, playerName, cards);
+      if (App.mode === 'host' && App.roomCode) {
+        fbRequest(`/rooms/${App.roomCode}/lastFlex`, 'PUT', {
+          id: `fx_${Date.now()}_${Math.random()}`,
+          playerId,
+          playerName,
+          cards
+        }).catch(() => {});
+      } else if (App.mode === 'guest') {
+        sendToHost({ type: 'FLEX', playerId, playerName, cards });
+      }
+    }
+
     function broadcastEmote(playerId, emote) {
       showEmoteOnPlayer(playerId, emote);
       if (App.mode === 'host' && App.roomCode) {
@@ -3029,6 +3225,19 @@
         showEmoteOnPlayer(slot.id, msg.emote);
         if (App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastEmote`, 'PUT', { id: `em_${Date.now()}_${Math.random()}`, playerId: slot.id, emote: msg.emote }).catch(() => {});
+        }
+      } else if (msg.type === 'FLEX') {
+        const p = App.game && App.game.players.find(pl => pl.id === slot.id);
+        const pName = (p && p.name) || msg.playerName || '플레이어';
+        const cards = Array.isArray(msg.cards) ? msg.cards.slice(0, 4) : [];
+        showFlexOnPlayer(slot.id, pName, cards);
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastFlex`, 'PUT', {
+            id: `fx_${Date.now()}_${Math.random()}`,
+            playerId: slot.id,
+            playerName: pName,
+            cards
+          }).catch(() => {});
         }
       }
     }
@@ -3459,6 +3668,34 @@
             b.onclick = () => triggerActiveAug('a51');
             actBox.appendChild(b);
           }
+          if (hasAug(myPlayer, 'a60')) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#6e77a8] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#7d86b8]';
+            b.textContent = '📜 이중 포고';
+            b.onclick = () => triggerActiveAug('a60');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a61')) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#c49a5c] px-2.5 py-1 text-[11px] font-bold text-[#12141c] hover:bg-[#d6b278]';
+            b.textContent = '✂️ 쌍둥이 분열';
+            b.onclick = () => triggerActiveAug('a61');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a64')) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#c49a5c] px-2.5 py-1 text-[11px] font-bold text-[#12141c] hover:bg-[#d6b278]';
+            b.textContent = '🛑 빈손 견제';
+            b.onclick = () => triggerActiveAug('a64');
+            actBox.appendChild(b);
+          }
+          if (hasAug(myPlayer, 'a67') && g.trick) {
+            const b = document.createElement('button');
+            b.className = 'rounded-lg bg-[#a66877] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#b87787]';
+            b.textContent = '⚡ 영구 컷';
+            b.onclick = () => triggerActiveAug('a67');
+            actBox.appendChild(b);
+          }
           if (hasAug(myPlayer, 'a43') && g.trick) {
             const b = document.createElement('button');
             b.className = 'rounded-lg bg-[#a66877] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#b87787]';
@@ -3545,12 +3782,16 @@
           ProfileStore.gamesPlayed += 1;
           ProfileStore.save();
           if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
+          if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
           if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
           if (myPlayer) {
             if (myPlayer.outOrder === 0) {
               ProfileStore.unlock('ach_first_win');
               if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
               if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
+              if (myPlayer.wasPeonLastRound) ProfileStore.unlock('ach_underdog');
+              if (myPlayer.wasDalmutiLastRound) ProfileStore.unlock('ach_streak2');
+              if (g.reverseRankOrder) ProfileStore.unlock('ach_rev_win');
             }
             if (myPlayer.outOrder === g.players.length - 1) ProfileStore.unlock('ach_peon');
           }
@@ -3976,6 +4217,29 @@
           syncNickname();
           joinRoomByCode(document.getElementById('inputRoomCode').value);
         }
+      });
+
+      document.getElementById('btnFlexCard').addEventListener('click', () => {
+        const g = App.game;
+        if (!g || g.phase !== 'playing') return;
+        const me = g.players.find(p => p.id === App.myId);
+        if (!me || !me.hand || me.hand.length === 0) return showToast('자랑할 카드가 없습니다.', 'warn');
+        const now = Date.now();
+        if (now - lastFlexAt < 3000) return showToast('비틱은 3초마다 할 수 있습니다.', 'info');
+        lastFlexAt = now;
+
+        let chosen = [];
+        if (App.selectedCardIds.size > 0) {
+          chosen = me.hand.filter(c => App.selectedCardIds.has(c.id)).slice(0, 4);
+        }
+        if (chosen.length === 0) {
+          const dalmutis = me.hand.filter(c => c.rank === 1);
+          const jesters = me.hand.filter(c => c.rank === 13);
+          if (dalmutis.length > 0) chosen = dalmutis.slice(0, 4);
+          else if (jesters.length > 0) chosen = jesters.slice(0, 4);
+          else chosen = [me.hand[0]];
+        }
+        broadcastFlex(App.myId, me.name, chosen.map(c => ({ rank: c.rank })));
       });
 
       document.getElementById('btnClearSelect').addEventListener('click', () => {
