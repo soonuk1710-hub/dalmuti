@@ -301,7 +301,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="whitespace-nowrap text-base font-extrabold tracking-tight text-[#ffe5a3] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] sm:text-lg">⚔️ 달무티 온라인</h1>
-          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하기 좋은 증강 달무티</p>
+          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하려고 만든 증강 달무티</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -670,9 +670,16 @@
         <div id="myHandContainer" class="mt-3 flex flex-nowrap items-end justify-start gap-1.5 overflow-x-auto pb-2 pt-3 sm:mt-4 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:pt-4"></div>
       </div>
 
-      <!-- Action Log -->
-      <div class="glass-panel rounded-2xl p-3.5">
-        <div class="mb-2 flex items-center justify-between text-xs font-semibold text-slate-400">
+      <!-- Dalmuti Royal Chat & Action Log -->
+      <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 rounded border border-[#d9a043]/50 bg-[#5c3a1a]/45 px-2 py-1 text-[10px] font-extrabold text-[#ffe299]">👑 달무티 채팅</span>
+          <input id="inputDalmutiChat" type="text" maxlength="60" placeholder="🔒 위대한 달무티(1위)만 채팅을 칠 수 있습니다..." disabled class="min-w-0 flex-1 rounded-lg border border-[#7d5f34]/50 bg-[#0f0b08]/75 px-3 py-1.5 text-xs text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none disabled:cursor-not-allowed disabled:opacity-55" />
+          <button id="btnSendDalmutiChat" type="button" disabled class="shrink-0 rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/85 px-3 py-1.5 text-xs font-extrabold text-[#12141c] transition hover:bg-[#d6b278] disabled:cursor-not-allowed disabled:opacity-40">
+            전송
+          </button>
+        </div>
+        <div class="flex items-center justify-between border-t border-white/10 pt-2 text-xs font-semibold text-slate-400">
           <span>게임 로그</span>
           <span id="netStatusPill" class="text-[11px] text-emerald-400">로컬 AI 모드</span>
         </div>
@@ -1924,6 +1931,10 @@
           if (room.lastFlex && room.lastFlex.id && !App.seenActionIds.has(room.lastFlex.id)) {
             App.seenActionIds.add(room.lastFlex.id);
             showFlexOnPlayer(room.lastFlex.playerId, room.lastFlex.playerName, room.lastFlex.cards || []);
+          }
+          if (room.lastChat && room.lastChat.id && !App.seenActionIds.has(room.lastChat.id)) {
+            App.seenActionIds.add(room.lastChat.id);
+            showDalmutiChat(room.lastChat.playerId, room.lastChat.playerName, room.lastChat.text || '');
           }
         } catch (_) {}
       }, 850);
@@ -3529,6 +3540,54 @@
       }
     }
 
+    function showDalmutiChat(playerId, playerName, text) {
+      const clean = String(text || '').trim().slice(0, 60);
+      if (!clean) return;
+      const box = document.getElementById(`player-box-${playerId}`);
+      if (box) {
+        const old = box.querySelector('.flex-bubble');
+        if (old) old.remove();
+        const b = document.createElement('div');
+        b.className = 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 max-w-[220px] -translate-x-1/2 truncate rounded-lg border border-[#f0c05a] bg-[#261a10]/95 px-2.5 py-1 text-[11px] font-extrabold text-[#ffe58f] shadow-xl';
+        b.textContent = `👑 "${clean}"`;
+        box.appendChild(b);
+        const av = box.querySelector('.player-avatar-wrap');
+        if (av) { av.classList.remove('avatar-jump'); void av.offsetWidth; av.classList.add('avatar-jump'); }
+        setTimeout(() => b.remove(), 5000);
+      }
+      SoundFX.turn();
+      showToast(`👑 [위대한 달무티] ${playerName}: "${clean}"`, 'info');
+      if (App.game && App.mode !== 'guest') {
+        addLog(`👑 [어명] ${playerName}: "${clean}"`);
+        syncAndRender();
+      }
+    }
+
+    function broadcastDalmutiChat(text) {
+      const g = App.game;
+      if (!g) return;
+      const me = g.players.find(p => p.id === App.myId);
+      if (!me || me.roleIndex !== 0) {
+        showToast('위대한 달무티(1위)만 채팅을 칠 수 있습니다.', 'warn');
+        return;
+      }
+      const clean = String(text || '').trim().slice(0, 60);
+      if (!clean) return;
+      if (App.mode === 'guest') {
+        sendToHost({ type: 'CHAT', text: clean });
+      } else {
+        showDalmutiChat(me.id, me.name, clean);
+        if (App.mode === 'host' && App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastChat`, 'PUT', {
+            id: `ch_${Date.now()}_${Math.random()}`,
+            playerId: me.id,
+            playerName: me.name,
+            text: clean
+          }).catch(() => {});
+        }
+      }
+    }
+
     function broadcastFlex(playerId, playerName, cards) {
       showFlexOnPlayer(playerId, playerName, cards);
       if (App.mode === 'host' && App.roomCode) {
@@ -3589,6 +3648,20 @@
         showEmoteOnPlayer(slot.id, msg.emote);
         if (App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastEmote`, 'PUT', { id: `em_${Date.now()}_${Math.random()}`, playerId: slot.id, emote: msg.emote }).catch(() => {});
+        }
+      } else if (msg.type === 'CHAT') {
+        const p = App.game && App.game.players.find(pl => pl.id === slot.id);
+        if (!p || p.roleIndex !== 0) return;
+        const clean = String(msg.text || '').trim().slice(0, 60);
+        if (!clean) return;
+        showDalmutiChat(p.id, p.name, clean);
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastChat`, 'PUT', {
+            id: `ch_${Date.now()}_${Math.random()}`,
+            playerId: p.id,
+            playerName: p.name,
+            text: clean
+          }).catch(() => {});
         }
       } else if (msg.type === 'FLEX') {
         const p = App.game && App.game.players.find(pl => pl.id === slot.id);
@@ -3990,6 +4063,16 @@
         }
       }
 
+      const chatInput = document.getElementById('inputDalmutiChat');
+      const chatBtn = document.getElementById('btnSendDalmutiChat');
+      if (chatInput && chatBtn) {
+        const isDalmuti = !!(myPlayer && myPlayer.roleIndex === 0);
+        chatInput.disabled = !isDalmuti;
+        chatBtn.disabled = !isDalmuti;
+        chatInput.placeholder = isDalmuti
+          ? '👑 위대한 달무티의 어명을 입력하세요 (Enter)...'
+          : '🔒 위대한 달무티(1위)만 채팅을 칠 수 있습니다...';
+      }
       const logEl = document.getElementById('gameLog');
       logEl.innerHTML = g.logs.map(l => `<div class="border-b border-slate-800/50 pb-1">${escapeHtml(l)}</div>`).join('');
 
@@ -4816,6 +4899,19 @@
         renderHostSlots();
         showView('viewHostLobby');
         showToast('현재 인원을 유지한 채 로비로 돌아왔습니다.', 'success');
+      });
+
+      const sendChatHandler = () => {
+        const inp = document.getElementById('inputDalmutiChat');
+        if (!inp || inp.disabled) return;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = '';
+        broadcastDalmutiChat(txt);
+      };
+      document.getElementById('btnSendDalmutiChat').addEventListener('click', sendChatHandler);
+      document.getElementById('inputDalmutiChat').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendChatHandler();
       });
 
       document.querySelectorAll('.emote-btn').forEach(btn => {
