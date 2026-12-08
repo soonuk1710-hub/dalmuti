@@ -9,52 +9,57 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #151218;
-      --bg-panel: #241f29;
-      --bg-sub: #1b1720;
-      --border-pixel: #524560;
+      --bg-deep: #120d0a;
+      --bg-panel: #221914;
+      --bg-sub: #17110d;
+      --border-pixel: #7d5f34;
       --accent-gold: #f0c05a;
-      --accent-indigo: #6e77a8;
-      --accent-sage: #5c8a72;
+      --accent-indigo: #53688f;
+      --accent-sage: #4a7860;
     }
     * { box-sizing: border-box; }
     body {
       font-family: 'Galmuri11', 'Silkscreen', 'Noto Sans KR', monospace, sans-serif;
-      background-color: #110e17;
-      color: #f0ebe3;
+      background-color: #120d0a;
+      color: #f4ead8;
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
       image-rendering: pixelated;
       background-image:
-        radial-gradient(circle at 18% 18%, rgba(235, 174, 96, 0.13) 0%, transparent 45%),
-        radial-gradient(circle at 82% 22%, rgba(126, 134, 196, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(196, 128, 140, 0.10) 0%, transparent 50%),
-        repeating-conic-gradient(#17131f 0% 25%, #110e17 0% 50%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px;
+        radial-gradient(circle at 15% 12%, rgba(235, 162, 68, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(168, 48, 62, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(212, 154, 68, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 26px),
+        repeating-linear-gradient(90deg, rgba(255, 224, 178, 0.03) 0px, rgba(255, 224, 178, 0.03) 2px, transparent 2px, transparent 52px);
     }
+    .medieval-serif { font-family: 'Cinzel', 'Galmuri11', serif; }
     @keyframes candleFlicker {
       0%, 100% { opacity: 0.92; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.06); }
     }
     .candle-glow { animation: candleFlicker 1.4s steps(3, end) infinite; }
     .glass-panel {
-      background: #231e28;
-      border: 3px solid #4c4059;
+      background: linear-gradient(180deg, #271e18 0%, #1b1410 100%);
+      border: 2px solid #8a6939;
       border-radius: 6px !important;
       box-shadow:
-        inset 2px 2px 0 rgba(255, 255, 255, 0.10),
-        inset -2px -2px 0 rgba(0, 0, 0, 0.50),
-        0 6px 0 rgba(0, 0, 0, 0.45);
+        inset 0 1px 0 rgba(255, 224, 160, 0.18),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+        0 0 0 1px #140d08,
+        0 8px 18px rgba(0, 0, 0, 0.65);
     }
     .glass-sub {
-      background: #19151e;
-      border: 2px solid #3c3247;
+      background: linear-gradient(180deg, #1a130f 0%, #130e0b 100%);
+      border: 1.5px solid #5c4527;
       border-radius: 4px !important;
-      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    .medieval-crest-btn {
+      box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.5);
     }
     /* Real Physical Pixel Tavern Table */
     .tavern-table-frame {
@@ -209,16 +214,94 @@
   </style>
 </head>
 <body class="min-h-[100dvh] overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Pixel-Art Medieval Castle & Torchlight Backdrop -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-55">
+    <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" class="h-full w-full" shape-rendering="crispEdges">
+      <!-- Night Sky Gradient Bands -->
+      <rect width="160" height="90" fill="#100c0a"/>
+      <rect y="0" width="160" height="22" fill="#130f18"/>
+      <rect y="22" width="160" height="20" fill="#18121a"/>
+      <rect y="42" width="160" height="18" fill="#1d1414"/>
+      <!-- Pixel Stars & Crescent Moon -->
+      <rect x="14" y="8" width="1" height="1" fill="#ffe5a3"/>
+      <rect x="38" y="13" width="1" height="1" fill="#d9cbb8"/>
+      <rect x="64" y="6" width="1" height="1" fill="#ffe5a3"/>
+      <rect x="92" y="11" width="1" height="1" fill="#d9cbb8"/>
+      <rect x="115" y="7" width="1" height="1" fill="#ffe5a3"/>
+      <rect x="144" y="16" width="1" height="1" fill="#d9cbb8"/>
+      <rect x="128" y="9" width="6" height="6" fill="#f5d47a"/>
+      <rect x="130" y="9" width="4" height="4" fill="#130f18"/>
+      <!-- Distant Hills -->
+      <rect x="0" y="54" width="160" height="36" fill="#1a1310"/>
+      <rect x="10" y="50" width="38" height="6" fill="#1e1511"/>
+      <rect x="95" y="48" width="48" height="8" fill="#1e1511"/>
+      <!-- Left Watchtower -->
+      <rect x="14" y="34" width="16" height="34" fill="#241a15"/>
+      <rect x="12" y="31" width="4" height="3" fill="#2c201a"/>
+      <rect x="18" y="31" width="4" height="3" fill="#2c201a"/>
+      <rect x="24" y="31" width="4" height="3" fill="#2c201a"/>
+      <rect x="28" y="31" width="4" height="3" fill="#2c201a"/>
+      <rect x="20" y="41" width="4" height="5" fill="#f59e0b"/>
+      <rect x="21" y="42" width="2" height="3" fill="#fef08a"/>
+      <!-- Center Grand Castle Keep -->
+      <rect x="52" y="28" width="56" height="40" fill="#211814"/>
+      <rect x="64" y="18" width="32" height="14" fill="#291e18"/>
+      <rect x="64" y="14" width="4" height="4" fill="#33251d"/>
+      <rect x="72" y="14" width="4" height="4" fill="#33251d"/>
+      <rect x="80" y="14" width="4" height="4" fill="#33251d"/>
+      <rect x="88" y="14" width="4" height="4" fill="#33251d"/>
+      <rect x="92" y="14" width="4" height="4" fill="#33251d"/>
+      <!-- Royal Banner & Pointed Turrets -->
+      <rect x="50" y="24" width="12" height="4" fill="#5c2128"/>
+      <rect x="52" y="20" width="8" height="4" fill="#7a2a33"/>
+      <rect x="55" y="16" width="2" height="4" fill="#d9a043"/>
+      <rect x="98" y="24" width="12" height="4" fill="#5c2128"/>
+      <rect x="100" y="20" width="8" height="4" fill="#7a2a33"/>
+      <rect x="103" y="16" width="2" height="4" fill="#d9a043"/>
+      <!-- Glowing Tavern & Keep Windows -->
+      <rect x="70" y="24" width="3" height="4" fill="#f59e0b"/>
+      <rect x="87" y="24" width="3" height="4" fill="#f59e0b"/>
+      <rect x="62" y="38" width="4" height="6" fill="#d97706"/>
+      <rect x="63" y="39" width="2" height="4" fill="#fde047"/>
+      <rect x="78" y="38" width="4" height="6" fill="#d97706"/>
+      <rect x="79" y="39" width="2" height="4" fill="#fde047"/>
+      <rect x="94" y="38" width="4" height="6" fill="#d97706"/>
+      <rect x="95" y="39" width="2" height="4" fill="#fde047"/>
+      <!-- Right Tavern Roof & Chimney -->
+      <rect x="122" y="42" width="28" height="26" fill="#241a15"/>
+      <rect x="120" y="38" width="32" height="4" fill="#4a2c18"/>
+      <rect x="124" y="34" width="24" height="4" fill="#5c361d"/>
+      <rect x="140" y="28" width="4" height="6" fill="#33251d"/>
+      <rect x="141" y="25" width="2" height="2" fill="#9ca3af" opacity="0.45"/>
+      <rect x="142" y="22" width="2" height="2" fill="#9ca3af" opacity="0.3"/>
+      <rect x="129" y="48" width="6" height="5" fill="#f59e0b"/>
+      <rect x="130" y="49" width="4" height="3" fill="#fef08a"/>
+      <!-- Foreground Stone Battlement Wall & Torches -->
+      <rect x="0" y="66" width="160" height="24" fill="#17110e"/>
+      <rect x="0" y="64" width="160" height="2" fill="#2e221b"/>
+      <rect x="8" y="60" width="8" height="4" fill="#261c16"/>
+      <rect x="24" y="60" width="8" height="4" fill="#261c16"/>
+      <rect x="40" y="60" width="8" height="4" fill="#261c16"/>
+      <rect x="112" y="60" width="8" height="4" fill="#261c16"/>
+      <rect x="128" y="60" width="8" height="4" fill="#261c16"/>
+      <rect x="144" y="60" width="8" height="4" fill="#261c16"/>
+      <!-- Wall Torches -->
+      <rect x="35" y="58" width="2" height="5" fill="#78350f"/>
+      <rect x="35" y="56" width="2" height="2" fill="#fbbf24"/>
+      <rect x="123" y="58" width="2" height="5" fill="#78350f"/>
+      <rect x="123" y="56" width="2" height="2" fill="#fbbf24"/>
+    </svg>
+  </div>
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 border-b-4 border-[#3a3045] bg-[#1e1924]/95">
+  <header class="sticky top-0 z-40 border-b-4 border-[#7a5a2e] bg-gradient-to-b from-[#2b2019] to-[#1a130f]/95 shadow-[0_6px_20px_rgba(0,0,0,0.75)] backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
       <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
-        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/25 text-[#ebd2a4] shadow-lg shadow-black/20 backdrop-blur-md sm:h-9 sm:w-9">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#d9a043] bg-gradient-to-b from-[#784e1d] to-[#42280b] text-[#ffe599] shadow-lg shadow-black/50 sm:h-9 sm:w-9">
           <i data-lucide="crown" class="h-4 w-4 sm:h-5 sm:w-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="whitespace-nowrap text-base font-bold tracking-tight text-white sm:text-lg">달무티 온라인</h1>
-          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하려고 만든 증강 달무티</p>
+          <h1 class="whitespace-nowrap text-base font-extrabold tracking-tight text-[#ffe5a3] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] sm:text-lg">⚔️ 달무티 온라인</h1>
+          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하기 좋은 증강 달무티</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -267,26 +350,34 @@
 
     <!-- ==================== VIEW: HOME / MODE SELECT ==================== -->
     <section id="viewHome" class="space-y-6">
-      <div class="glass-panel rounded-2xl p-5 sm:p-8">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      <div class="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-8">
+        <div class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#d9a043]/10 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#8f1d24]/15 blur-2xl"></div>
+        <div class="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div class="max-w-xl space-y-3">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#8c96c6]/30 bg-[#6e77a8]/20 px-3 py-1 text-xs font-semibold text-[#c5cbe8]">
-              <i data-lucide="headphones" class="h-3.5 w-3.5"></i>
-              직접 카드 섞을 필요가 없는 온라인 달무티
-            </span>
-            <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              초대 코드 공유하고,<br class="sm:hidden" /> 계급 역전 한 판!
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded border border-[#c49a5c]/50 bg-[#5c3a1a]/45 px-3 py-1 text-xs font-bold text-[#ffe299]">
+                <i data-lucide="scroll-text" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
+                직접 카드 섞기가 너무 귀찮아서 만든 온라인 달무티
+              </span>
+              <span class="medieval-serif hidden text-[11px] font-bold tracking-[0.2em] text-[#b8925a] sm:inline">ANNO REGNI · THE GREAT DALMUTI</span>
+            </div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-[#fff1d0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] sm:text-3xl">
+              초대 코드 공유하고,<br class="sm:hidden" /> <span class="text-[#f0c05a]">계급 역전</span> 한 판!
             </h2>
-            <p class="text-sm leading-relaxed text-slate-300">
+            <p class="text-sm leading-relaxed text-[#d9cbb8]">
               위대한 달무티부터 농노까지, 80장의 카드와 세금·혁명 규칙을 그대로 구현했습니다.
-              친구들과 초대 코드를 주고받아 바로 연결하거나, 친구가 없다면 혼자서 AI 봇과 연습해 보세요.
+              전령의 초대 코드로 동료들을 소집하거나, 혼자서 왕실 기사단(AI)과 실력을 겨뤄 보세요.
             </p>
           </div>
 
           <div class="glass-sub w-full max-w-sm rounded-xl p-4">
-            <label for="inputNickname" class="block text-xs font-semibold text-slate-300">내 닉네임</label>
-            <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-1.5 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-[#c49a5c]/60 focus:outline-none" />
-            <p class="mt-2 text-[11px] text-slate-400">게임 테이블과 순위표에 표시될 이름입니다.</p>
+            <label for="inputNickname" class="flex items-center gap-1.5 text-xs font-bold text-[#ebd2a4]">
+              <i data-lucide="feather" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
+              <span>모험가 칭호 · 닉네임</span>
+            </label>
+            <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-2 w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 text-sm text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
+            <p class="mt-2 text-[11px] text-[#a3927e]">왕국 테이블과 순위표 양피지에 새겨질 이름입니다.</p>
           </div>
         </div>
       </div>
@@ -294,76 +385,76 @@
       <!-- Mode Cards -->
       <div class="grid gap-4 md:grid-cols-3">
         <!-- Host P2P -->
-        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#8c96c6]/45">
+        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#d9a043]">
           <div class="space-y-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8c96c6]/30 bg-[#6e77a8]/20 text-[#b4bce0]">
-              <i data-lucide="users" class="h-6 w-6"></i>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#7b93bd]/60 bg-gradient-to-b from-[#2b3c5c] to-[#1a2438] text-[#cfe0ff] shadow-md">
+              <i data-lucide="shield" class="h-6 w-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-100">방 만들기 (호스트)</h3>
-            <p class="text-xs leading-relaxed text-slate-400">
-              4자리 방 번호를 생성해 친구들에게 알려주세요. 빈자리는 AI 봇으로 자동 채워집니다.
+            <h3 class="text-lg font-bold text-[#fff1d0]">연회 열기 (방장)</h3>
+            <p class="text-xs leading-relaxed text-[#b8a996]">
+              4자리 초대 코드를 발급해 동료들을 부르세요. 빈자리는 왕실 AI 기사단이 채워줍니다.
             </p>
           </div>
           <div class="mt-5 space-y-3">
             <div class="glass-sub flex items-center justify-between rounded-lg px-3 py-2 text-xs">
-              <span class="text-slate-300">총 플레이어 수</span>
-              <select id="selectHostPlayers" class="rounded bg-white/10 px-2 py-1 font-semibold text-[#d6b278] focus:outline-none">
-                <option value="4" class="bg-[#181b26]">4명</option>
-                <option value="5" class="bg-[#181b26]">5명</option>
-                <option value="6" selected class="bg-[#181b26]">6명</option>
-                <option value="7" class="bg-[#181b26]">7명</option>
-                <option value="8" class="bg-[#181b26]">8명</option>
+              <span class="text-[#d9cbb8]">총 플레이어 수</span>
+              <select id="selectHostPlayers" class="rounded border border-[#7d5f34]/50 bg-[#231912] px-2 py-1 font-semibold text-[#f0c05a] focus:outline-none">
+                <option value="4" class="bg-[#1b1410]">4명</option>
+                <option value="5" class="bg-[#1b1410]">5명</option>
+                <option value="6" selected class="bg-[#1b1410]">6명</option>
+                <option value="7" class="bg-[#1b1410]">7명</option>
+                <option value="8" class="bg-[#1b1410]">8명</option>
               </select>
             </div>
 
-            <button id="btnCreateHostRoom" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#8c96c6]/40 bg-[#6e77a8]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#6e77a8]">
+            <button id="btnCreateHostRoom" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-2 rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110">
               <i data-lucide="plus-circle" class="h-4 w-4"></i>
-              <span>4자리 방 만들기</span>
+              <span>방 만들기</span>
             </button>
           </div>
         </div>
 
         <!-- Join P2P -->
-        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#7ca392]/45">
+        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#d9a043]">
           <div class="space-y-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#7ca392]/30 bg-[#638b7a]/20 text-[#a3c7b8]">
-              <i data-lucide="link" class="h-6 w-6"></i>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#6ba386]/60 bg-gradient-to-b from-[#254d39] to-[#163023] text-[#c2ebd5] shadow-md">
+              <i data-lucide="compass" class="h-6 w-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-100">방 참가하기 (게스트)</h3>
-            <p class="text-xs leading-relaxed text-slate-400">
-              친구가 알려준 4자리 방 번호만 입력하면 PC·모바일 어디서든 바로 입장합니다.
+            <h3 class="text-lg font-bold text-[#fff1d0]">연회 합류 (게스트)</h3>
+            <p class="text-xs leading-relaxed text-[#b8a996]">
+              방장이 건넨 4자리 비밀 번호만 입력하면 PC·모바일 어디서든 즉시 테이블에 앉습니다.
             </p>
           </div>
-          <button id="btnOpenJoin" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#7ca392]/40 bg-[#5d8574]/75 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#5d8574]">
+          <button id="btnOpenJoin" type="button" class="medieval-crest-btn mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#74b091]/60 bg-gradient-to-b from-[#356b50] to-[#224735] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110">
             <i data-lucide="log-in" class="h-4 w-4"></i>
             <span>방 번호로 참가</span>
           </button>
         </div>
 
         <!-- Solo vs AI -->
-        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#d6b278]/45">
+        <div class="glass-panel flex flex-col justify-between rounded-2xl p-5 transition hover:border-[#f0c05a]">
           <div class="space-y-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d6b278]/30 bg-[#c49a5c]/20 text-[#dfc191]">
-              <i data-lucide="bot" class="h-6 w-6"></i>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#d9a043]/70 bg-gradient-to-b from-[#6e491c] to-[#40280c] text-[#ffe599] shadow-md">
+              <i data-lucide="swords" class="h-6 w-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-100">혼자서 AI와 연습</h3>
-            <p class="text-xs leading-relaxed text-slate-400">
-              기다릴 필요 없이 바로 AI 봇들과 달무티 한 판을 즐겨보세요. 규칙 익히기나 킬링타임에 딱 좋습니다.
+            <h3 class="text-lg font-bold text-[#fff1d0]">기사단 연습전 (혼자하기)</h3>
+            <p class="text-xs leading-relaxed text-[#b8a996]">
+              대기 없이 바로 AI 기사들과 달무티 대전을 치러보세요. 룰 숙지나 가벼운 한 판에 제격입니다.
             </p>
           </div>
           <div class="mt-5 space-y-3">
             <div class="glass-sub flex items-center justify-between rounded-lg px-3 py-2 text-xs">
-              <span class="text-slate-300">플레이어 수</span>
-              <select id="selectSoloPlayers" class="rounded bg-white/10 px-2 py-1 font-semibold text-[#d6b278] focus:outline-none">
-                <option value="4" class="bg-[#181b26]">4명 (나 + AI 3)</option>
-                <option value="5" class="bg-[#181b26]">5명 (나 + AI 4)</option>
-                <option value="6" selected class="bg-[#181b26]">6명 (나 + AI 5)</option>
-                <option value="7" class="bg-[#181b26]">7명 (나 + AI 6)</option>
-                <option value="8" class="bg-[#181b26]">8명 (나 + AI 7)</option>
+              <span class="text-[#d9cbb8]">플레이어 수</span>
+              <select id="selectSoloPlayers" class="rounded border border-[#7d5f34]/50 bg-[#231912] px-2 py-1 font-semibold text-[#f0c05a] focus:outline-none">
+                <option value="4" class="bg-[#1b1410]">4명 (나 + AI 3)</option>
+                <option value="5" class="bg-[#1b1410]">5명 (나 + AI 4)</option>
+                <option value="6" selected class="bg-[#1b1410]">6명 (나 + AI 5)</option>
+                <option value="7" class="bg-[#1b1410]">7명 (나 + AI 6)</option>
+                <option value="8" class="bg-[#1b1410]">8명 (나 + AI 7)</option>
               </select>
             </div>
 
-            <button id="btnStartSolo" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#d6b278]/40 bg-[#c49a5c]/80 px-4 py-2.5 text-sm font-bold text-[#12141c] shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-[#c49a5c]">
+            <button id="btnStartSolo" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-2 rounded-xl border border-[#ffe082]/70 bg-gradient-to-b from-[#e0ad48] to-[#a8751d] px-4 py-2.5 text-sm font-extrabold text-[#1a1106] transition hover:brightness-110">
               <i data-lucide="play" class="h-4 w-4"></i>
               <span>바로 시작하기</span>
             </button>
