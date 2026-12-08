@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>달무티 온라인</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -206,7 +206,7 @@
     .flex-bubble { animation: flexPop 5s ease-out forwards; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-[100dvh] overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
   <!-- Top Header -->
   <header class="sticky top-0 z-40 border-b-4 border-[#3a3045] bg-[#1e1924]/95">
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
@@ -473,7 +473,7 @@
       </div>
 
       <!-- Players Ring -->
-      <div id="playersGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"></div>
+      <div id="playersGrid" class="flex gap-2 overflow-x-auto pb-1 snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4"></div>
 
       <!-- Center Table Trick Area (16-bit Physical Tavern Felt & Oak Table) -->
       <div class="tavern-table-frame">
@@ -522,7 +522,7 @@
             </div>
           </div>
 
-          <div id="tableFeltArea" class="tavern-stitch relative overflow-hidden mx-auto flex min-h-[195px] max-w-3xl flex-col items-center justify-center gap-4 px-3 py-5">
+          <div id="tableFeltArea" class="tavern-stitch relative overflow-hidden mx-auto flex min-h-[150px] max-w-3xl flex-col items-center justify-center gap-3 px-3 py-3 sm:min-h-[195px] sm:gap-4 sm:py-5">
             <div id="slamEffectLayer" class="pointer-events-none absolute inset-0 z-30"></div>
             <div id="tableInfoTop" class="rounded bg-black/35 px-3 py-1 text-center text-xs font-bold text-[#e6e0d0]">
               새 트릭입니다. 원하는 숫자의 카드를 내세요.
@@ -549,17 +549,17 @@
             <span id="selectionSummary" class="text-xs text-slate-400"></span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btnFlexCard" type="button" class="rounded-lg border border-[#f0c05a]/45 bg-[#c49a5c]/20 px-3 py-1.5 text-xs font-bold text-[#f0c05a] transition hover:bg-[#c49a5c]/35 disabled:opacity-40" title="선택한 카드(미선택 시 최고 카드)를 다른 플레이어에게 자랑합니다">
+          <div class="sticky bottom-2 z-30 flex w-full flex-wrap items-center gap-1.5 rounded-xl border border-white/15 bg-[#1a1520]/95 p-2 shadow-2xl backdrop-blur-md sm:static sm:w-auto sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+            <button id="btnFlexCard" type="button" class="rounded-lg border border-[#f0c05a]/45 bg-[#c49a5c]/20 px-2.5 py-1.5 text-xs font-bold text-[#f0c05a] transition hover:bg-[#c49a5c]/35 disabled:opacity-40 sm:px-3" title="선택한 카드(미선택 시 최고 카드)를 다른 플레이어에게 자랑합니다">
               ✨ 비틱하기
             </button>
-            <button id="btnClearSelect" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700 disabled:opacity-40">
+            <button id="btnClearSelect" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700 disabled:opacity-40 sm:px-3">
               선택 해제
             </button>
-            <button id="btnPassTurn" type="button" class="rounded-lg border border-slate-600 bg-slate-700 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-40">
+            <button id="btnPassTurn" type="button" class="flex-1 rounded-lg border border-slate-600 bg-slate-700 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-initial sm:px-4">
               패스 (Pass)
             </button>
-            <button id="btnPlayCards" type="button" class="rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/85 px-5 py-1.5 text-xs font-extrabold text-[#12141c] shadow-md shadow-black/20 transition hover:bg-[#c49a5c] disabled:cursor-not-allowed disabled:opacity-40">
+            <button id="btnPlayCards" type="button" class="flex-1 rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/85 px-4 py-1.5 text-xs font-extrabold text-[#12141c] shadow-md shadow-black/20 transition hover:bg-[#c49a5c] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-initial sm:px-5">
               카드 내기
             </button>
           </div>
@@ -574,7 +574,7 @@
           <div id="myAugActions" class="flex flex-wrap items-center gap-2"></div>
         </div>
         <div id="myAugIntelBox" class="mt-2 hidden rounded-lg border border-[#8c96c6]/30 bg-[#6e77a8]/15 px-3 py-1.5 text-[11px] text-[#d4daf5]"></div>
-        <div id="myHandContainer" class="mt-4 flex flex-wrap items-end justify-center gap-1.5 pb-2 pt-4 sm:gap-2"></div>
+        <div id="myHandContainer" class="mt-3 flex flex-nowrap items-end justify-start gap-1.5 overflow-x-auto pb-2 pt-3 sm:mt-4 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:pt-4"></div>
       </div>
 
       <!-- Action Log -->
@@ -1383,7 +1383,7 @@
     function isRemoteDisconnected(remote) {
       if (!remote) return false;
       if (remote.left === true || remote.online === false) return true;
-      if (remote.lastSeen && (Date.now() - remote.lastSeen > 12000)) return true;
+      if (remote.lastSeen && (Date.now() - remote.lastSeen > 25000)) return true;
       return false;
     }
 
@@ -1400,7 +1400,7 @@
               let changed = false;
               App.hostSlots.forEach((slot, idx) => {
                 const remote = playersObj[slot.id];
-                if (remote && !remote.isBot && !isRemoteDisconnected(remote)) {
+                if (remote && remote.name && !remote.isBot && !isRemoteDisconnected(remote)) {
                   if (slot.status !== 'connected' || slot.peerName !== remote.name) {
                     if (slot.status !== 'connected') showToast(`${remote.name} 님이 입장했습니다!`, 'success');
                     slot.status = 'connected';
@@ -1603,6 +1603,13 @@
         guestPollTick++;
         if (guestPollTick % 4 === 0 && App.myId) {
           fbRequest(`/rooms/${App.roomCode}/players/${App.myId}`, 'PATCH', {
+            id: App.myId,
+            name: App.myNickname || '플레이어',
+            isBot: false,
+            autoPass: App.autoPassEnabled,
+            autoPlay: App.autoPlayEnabled,
+            nickEffect: ProfileStore.equipped.nick,
+            customTitle: ProfileStore.equipped.title,
             lastSeen: Date.now(),
             online: true,
             left: false
@@ -1613,10 +1620,10 @@
           if (!room) return;
           if (room.players) {
             const box = document.getElementById('guestLobbyRoster');
-            const list = Object.values(room.players);
+            const list = Object.values(room.players).filter(r => r && r.name && !r.left && r.online !== false);
             box.innerHTML = list.map(r => `
               <span class="rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-slate-200">
-                ${formatNicknameHtml(r.name)}
+                ${formatNicknameHtml(r.name, r.nickEffect, r.customTitle)}
               </span>
             `).join('');
           }
@@ -3309,6 +3316,7 @@
 
     // ==================== RENDERING GAME UI ====================
     function escapeHtml(str) {
+      if (str === undefined || str === null) return '';
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
@@ -3423,7 +3431,7 @@
 
         const card = document.createElement('div');
         card.id = `player-box-${p.id}`;
-        card.className = `glass-panel relative rounded-xl p-3 transition ${
+        card.className = `glass-panel relative min-w-[148px] shrink-0 snap-start rounded-xl p-2.5 transition sm:min-w-0 sm:p-3 ${
           isTurn ? 'border-[#d6b278]/70 bg-[#c49a5c]/15 turn-pulse' : 'border-white/10'
         } ${isMe ? 'ring-1 ring-[#8c96c6]/50' : ''}`;
 
@@ -3881,7 +3889,7 @@
       const ribbonCls = useSkin ? skin.ribbon : info.ribbon;
       const art = CARD_ART[card.rank] || '';
       const el = document.createElement('div');
-      el.className = `card-tile relative flex h-32 w-[78px] flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${bgCls} ${borderCls} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
+      el.className = `card-tile relative flex h-32 w-[78px] shrink-0 flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${bgCls} ${borderCls} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
       const numLabel = card.rank === 13 ? 'J' : card.rank;
       el.innerHTML = `
         <div class="pointer-events-none absolute inset-1 border ${innerCls}"></div>
@@ -4387,8 +4395,23 @@
         m.classList.remove('flex');
       });
 
-      window.addEventListener('pagehide', () => notifyGuestLeave(true));
       window.addEventListener('beforeunload', () => notifyGuestLeave(true));
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && App.mode === 'guest' && App.roomCode && App.myId) {
+          fbRequest(`/rooms/${App.roomCode}/players/${App.myId}`, 'PATCH', {
+            id: App.myId,
+            name: App.myNickname || '플레이어',
+            isBot: false,
+            autoPass: App.autoPassEnabled,
+            autoPlay: App.autoPlayEnabled,
+            nickEffect: ProfileStore.equipped.nick,
+            customTitle: ProfileStore.equipped.title,
+            lastSeen: Date.now(),
+            online: true,
+            left: false
+          }).catch(() => {});
+        }
+      });
 
       document.getElementById('btnLeave').addEventListener('click', () => {
         notifyGuestLeave(false);
