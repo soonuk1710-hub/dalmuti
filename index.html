@@ -1281,27 +1281,48 @@
       }
     }
 
+    let hostPollTick = 0;
+    function isRemoteDisconnected(remote) {
+      if (!remote) return false;
+      if (remote.left === true || remote.online === false) return true;
+      if (remote.lastSeen && (Date.now() - remote.lastSeen > 12000)) return true;
+      return false;
+    }
+
     function startHostPolling() {
       if (App.fbPollTimer) clearInterval(App.fbPollTimer);
+      hostPollTick = 0;
       App.fbPollTimer = setInterval(async () => {
         if (App.mode !== 'host' || !App.roomCode) return;
+        hostPollTick++;
         try {
           if (!App.game) {
             const playersObj = await fbRequest(`/rooms/${App.roomCode}/players`);
             if (playersObj) {
               let changed = false;
-              App.hostSlots.forEach(slot => {
+              App.hostSlots.forEach((slot, idx) => {
                 const remote = playersObj[slot.id];
-                if (remote && !remote.isBot) {
+                if (remote && !remote.isBot && !isRemoteDisconnected(remote)) {
                   if (slot.status !== 'connected' || slot.peerName !== remote.name) {
                     if (slot.status !== 'connected') showToast(`${remote.name} 님이 입장했습니다!`, 'success');
                     slot.status = 'connected';
                     slot.peerName = remote.name;
                     slot.autoPass = remote.autoPass !== false;
+                    slot.autoPlay = !!remote.autoPlay;
                     slot.nickEffect = remote.nickEffect || 'none';
                     slot.customTitle = remote.customTitle || 'none';
                     changed = true;
                   }
+                } else if (slot.status === 'connected' && (!remote || isRemoteDisconnected(remote))) {
+                  showToast(`${slot.peerName} 님이 방을 나갔습니다.`, 'warn');
+                  slot.status = 'waiting';
+                  slot.peerName = `AI 봇 ${idx + 1}`;
+                  slot.autoPass = true;
+                  slot.autoPlay = false;
+                  slot.nickEffect = 'none';
+                  slot.customTitle = 'none';
+                  fbRequest(`/rooms/${App.roomCode}/players/${slot.id}`, 'DELETE').catch(() => {});
+                  changed = true;
                 }
               });
               if (changed) renderHostSlots();
@@ -1316,6 +1337,35 @@
                 const act = actionsObj[k];
                 if (act && act.playerId) {
                   handleHostReceive({ id: act.playerId }, act);
+                }
+              }
+            }
+            if (hostPollTick % 3 === 0) {
+              const playersObj = await fbRequest(`/rooms/${App.roomCode}/players`);
+              if (playersObj && App.game) {
+                let stateChanged = false;
+                App.game.players.forEach(p => {
+                  if (p.id === App.myId || p.isBot) return;
+                  const remote = playersObj[p.id];
+                  if (isRemoteDisconnected(remote)) {
+                    if (!p.disconnected) {
+                      p.disconnected = true;
+                      p.autoPlay = true;
+                      addLog(`🔌 ${p.name}님이 퇴장하여 이번 라운드는 오토 플레이로 전환됩니다.`);
+                      showToast(`${p.name}님 퇴장 → 이번 라운드 오토 플레이 전환`, 'warn');
+                      stateChanged = true;
+                    }
+                  } else if (p.disconnected && remote && !remote.isBot && !isRemoteDisconnected(remote)) {
+                    p.disconnected = false;
+                    p.autoPlay = !!remote.autoPlay;
+                    addLog(`🔌 ${p.name}님이 다시 접속했습니다!`);
+                    showToast(`${p.name}님 재접속 완료`, 'success');
+                    stateChanged = true;
+                  }
+                });
+                if (stateChanged) {
+                  scheduleAiIfNeeded();
+                  syncAndRender();
                 }
               }
             }
@@ -1415,6 +1465,9 @@
           isBot: false,
           autoPass: App.autoPassEnabled,
           autoPlay: App.autoPlayEnabled,
+          online: true,
+          left: false,
+          lastSeen: Date.now(),
           nickEffect: ProfileStore.equipped.nick,
           customTitle: ProfileStore.equipped.title
         });
@@ -1428,10 +1481,34 @@
       }
     }
 
+    function notifyGuestLeave(useKeepalive = false) {
+      if (App.mode !== 'guest' || !App.roomCode || !App.myId) return;
+      const url = `${FIREBASE_DB_URL}/rooms/${App.roomCode}/players/${App.myId}.json`;
+      const body = JSON.stringify({ left: true, online: false, lastSeen: Date.now() });
+      try {
+        fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body,
+          keepalive: !!useKeepalive
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    let guestPollTick = 0;
     function startGuestPolling() {
       if (App.fbPollTimer) clearInterval(App.fbPollTimer);
+      guestPollTick = 0;
       App.fbPollTimer = setInterval(async () => {
         if (App.mode !== 'guest' || !App.roomCode) return;
+        guestPollTick++;
+        if (guestPollTick % 4 === 0 && App.myId) {
+          fbRequest(`/rooms/${App.roomCode}/players/${App.myId}`, 'PATCH', {
+            lastSeen: Date.now(),
+            online: true,
+            left: false
+          }).catch(() => {});
+        }
         try {
           const room = await fbRequest(`/rooms/${App.roomCode}`);
           if (!room) return;
@@ -1545,6 +1622,8 @@
           augUsesLeft: 1,
           autoPass: p.autoPass !== undefined ? p.autoPass : true,
           autoPlay: !!p.autoPlay,
+          disconnected: !!p.disconnected,
+          disconnected: false,
           nickEffect: p.nickEffect || 'none',
           customTitle: p.customTitle || 'none',
           augment: null,
@@ -2623,6 +2702,21 @@
 
     function startNextRound() {
       const g = App.game;
+      g.players.forEach(p => {
+        if (p.disconnected && !p.isBot) {
+          p.isBot = true;
+          p.autoPlay = false;
+          p.disconnected = false;
+          p.nickEffect = 'none';
+          p.customTitle = 'none';
+          const slot = App.hostSlots.find(s => s.id === p.id);
+          if (slot) slot.status = 'bot';
+          if (App.mode === 'host' && App.roomCode) {
+            fbRequest(`/rooms/${App.roomCode}/players/${p.id}`, 'PATCH', { isBot: true }).catch(() => {});
+          }
+          addLog(`🤖 ${p.name}님이 자리를 비워 이번 라운드부터 AI 봇으로 대체됩니다.`);
+        }
+      });
       g.round += 1;
       dealRound(false);
     }
@@ -2926,17 +3020,22 @@
     function formatNicknameHtml(name, nickEffect = 'none', customTitle = 'none') {
       const trimmed = String(name || '').trim();
       const spec = SPECIAL_NICKS[trimmed];
-      const titleBadge = (customTitle && PROFILE_TITLES[customTitle] && PROFILE_TITLES[customTitle].badge)
-        ? `<span class="mr-1 rounded border border-white/15 bg-white/10 px-1 py-0.5 text-[9px] font-bold text-[#ebd2a4]">${PROFILE_TITLES[customTitle].badge}</span>`
-        : '';
+      let nickHtml = escapeHtml(name);
       if (spec) {
-        return `${titleBadge}<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
+        nickHtml = `<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
+      } else {
+        const eff = NICK_EFFECTS[nickEffect];
+        if (eff && nickEffect !== 'none') {
+          nickHtml = `<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
+        }
       }
-      const eff = NICK_EFFECTS[nickEffect];
-      if (eff && nickEffect !== 'none') {
-        return `${titleBadge}<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
+      const titleText = (customTitle && PROFILE_TITLES[customTitle] && PROFILE_TITLES[customTitle].badge)
+        ? PROFILE_TITLES[customTitle].badge
+        : '';
+      if (titleText) {
+        return `<span class="inline-flex flex-col items-start leading-tight"><span class="mb-0.5 inline-block rounded border border-white/15 bg-white/10 px-1 py-[1px] text-[9px] font-bold leading-none text-[#ebd2a4]">${titleText}</span><span class="truncate">${nickHtml}</span></span>`;
       }
-      return `${titleBadge}${escapeHtml(name)}`;
+      return nickHtml;
     }
 
     function renderGame() {
@@ -3002,7 +3101,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 truncate">
               <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
-              ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}${p.autoPlay ? '<span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#f0c05a]">🤖 오토</span>' : ''}
+              ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}${p.disconnected ? '<span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">🔌 퇴장(오토)</span>' : (p.autoPlay ? '<span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#f0c05a]">🤖 오토</span>' : '')}
               ${p.isBot ? '<span class="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">AI</span>' : ''}
             </div>
             <span class="rounded border px-1.5 py-0.5 text-[10px] font-bold ${role.badge}">${role.label}</span>
@@ -3373,7 +3472,7 @@
             <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-[#ebd2a4]">${idx + 1}위</span>
-                <span class="font-bold text-white">${formatNicknameHtml(p.name)}</span>
+                <span class="font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
               </div>
               <span class="rounded border px-2 py-0.5 font-bold ${r.badge}">${r.label}</span>
             </div>
@@ -3843,7 +3942,11 @@
         m.classList.remove('flex');
       });
 
+      window.addEventListener('pagehide', () => notifyGuestLeave(true));
+      window.addEventListener('beforeunload', () => notifyGuestLeave(true));
+
       document.getElementById('btnLeave').addEventListener('click', () => {
+        notifyGuestLeave(false);
         cleanupConnections();
         App.mode = 'home';
         document.getElementById('modalRoundOver').classList.add('hidden');
