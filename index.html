@@ -301,7 +301,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="whitespace-nowrap text-base font-extrabold tracking-tight text-[#ffe5a3] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] sm:text-lg">⚔️ 달무티 온라인</h1>
-          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하기 좋은 증강 달무티</p>
+          <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하려고 만든 증강 달무티</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -1375,7 +1375,7 @@
       { id: 'c_tie',               name: '동률 전쟁',     desc: '모든 플레이어가 앞사람과 같은 숫자로 덮어쓸 수 있습니다.' },
       { id: 'c_lawless',           name: '무법지대',      desc: '테이블 장수보다 ±1장 차이로도 카드를 낼 수 있습니다.' },
       { id: 'c_zigzag',            name: '시계 역행',     desc: '매 트릭이 끝날 때마다 턴 진행 방향이 반대로 뒤집힙니다.' },
-      { id: 'c_dalmuti_stun',      name: '달무티의 위압', desc: '누군가 1(달무티)을 내면 다음 2명이 자동 패스됩니다.' },
+      { id: 'c_dalmuti_stun',      name: '달무티의 위압', desc: '누군가 1(달무티)을 내면 다른 모든 플레이어의 손패에 12(농노) 1장씩이 추가됩니다.' },
       { id: 'c_no_voluntary_pass', name: '강제 출격',     desc: '낼 수 있는 카드가 있다면 패스할 수 없습니다.' },
       { id: 'c_speed',             name: '8초 스피드전',  desc: '모든 턴 제한시간 8초! 초과 시 자동 패스(선은 최약 투하)됩니다.' }
     ];
@@ -2832,9 +2832,16 @@
       // Auto-skip next player(s) for a16, a29, or c_dalmuti_stun
       let autoSkipCount = 0;
       if (g.chaosLaw && g.chaosLaw.id === 'c_dalmuti_stun' && evalRes.rank === 1) {
-        autoSkipCount = 2;
-        addLog(`🌀 [혼돈·달무티의 위압] 1(달무티) 투하로 다음 2명이 자동 패스됩니다!`);
-      } else if (isLead && hasAug(player, 'a16') && !player.augUsed) {
+        g.players.forEach(o => {
+          if (o.id !== player.id && o.hand.length > 0) {
+            const target = hasAug(o, 'a56') ? player : o;
+            target.hand.push({ id: `awe_${Date.now()}_${Math.random()}`, rank: 12 });
+            sortHand(target.hand);
+          }
+        });
+        addLog(`🌀 [혼돈·달무티의 위압] ${player.name}님의 1(달무티) 투하로 다른 모든 플레이어에게 12(농노) 1장씩 추가!`);
+      }
+      if (isLead && hasAug(player, 'a16') && !player.augUsed) {
         player.augUsed = true;
         autoSkipCount = 1;
         addLog(`[증강·침묵의 1턴] 바로 다음 플레이어는 자동 패스됩니다!`);
