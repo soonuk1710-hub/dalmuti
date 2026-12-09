@@ -207,6 +207,13 @@
     }
     .nick-crown_gold { color: #ffe58f; text-shadow: 0 0 10px rgba(240, 192, 90, 0.9), 0 0 2px #8f6314; }
     .nick-fire_neon { background: linear-gradient(90deg, #ff7b54, #ffd166, #ff5d8f, #ff7b54); background-size: 200% auto; -webkit-background-clip: text; color: transparent; animation: nickShimmer 2s linear infinite; }
+    .nick-mercy_soul { color: #ff6b81; text-shadow: 0 0 10px rgba(239, 68, 68, 0.85), 0 0 2px #7f1d1d; }
+    @keyframes holoShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .jester-holo::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      background: linear-gradient(125deg, rgba(255,0,128,0.18), rgba(255,230,0,0.16), rgba(0,240,255,0.18), rgba(180,90,255,0.18));
+      background-size: 240% 240%; mix-blend-mode: screen; animation: holoShift 3.2s ease infinite;
+    }
     @keyframes flexPop { 0% { transform: translateY(8px) scale(0.85); opacity: 0; } 18% { transform: translateY(0) scale(1.04); opacity: 1; } 85% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-6px) scale(0.95); opacity: 0; } }
     .flex-bubble { animation: flexPop 5s ease-out forwards; }
     @keyframes avatarJump { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-6px) scale(1.12); } }
@@ -315,7 +322,7 @@
         </button>
         <button id="btnProfile" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-2 py-1 text-[11px] font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-          <span>캐릭·상점·업적 (<span id="hdrAchCount">0</span>/18 · 💰<span id="hdrCoins">100</span>)</span>
+          <span>캐릭·상점·업적 (<span id="hdrAchCount">0</span>/<span id="hdrAchTotal">22</span> · 💰<span id="hdrCoins">100</span>)</span>
         </button>
         <button id="btnRules" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
@@ -358,12 +365,12 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 rounded border border-[#c49a5c]/50 bg-[#5c3a1a]/45 px-3 py-1 text-xs font-bold text-[#ffe299]">
                 <i data-lucide="scroll-text" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-                오늘은 황수현 님의 생일입니다. 축하해주세요.
+                직접 카드 섞기 귀찮아서 만든 온라인 달무티
               </span>
               <span class="medieval-serif hidden text-[11px] font-bold tracking-[0.2em] text-[#b8925a] sm:inline">ANNO REGNI · THE GREAT DALMUTI</span>
             </div>
             <h2 class="text-2xl font-extrabold tracking-tight text-[#fff1d0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] sm:text-3xl">
-              초대 코드 공유하고,<br class="sm:hidden" /> <span class="text-[#f0c05a]">계급 역전</span> 한 판!
+              오늘은 황수현 님의 생일입니다,<br class="sm:hidden" /> <span class="text-[#f0c05a]">다들</span> 축하해주세요!
             </h2>
             <p class="text-sm leading-relaxed text-[#d9cbb8]">
               위대한 달무티부터 농노까지, 80장의 카드와 세금·혁명 규칙을 그대로 구현했습니다.
@@ -460,6 +467,21 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Royal Daily Quest Board -->
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#7d5f34]/40 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📜</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#fff1d0]">왕실 의뢰 게시판 (일일 퀘스트)</h3>
+              <p class="text-[11px] text-[#b8a996]">매일 3개의 왕실 의뢰를 완수하고 추가 달무티 코인을 수확하세요.</p>
+            </div>
+          </div>
+          <span id="dailyQuestDate" class="rounded-md border border-[#7d5f34]/50 bg-[#140e0a]/80 px-2.5 py-1 text-[11px] font-bold text-[#f0c05a]"></span>
+        </div>
+        <div id="dailyQuestGrid" class="mt-3 grid gap-3 md:grid-cols-3"></div>
       </div>
     </section>
 
@@ -916,7 +938,11 @@
       { id: 'ach_slam3',      name: '타짜의 손놀림',    desc: '한 라운드에 3장 이상 동시 제출을 3회 이상 성공하세요.',              rewardType: 'skin',  rewardId: 'hwatu',     rewardLabel: '카드 스킨: 🎴 화투 홍단 테마' },
       { id: 'ach_rev_win',    name: '역전의 명수',      desc: '역전 혁명(1→12)이 발동된 라운드에서 1위를 달성하세요.',               rewardType: 'title', rewardId: 'rev_master',rewardLabel: '칭호: 🔄 역전 장인' },
       { id: 'ach_single4',    name: '눈치 백단',        desc: '한 라운드 동안 단독 1장 플레이만 4회 이상 성공하고 탈출하세요.',       rewardType: 'skin',  rewardId: 'moonlight', rewardLabel: '카드 스킨: 🌙 야광 달빛 테마' },
-      { id: 'ach_10_games',   name: '선술집 전설',      desc: '총 10판의 게임을 완료하세요.',                                       rewardType: 'nick',  rewardId: 'fire_neon', rewardLabel: '닉네임: 🔥 불꽃 네온' }
+      { id: 'ach_10_games',   name: '선술집 전설',      desc: '총 10판의 게임을 완료하세요.',                                       rewardType: 'nick',  rewardId: 'fire_neon', rewardLabel: '닉네임: 🔥 불꽃 네온' },
+      { id: 'ach_harvest',    name: '농노의 수확',      desc: '한 라운드에서 12(농노) 카드를 총 6장 이상 내고 탈출하세요.',           rewardType: 'title', rewardId: 'farmer',    rewardLabel: '칭호: 🌾 전설의 농부' },
+      { id: 'ach_rich',       name: '펠리컨 마을 거물', desc: '보유 코인 1,000 코인 이상을 달성하세요.',                              rewardType: 'skin',  rewardId: 'spring_blossom', rewardLabel: '카드 스킨: 🌸 봄 벚꽃 농장' },
+      { id: 'ach_poker_face', name: '포커 페이스',      desc: '한 라운드에서 어릿광대(13)를 2회 이상 사용하고 탈출하세요.',           rewardType: 'title', rewardId: 'polychrome',rewardLabel: '칭호: 🃏 폴리크롬 조커' },
+      { id: 'ach_pacifist',   name: '자비로운 승자',    desc: '3장 이상 동시 제출(쾅!) 없이 1위(위대한 달무티)를 달성하세요.',        rewardType: 'nick',  rewardId: 'mercy_soul',rewardLabel: '닉네임: ❤️ 자비의 의지' }
     ];
 
     const NICK_EFFECTS = {
@@ -927,7 +953,8 @@
       prism_aura: { name: '프리즘 오로라',  cls: 'nick-prism_aura', pre: '💎', post: '✨' },
       moon_star:  { name: '달빛 별빛',      cls: 'nick-moon_star',  pre: '🌙', post: '⭐' },
       crown_gold: { name: '황금 왕관 테두리', cls: 'nick-crown_gold', pre: '👑', post: '✨' },
-      fire_neon:  { name: '불꽃 네온',      cls: 'nick-fire_neon',  pre: '🔥', post: '🔥' }
+      fire_neon:  { name: '불꽃 네온',      cls: 'nick-fire_neon',  pre: '🔥', post: '🔥' },
+      mercy_soul: { name: '자비의 의지',      cls: 'nick-mercy_soul', pre: '❤️', post: '✨' }
     };
 
     const CARD_SKINS = {
@@ -938,7 +965,8 @@
       chaos_neon:  { name: '혼돈의 네온 다크', bg: 'from-[#2c1a3d] to-[#170d24]', border: 'border-[#e066a3]', inner: 'border-[#6ee7f0]/40', ink: 'text-[#f7d4eb]', ribbon: 'bg-[#7d2458] text-[#ffe6f5]' },
       royal_black: { name: '로열 골드 블랙',   bg: 'from-[#242126] to-[#121014]', border: 'border-[#f0c05a]', inner: 'border-[#f0c05a]/45', ink: 'text-[#ffe6a3]', ribbon: 'bg-[#b38222] text-[#141008]' },
       hwatu:       { name: '화투 홍단 테마',   bg: 'from-[#8f1d24] to-[#4a0b10]', border: 'border-[#f5c756]', inner: 'border-[#ff8a8a]/45', ink: 'text-[#fff3d6]', ribbon: 'bg-[#1a1414] text-[#ffd166]' },
-      moonlight:   { name: '야광 달빛 테마',   bg: 'from-[#0f2438] to-[#081320]', border: 'border-[#7ee8fa]', inner: 'border-[#a6f6ff]/40', ink: 'text-[#e3fcff]', ribbon: 'bg-[#123d59] text-[#a6f6ff]' }
+      moonlight:      { name: '야광 달빛 테마',   bg: 'from-[#0f2438] to-[#081320]', border: 'border-[#7ee8fa]', inner: 'border-[#a6f6ff]/40', ink: 'text-[#e3fcff]', ribbon: 'bg-[#123d59] text-[#a6f6ff]' },
+      spring_blossom: { name: '봄 벚꽃 농장',     bg: 'from-[#fce7f3] to-[#f9a8d4]', border: 'border-[#db2777]', inner: 'border-[#f472b6]/50', ink: 'text-[#831843]', ribbon: 'bg-[#be185d] text-[#fdf2f8]' }
     };
 
     const PROFILE_TITLES = {
@@ -946,7 +974,9 @@
       gambler: { name: '🎲 운명론자', badge: '🎲 운명론자' },
       regular:    { name: '🍺 단골손님', badge: '🍺 단골손님' },
       underdog:   { name: '🗡️ 하극상',  badge: '🗡️ 하극상' },
-      rev_master: { name: '🔄 역전 장인', badge: '🔄 역전 장인' }
+      rev_master: { name: '🔄 역전 장인', badge: '🔄 역전 장인' },
+      farmer:     { name: '🌾 전설의 농부', badge: '🌾 전설의 농부' },
+      polychrome: { name: '🃏 폴리크롬 조커', badge: '🃏 폴리크롬 조커' }
     };
 
     const DEFAULT_AVATAR = { bg: 'slate', skin: 'light', eyes: 'normal', outfit: 'peon', hat: 'hair_brown', prop: 'none', pet: 'none' };
@@ -1011,7 +1041,8 @@
         jester_hat:  { name: '광대 모자',   price: 180, svg: '<rect x="8" y="6" width="8" height="4" fill="#b83b5e"/><rect x="16" y="6" width="8" height="4" fill="#f0c05a"/><rect x="6" y="4" width="3" height="3" fill="#fde047"/><rect x="23" y="4" width="3" height="3" fill="#fde047"/>' },
         halo:        { name: '천사 링',     price: 240, svg: '<rect x="10" y="3" width="12" height="2" fill="#fde047"/><rect x="12" y="2" width="8" height="1" fill="#fef08a"/><rect x="9" y="7" width="14" height="3" fill="#5c3a21"/>' },
         horns:       { name: '마왕의 뿔',   price: 280, svg: '<rect x="8" y="4" width="3" height="5" fill="#991b1b"/><rect x="21" y="4" width="3" height="5" fill="#991b1b"/><rect x="7" y="2" width="2" height="3" fill="#ef4444"/><rect x="23" y="2" width="2" height="3" fill="#ef4444"/><rect x="9" y="8" width="14" height="2" fill="#1e293b"/>' },
-        crown:       { name: '황금 왕관',   price: 300, svg: '<rect x="9" y="6" width="14" height="4" fill="#f0c05a"/><rect x="9" y="4" width="3" height="2" fill="#ffe58f"/><rect x="14" y="3" width="4" height="3" fill="#ffe58f"/><rect x="20" y="4" width="3" height="2" fill="#ffe58f"/><rect x="15" y="7" width="2" height="2" fill="#ef4444"/>' }
+        crown:       { name: '황금 왕관',   price: 300, svg: '<rect x="9" y="6" width="14" height="4" fill="#f0c05a"/><rect x="9" y="4" width="3" height="2" fill="#ffe58f"/><rect x="14" y="3" width="4" height="3" fill="#ffe58f"/><rect x="20" y="4" width="3" height="2" fill="#ffe58f"/><rect x="15" y="7" width="2" height="2" fill="#ef4444"/>' },
+        straw_hat:   { name: '밀짚모자',    price: 110, svg: '<rect x="6" y="8" width="20" height="2" fill="#eab308"/><rect x="10" y="5" width="12" height="3" fill="#facc15"/><rect x="10" y="7" width="12" height="1" fill="#dc2626"/>' }
       },
       prop: {
         none:     { name: '없음',       price: 0,   svg: '' },
@@ -1022,7 +1053,9 @@
         dagger:   { name: '단검',       price: 150, svg: '<rect x="26" y="14" width="2" height="8" fill="#cbd5e1"/><rect x="24" y="22" width="6" height="2" fill="#f0c05a"/><rect x="26" y="24" width="2" height="4" fill="#5c3a21"/>' },
         staff:    { name: '마법 지팡이', price: 190, svg: '<rect x="26" y="15" width="2" height="14" fill="#78350f"/><rect x="24" y="12" width="6" height="4" fill="#6366f1"/><rect x="26" y="13" width="2" height="2" fill="#a5f3fc"/>' },
         scepter:  { name: '황금 홀',    price: 240, svg: '<rect x="26" y="16" width="2" height="12" fill="#d9a043"/><rect x="25" y="13" width="4" height="4" fill="#fde047"/><rect x="26" y="14" width="2" height="2" fill="#38bdf8"/>' },
-        trophy:   { name: '우승 트로피', price: 300, svg: '<rect x="24" y="17" width="6" height="5" fill="#f0c05a"/><rect x="26" y="22" width="2" height="4" fill="#d9a043"/><rect x="24" y="26" width="6" height="2" fill="#78350f"/>' }
+        trophy:       { name: '우승 트로피', price: 300, svg: '<rect x="24" y="17" width="6" height="5" fill="#f0c05a"/><rect x="26" y="22" width="2" height="4" fill="#d9a043"/><rect x="24" y="26" width="6" height="2" fill="#78350f"/>' },
+        watering_can: { name: '물뿌리개',    price: 130, svg: '<rect x="24" y="21" width="5" height="5" fill="#3b82f6"/><rect x="23" y="20" width="2" height="2" fill="#93c5fd"/><rect x="29" y="22" width="2" height="3" fill="#1d4ed8"/>' },
+        red_soul:     { name: '붉은 영혼',   price: 200, svg: '<rect x="24" y="19" width="2" height="2" fill="#ef4444"/><rect x="27" y="19" width="2" height="2" fill="#ef4444"/><rect x="24" y="21" width="5" height="2" fill="#ef4444"/><rect x="25" y="23" width="3" height="1" fill="#ef4444"/><rect x="26" y="24" width="1" height="1" fill="#ef4444"/>' }
       },
       pet: {
         none:    { name: '없음',       price: 0,   svg: '' },
@@ -1030,7 +1063,9 @@
         ghost:   { name: '꼬마 유령',  price: 140, svg: '<rect x="2" y="14" width="5" height="6" fill="#e2e8f0"/><rect x="3" y="16" width="1" height="1" fill="#1e293b"/><rect x="5" y="16" width="1" height="1" fill="#1e293b"/>' },
         cat:     { name: '검정 고양이', price: 200, svg: '<rect x="2" y="23" width="5" height="5" fill="#18181b"/><rect x="2" y="21" width="1" height="2" fill="#18181b"/><rect x="6" y="21" width="1" height="2" fill="#18181b"/><rect x="3" y="24" width="1" height="1" fill="#fde047"/><rect x="5" y="24" width="1" height="1" fill="#fde047"/>' },
         bat:     { name: '흡혈 박쥐',  price: 220, svg: '<rect x="3" y="12" width="4" height="3" fill="#4c1d95"/><rect x="1" y="12" width="2" height="2" fill="#6d28d9"/><rect x="7" y="12" width="2" height="2" fill="#6d28d9"/><rect x="4" y="13" width="1" height="1" fill="#ef4444"/><rect x="6" y="13" width="1" height="1" fill="#ef4444"/>' },
-        dragon:  { name: '황금 드래곤', price: 350, svg: '<rect x="2" y="13" width="5" height="5" fill="#f59e0b"/><rect x="1" y="14" width="2" height="3" fill="#fbbf24"/><rect x="4" y="14" width="1" height="1" fill="#7f1d1d"/><rect x="3" y="11" width="1" height="2" fill="#fef08a"/><rect x="5" y="11" width="1" height="2" fill="#fef08a"/>' }
+        dragon:       { name: '황금 드래곤', price: 350, svg: '<rect x="2" y="13" width="5" height="5" fill="#f59e0b"/><rect x="1" y="14" width="2" height="3" fill="#fbbf24"/><rect x="4" y="14" width="1" height="1" fill="#7f1d1d"/><rect x="3" y="11" width="1" height="2" fill="#fef08a"/><rect x="5" y="11" width="1" height="2" fill="#fef08a"/>' },
+        junimo:       { name: '초록 주니모', price: 210, svg: '<rect x="2" y="21" width="5" height="5" fill="#4ade80"/><rect x="4" y="19" width="1" height="2" fill="#166534"/><rect x="3" y="23" width="1" height="1" fill="#14532d"/><rect x="5" y="23" width="1" height="1" fill="#14532d"/>' },
+        blue_chicken: { name: '파란 닭',     price: 240, svg: '<rect x="2" y="22" width="5" height="4" fill="#38bdf8"/><rect x="3" y="20" width="2" height="2" fill="#ef4444"/><rect x="1" y="23" width="1" height="1" fill="#facc15"/><rect x="3" y="23" width="1" height="1" fill="#0f172a"/>' }
       }
     };
 
@@ -1073,6 +1108,110 @@
       return owned;
     }
 
+    function getTodayDateStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    const QUEST_POOL = [
+      { id: 'q_play2',     title: '선술집 출석',     desc: '오늘 게임 2판 완료하기',         goal: 2, reward: 35 },
+      { id: 'q_slam1',     title: '탁자 강타',       desc: '한 번에 3장 이상 쾅! 1회 성공',   goal: 1, reward: 30 },
+      { id: 'q_flex1',     title: '왕실의 자랑',     desc: '게임 중 비틱하기 1회 사용하기',   goal: 1, reward: 25 },
+      { id: 'q_jester1',   title: '어릿광대의 무대', desc: '어릿광대(13) 카드 1회 이상 사용', goal: 1, reward: 30 },
+      { id: 'q_top3',      title: '귀족 반열',       desc: '3위 이내로 라운드 탈출하기',      goal: 1, reward: 40 },
+      { id: 'q_peon_play', title: '농노의 반란',     desc: '12(농노) 카드 4장 이상 내기',     goal: 4, reward: 35 }
+    ];
+
+    function getDailyQuests() {
+      const today = getTodayDateStr();
+      let seed = 0;
+      for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) % 100000;
+      const pool = [...QUEST_POOL];
+      const chosen = [];
+      for (let i = 0; i < 3 && pool.length > 0; i++) {
+        const idx = (seed + i * 7) % pool.length;
+        chosen.push(pool.splice(idx, 1)[0]);
+      }
+      return chosen;
+    }
+
+    function advanceDailyQuest(qId, delta = 1) {
+      const today = getTodayDateStr();
+      if (!ProfileStore.dailyQuests || ProfileStore.dailyQuests.date !== today) {
+        ProfileStore.dailyQuests = { date: today, progress: {}, claimed: [] };
+      }
+      const active = getDailyQuests().find(q => q.id === qId);
+      if (!active) return;
+      const cur = ProfileStore.dailyQuests.progress[qId] || 0;
+      if (cur >= active.goal) return;
+      const next = Math.min(active.goal, cur + delta);
+      ProfileStore.dailyQuests.progress[qId] = next;
+      ProfileStore.save();
+      if (next >= active.goal && cur < active.goal) {
+        showToast(`📜 일일 의뢰 [${active.title}] 완료! 로비에서 보상을 받으세요.`, 'success');
+      }
+      renderDailyQuestBoard();
+    }
+
+    function claimDailyQuest(qId) {
+      const today = getTodayDateStr();
+      if (!ProfileStore.dailyQuests || ProfileStore.dailyQuests.date !== today) return;
+      const q = getDailyQuests().find(x => x.id === qId);
+      if (!q) return;
+      const cur = ProfileStore.dailyQuests.progress[qId] || 0;
+      if (cur < q.goal || ProfileStore.dailyQuests.claimed.includes(qId)) return;
+      ProfileStore.dailyQuests.claimed.push(qId);
+      ProfileStore.coins += q.reward;
+      ProfileStore.save();
+      updateHeaderAchCount();
+      if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
+      renderDailyQuestBoard();
+      showToast(`💰 왕실 의뢰 보상 +${q.reward} 코인 획득!`, 'success');
+      SoundFX.win();
+    }
+
+    function renderDailyQuestBoard() {
+      const grid = document.getElementById('dailyQuestGrid');
+      const dateEl = document.getElementById('dailyQuestDate');
+      if (!grid) return;
+      const today = getTodayDateStr();
+      if (dateEl) dateEl.textContent = today;
+      const dq = (ProfileStore.dailyQuests && ProfileStore.dailyQuests.date === today)
+        ? ProfileStore.dailyQuests
+        : { date: today, progress: {}, claimed: [] };
+      const quests = getDailyQuests();
+      grid.innerHTML = quests.map(q => {
+        const cur = Math.min(q.goal, dq.progress[q.id] || 0);
+        const done = cur >= q.goal;
+        const claimed = dq.claimed.includes(q.id);
+        return `
+          <div class="glass-sub flex flex-col justify-between rounded-xl p-3 text-xs ${claimed ? 'opacity-60' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-[#fff1d0]">${escapeHtml(q.title)}</span>
+                <span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-extrabold text-[#f0c05a]">+${q.reward}🪙</span>
+              </div>
+              <p class="mt-1 text-[11px] text-[#b8a996]">${escapeHtml(q.desc)}</p>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold ${done ? 'text-[#7dd898]' : 'text-[#a3927e]'}">${cur} / ${q.goal}</span>
+              ${claimed
+                ? '<span class="rounded bg-white/10 px-2 py-1 text-[10px] font-bold text-slate-400">✓ 수령 완료</span>'
+                : (done
+                  ? `<button type="button" data-claim-quest="${q.id}" class="rounded-lg bg-[#f0c05a] px-2.5 py-1 text-[11px] font-extrabold text-[#1a1106] hover:brightness-110">보상 받기</button>`
+                  : '<span class="text-[10px] text-[#8a7965]">진행 중</span>')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-claim-quest]').forEach(btn => {
+        btn.addEventListener('click', () => claimDailyQuest(btn.dataset.claimQuest));
+      });
+    }
+
     function getProfileKey(nick) {
       const clean = String(nick || '플레이어').trim() || '플레이어';
       return encodeURIComponent(clean).replace(/\./g, '%2E');
@@ -1099,6 +1238,7 @@
       ownedParts: new Set(defaultOwnedParts()),
       equipped: { nick: 'none', skin: 'parchment', title: 'none' },
       avatar: { ...DEFAULT_AVATAR },
+      dailyQuests: { date: '', progress: {}, claimed: [] },
       updatedAt: 0,
       _syncSeq: 0,
       _remoteTimer: null,
@@ -1110,6 +1250,7 @@
         this.ownedParts = new Set(defaultOwnedParts());
         this.equipped = { nick: 'none', skin: 'parchment', title: 'none' };
         this.avatar = { ...DEFAULT_AVATAR };
+        this.dailyQuests = { date: getTodayDateStr(), progress: {}, claimed: [] };
         this.updatedAt = 0;
       },
       applyData(d) {
@@ -1119,6 +1260,10 @@
         this.ownedParts = new Set([...defaultOwnedParts(), ...(d.ownedParts || [])]);
         this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
         this.avatar = { ...DEFAULT_AVATAR, ...(d.avatar || {}) };
+        const today = getTodayDateStr();
+        this.dailyQuests = (d.dailyQuests && d.dailyQuests.date === today)
+          ? { date: today, progress: { ...(d.dailyQuests.progress || {}) }, claimed: [...(d.dailyQuests.claimed || [])] }
+          : { date: today, progress: {}, claimed: [] };
         this.updatedAt = d.updatedAt || 0;
       },
       serialize() {
@@ -1130,6 +1275,7 @@
           ownedParts: Array.from(this.ownedParts),
           equipped: this.equipped,
           avatar: this.avatar,
+          dailyQuests: this.dailyQuests,
           updatedAt: this.updatedAt
         };
       },
@@ -1232,8 +1378,11 @@
     function updateHeaderAchCount() {
       const el = document.getElementById('hdrAchCount');
       if (el) el.textContent = String(ProfileStore.unlocked.size);
+      const tel = document.getElementById('hdrAchTotal');
+      if (tel) tel.textContent = String(ACHIEVEMENTS.length);
       const cel = document.getElementById('hdrCoins');
       if (cel) cel.textContent = String(ProfileStore.coins);
+      renderDailyQuestBoard();
     }
 
     const CARD_ART = {
@@ -1475,7 +1624,10 @@
       { id: 'a64', tier: 'gold',   name: '빈손 견제 (1회)', desc: '내 차례에 발동하면 현재 손패가 가장 적은 상대 1명의 다음 턴을 1회 강제 패스시킵니다.', active: true },
       { id: 'a65', tier: 'prism',  name: '왕관 강탈', desc: '직전 라운드 1위(위대한 달무티)가 카드를 낼 때, 내 최약 카드와 상대의 최강 카드를 즉시 맞바꿉니다(라운드 1회).' },
       { id: 'a66', tier: 'prism',  name: '대동단결', desc: '손패에 남은 서로 다른 숫자가 4종류 이하일 때, 내 선공 턴에 손패 전체를 1번에 전부 털어 탈출할 수 있습니다.' },
-      { id: 'a67', tier: 'prism',  name: '영구 컷 (1회)', desc: '내 차례에 테이블에 깔린 카드와 상관없이 발동하면 즉시 트릭을 끊고 내 선공으로 전환합니다.', active: true }
+      { id: 'a67', tier: 'prism',  name: '영구 컷 (1회)', desc: '내 차례에 테이블에 깔린 카드와 상관없이 발동하면 즉시 트릭을 끊고 내 선공으로 전환합니다.', active: true },
+      { id: 'a68', tier: 'silver', name: '주니모의 축복', desc: '12(농노) 카드를 낼 때마다 장당 +5 코인(라운드 최대 +30)을 즉시 수확합니다.' },
+      { id: 'a69', tier: 'gold',   name: '고대 과일',     desc: '이 증강을 고른 채 라운드를 완료하면 수확 보너스 +40 코인을 추가 획득합니다.' },
+      { id: 'a70', tier: 'prism',  name: '마을 회관 번들', desc: '고위(1~4)·중위(5~8)·하위(9~12) 계급을 모두 1회 이상 내면 최약 카드 1장을 즉시 소멸시킵니다.' }
     ];
 
     const CHAOS_LAWS = [
@@ -2191,6 +2343,11 @@
         p.everPassed = false;
         p.playedOnce = false;
         p.slamCount = 0;
+        p.peonPlayedCount = 0;
+        p.jesterUseCount = 0;
+        p.tiersPlayed = { high: false, mid: false, low: false };
+        p.a68Coins = 0;
+        p.a70Done = false;
         p.singlePlayCount = 0;
         p.a58Done = false;
         p.a59Buff = false;
@@ -2877,16 +3034,51 @@
       if (cards.length >= 3) {
         player.slamCount = (player.slamCount || 0) + 1;
         if (hasAug(player, 'a63')) player.a63Buff = true;
-        if (player.id === App.myId && player.slamCount >= 3) ProfileStore.unlock('ach_slam3');
+        if (player.id === App.myId) {
+          if (player.slamCount >= 3) ProfileStore.unlock('ach_slam3');
+          advanceDailyQuest('q_slam1', 1);
+        }
       }
       if (cards.length === 1) {
         player.singlePlayCount = (player.singlePlayCount || 0) + 1;
       }
+      const peonCnt = cards.filter(c => c.rank === 12).length;
+      if (peonCnt > 0) {
+        player.peonPlayedCount = (player.peonPlayedCount || 0) + peonCnt;
+        if (player.id === App.myId) {
+          advanceDailyQuest('q_peon_play', peonCnt);
+          if (hasAug(player, 'a68') && (player.a68Coins || 0) < 30) {
+            const gain = Math.min(30 - (player.a68Coins || 0), peonCnt * 5);
+            if (gain > 0) {
+              player.a68Coins = (player.a68Coins || 0) + gain;
+              ProfileStore.coins += gain;
+              ProfileStore.save();
+              updateHeaderAchCount();
+              showToast(`🌱 [주니모의 축복] +${gain} 코인 수확!`, 'success');
+            }
+          }
+        }
+      }
+      if (cards.some(c => c.rank === 13)) {
+        player.jesterUseCount = (player.jesterUseCount || 0) + 1;
+        if (player.id === App.myId) advanceDailyQuest('q_jester1', 1);
+      }
+      if (!player.tiersPlayed) player.tiersPlayed = { high: false, mid: false, low: false };
+      if (evalRes.rank >= 1 && evalRes.rank <= 4) player.tiersPlayed.high = true;
+      else if (evalRes.rank >= 5 && evalRes.rank <= 8) player.tiersPlayed.mid = true;
+      else if (evalRes.rank >= 9 && evalRes.rank <= 12) player.tiersPlayed.low = true;
 
       cardIds.forEach(id => {
         const i = player.hand.findIndex(c => c.id === id);
         if (i !== -1) player.hand.splice(i, 1);
       });
+
+      // a70 마을 회관 번들
+      if (hasAug(player, 'a70') && !player.a70Done && player.tiersPlayed && player.tiersPlayed.high && player.tiersPlayed.mid && player.tiersPlayed.low && player.hand.length > 0) {
+        player.a70Done = true;
+        const burned = popWeakestNonJester(player.hand);
+        if (burned) addLog(`🌾 [증강·마을 회관 번들] ${player.name}님이 번들 완성으로 최약 카드(${burned.rank}번) 1장을 소멸시켰습니다!`);
+      }
 
       // a58 잔반 처리반
       if (hasAug(player, 'a58') && !player.a58Done && player.hand.length > 0 && player.hand.length <= 3) {
@@ -4371,19 +4563,26 @@
             else if (myPlayer.outOrder === 2) earnedCoins = 15;
             if (myPlayer.outOrder === g.players.length - 1) earnedCoins += 5;
             earnedCoins += (myPlayer.slamCount || 0) * 5;
+            if (hasAug(myPlayer, 'a69')) earnedCoins += 40;
             if (g.specialWin && g.specialWin.playerId === App.myId) earnedCoins += 40;
           }
           ProfileStore.coins += earnedCoins;
           App.lastEarnedCoins = earnedCoins;
           ProfileStore.save();
           updateHeaderAchCount();
+          advanceDailyQuest('q_play2', 1);
+          if (myPlayer && myPlayer.outOrder >= 0 && myPlayer.outOrder < 3) advanceDailyQuest('q_top3', 1);
+          if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
           if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
           if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
           if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
           if (myPlayer) {
+            if ((myPlayer.peonPlayedCount || 0) >= 6) ProfileStore.unlock('ach_harvest');
+            if ((myPlayer.jesterUseCount || 0) >= 2) ProfileStore.unlock('ach_poker_face');
             if (myPlayer.outOrder === 0) {
               ProfileStore.unlock('ach_first_win');
               if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
+              if ((myPlayer.slamCount || 0) === 0) ProfileStore.unlock('ach_pacifist');
               if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
               if (myPlayer.wasPeonLastRound) ProfileStore.unlock('ach_underdog');
               if (myPlayer.wasDalmutiLastRound) ProfileStore.unlock('ach_streak2');
@@ -4448,7 +4647,7 @@
       const ribbonCls = useSkin ? skin.ribbon : info.ribbon;
       const art = CARD_ART[card.rank] || '';
       const el = document.createElement('div');
-      el.className = `card-tile relative flex h-32 w-[78px] shrink-0 flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${bgCls} ${borderCls} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
+      el.className = `card-tile relative flex h-32 w-[78px] shrink-0 flex-col items-center justify-between overflow-hidden border-2 bg-gradient-to-b p-1.5 sm:h-40 sm:w-24 sm:p-2 ${bgCls} ${borderCls} ${card.rank === 13 ? 'jester-holo' : ''} ${selected ? 'card-selected' : ''} ${disabled ? 'card-disabled' : 'cursor-pointer'}`;
       const numLabel = card.rank === 13 ? 'J' : card.rank;
       el.innerHTML = `
         <div class="pointer-events-none absolute inset-1 border ${innerCls}"></div>
@@ -4497,7 +4696,8 @@
       App.myNickname = nextNick;
       try { localStorage.setItem('dalmuti_nick', App.myNickname); } catch (_) {}
       if (changed || forceRemote) {
-        return ProfileStore.syncWithRemote(App.myNickname);
+        return renderDailyQuestBoard();
+      ProfileStore.syncWithRemote(App.myNickname);
       }
       return ProfileStore._readyPromise;
     }
@@ -4939,6 +5139,7 @@
         const now = Date.now();
         if (now - lastFlexAt < 3000) return showToast('비틱은 3초마다 할 수 있습니다.', 'info');
         lastFlexAt = now;
+        advanceDailyQuest('q_flex1', 1);
 
         let chosen = [];
         if (App.selectedCardIds.size > 0) {
