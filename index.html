@@ -374,7 +374,7 @@
               <span class="medieval-serif hidden text-[11px] font-bold tracking-[0.2em] text-[#b8925a] sm:inline">ANNO REGNI · THE GREAT DALMUTI</span>
             </div>
             <h2 class="text-2xl font-extrabold tracking-tight text-[#fff1d0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] sm:text-3xl">
-              오늘은 <br class="sm:hidden" /> <span class="text-[#f0c05a]">황수현</span> 님의 생일입니다.
+              초대 코드 공유하고,<br class="sm:hidden" /> <span class="text-[#f0c05a]">계급 역전</span> 한 판!
             </h2>
             <p class="text-sm leading-relaxed text-[#d9cbb8]">
               위대한 달무티부터 농노까지, 80장의 카드와 세금·혁명 규칙을 그대로 구현했습니다.
@@ -3386,8 +3386,10 @@
         g.trick = null;
         g.trickHistory = [];
         g.players.forEach(pl => { pl.passed = false; pl.passedCurrentBeat = false; });
+        g.lastPlayedIndex = pIdx;
         player.augUsed = true;
         addLog(`⚡ [증강·영구 컷] ${player.name}님이 테이블을 즉시 끊고 선공을 잡았습니다!`);
+        SoundFX.rev();
         syncAndRender();
       } else if (action === 'a43' && hasAug(player, 'a43') && g.trick) {
         // a53 연쇄 증식
@@ -3419,7 +3421,7 @@
         g.players.forEach(p => { p.passed = false; p.passedCurrentBeat = false; });
         g.lastPlayedIndex = pIdx;
         player.augUsed = true;
-        addLog(`[증강·강제 컷] ${player.name}님이 트릭을 강제 종료하고 새 선을 잡았습니다!`);
+        addLog(`⚡ [증강·강제 컷] ${player.name}님이 트릭을 강제 종료하고 새 선을 잡았습니다!`);
         SoundFX.rev();
         syncAndRender();
       }
