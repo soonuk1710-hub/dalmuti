@@ -148,15 +148,6 @@
       color: transparent;
       animation: nickShimmer 2.4s linear infinite;
     }
-    .nick-juwon { background-image: linear-gradient(90deg, #f3d08a, #f2a7bc, #c4b5f5, #f3d08a); filter: drop-shadow(0 0 7px rgba(242, 167, 188, 0.55)); }
-    .nick-banana { background-image: linear-gradient(90deg, #f6e07a, #7da8e8, #f6e07a); filter: drop-shadow(0 0 7px rgba(246, 224, 122, 0.5)); }
-    .nick-octopus { background-image: linear-gradient(90deg, #c79bf2, #ea8fb5, #9a86e8, #c79bf2); filter: drop-shadow(0 0 7px rgba(199, 155, 242, 0.55)); }
-    .nick-tongue { background-image: linear-gradient(90deg, #8ee3c5, #8ec5f2, #f0b6d0, #8ee3c5); filter: drop-shadow(0 0 7px rgba(142, 227, 197, 0.5)); }
-    .nick-hwang { background-image: linear-gradient(90deg, #f0a868, #e67c73, #f3d08a, #f0a868); filter: drop-shadow(0 0 7px rgba(240, 168, 104, 0.55)); }
-    .nick-jogyo { background-image: linear-gradient(90deg, #8ed1e6, #b8d9a3, #d6e4f0, #8ed1e6); filter: drop-shadow(0 0 7px rgba(142, 209, 230, 0.5)); }
-    .nick-red { background-image: linear-gradient(90deg, #f27988, #f7b2a6, #f27988); filter: drop-shadow(0 0 7px rgba(242, 121, 136, 0.6)); }
-    .nick-anbak { background-image: linear-gradient(90deg, #a5d8ff, #d0bfff, #99e9f2, #a5d8ff); filter: drop-shadow(0 0 7px rgba(165, 216, 255, 0.6)); }
-    .nick-gongju { background-image: linear-gradient(90deg, #ffc9de, #fff0b3, #f3b8e8, #ffc9de); filter: drop-shadow(0 0 8px rgba(255, 201, 222, 0.65)); }
     .nick-gold_crown { background-image: linear-gradient(90deg, #ffe082, #f0c05a, #fff3b0, #ffe082); filter: drop-shadow(0 0 7px rgba(240, 192, 90, 0.65)); }
     .nick-fire_rev   { background-image: linear-gradient(90deg, #ff9f43, #ff6b6b, #feca57, #ff9f43); filter: drop-shadow(0 0 7px rgba(255, 107, 107, 0.65)); }
     .nick-jester_rgb { background-image: linear-gradient(90deg, #ff7979, #badc58, #7ed6df, #e056fd, #ff7979); filter: drop-shadow(0 0 7px rgba(224, 86, 253, 0.55)); }
@@ -218,6 +209,16 @@
     .flex-bubble { animation: flexPop 5s ease-out forwards; }
     @keyframes avatarJump { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-6px) scale(1.12); } }
     .avatar-jump { animation: avatarJump 0.45s ease-out; }
+    @keyframes decreeEntrance {
+      0% { transform: translate(-50%, -18px) scale(0.88); opacity: 0; }
+      14% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
+      86% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -10px) scale(0.96); opacity: 0; }
+    }
+    .royal-decree-banner {
+      animation: decreeEntrance 5.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+      box-shadow: 0 0 32px rgba(240, 192, 90, 0.45), inset 0 1px 0 rgba(255, 244, 204, 0.45), 0 10px 26px rgba(0, 0, 0, 0.85);
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -348,6 +349,9 @@
     <div id="popTitle" class="mt-1.5 text-xs font-extrabold text-white"></div>
     <p id="popDesc" class="mt-1 text-[11px] leading-relaxed text-slate-300"></p>
   </div>
+
+  <!-- Royal Decree Overlay Banner (Great Dalmuti Chat) -->
+  <div id="royalDecreeLayer" class="pointer-events-none fixed left-1/2 top-20 z-[65] w-[92vw] max-w-xl -translate-x-1/2"></div>
 
   <!-- Toast Container -->
   <div id="toastContainer" class="pointer-events-none fixed right-4 top-16 z-50 flex flex-col gap-2"></div>
@@ -694,11 +698,14 @@
 
       <!-- Dalmuti Royal Chat & Action Log -->
       <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center gap-2">
-          <span class="shrink-0 rounded border border-[#d9a043]/50 bg-[#5c3a1a]/45 px-2 py-1 text-[10px] font-extrabold text-[#ffe299]">👑 달무티 채팅</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="badgeChatMode" class="shrink-0 rounded border border-[#d9a043]/50 bg-[#5c3a1a]/45 px-2 py-1 text-[10px] font-extrabold text-[#ffe299]">👑 달무티 채팅</span>
           <input id="inputDalmutiChat" type="text" maxlength="60" placeholder="🔒 위대한 달무티(1위)만 채팅을 칠 수 있습니다..." disabled class="min-w-0 flex-1 rounded-lg border border-[#7d5f34]/50 bg-[#0f0b08]/75 px-3 py-1.5 text-xs text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none disabled:cursor-not-allowed disabled:opacity-55" />
           <button id="btnSendDalmutiChat" type="button" disabled class="shrink-0 rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/85 px-3 py-1.5 text-xs font-extrabold text-[#12141c] transition hover:bg-[#d6b278] disabled:cursor-not-allowed disabled:opacity-40">
             전송
+          </button>
+          <button id="btnToggleAllChat" type="button" class="hidden shrink-0 rounded-lg border border-[#7d5f34]/60 bg-[#261a10] px-2.5 py-1.5 text-[11px] font-bold text-[#ffe299] transition hover:border-[#f0c05a] hover:bg-[#3a2716]" title="다른 플레이어들의 채팅 허용 여부를 전환합니다">
+            🔒 전원 채팅 잠금
           </button>
         </div>
         <div class="flex items-center justify-between border-t border-white/10 pt-2 text-xs font-semibold text-slate-400">
@@ -998,7 +1005,10 @@
         sunset:  { name: '노을 성벽',   price: 160, svg: '<rect width="32" height="32" fill="#4a1e2e"/><rect y="16" width="32" height="16" fill="#7c2d3b"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#fb923c" stroke-width="2"/>' },
         royal:   { name: '황금빛',      price: 180, svg: '<rect width="32" height="32" fill="#382910"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#f0c05a" stroke-width="2"/><rect x="5" y="5" width="2" height="2" fill="#fff3b0"/><rect x="25" y="7" width="2" height="2" fill="#fff3b0"/>' },
         chaos:   { name: '혼돈 소용돌이', price: 220, svg: '<rect width="32" height="32" fill="#291236"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#c75da8" stroke-width="2"/><rect x="4" y="24" width="2" height="2" fill="#7ee8fa"/><rect x="26" y="4" width="2" height="2" fill="#ff85c0"/>' },
-        neon:    { name: '네온 사이버',  price: 260, svg: '<rect width="32" height="32" fill="#0d111f"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#22d3ee" stroke-width="2"/><rect x="4" y="4" width="2" height="2" fill="#f43f5e"/><rect x="26" y="26" width="2" height="2" fill="#22d3ee"/>' }
+        neon:    { name: '네온 사이버',  price: 260, svg: '<rect width="32" height="32" fill="#0d111f"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#22d3ee" stroke-width="2"/><rect x="4" y="4" width="2" height="2" fill="#f43f5e"/><rect x="26" y="26" width="2" height="2" fill="#22d3ee"/>' },
+        henesys: { name: '헤네시스 들판', price: 120, svg: '<rect width="32" height="32" fill="#38bdf8"/><rect y="22" width="32" height="10" fill="#4ade80"/><rect y="22" width="32" height="2" fill="#22c55e"/><rect x="4" y="5" width="6" height="3" fill="#ffffff"/><rect x="22" y="8" width="5" height="2" fill="#ffffff"/>' },
+        ellinia: { name: '엘리니아 숲',   price: 160, svg: '<rect width="32" height="32" fill="#132a2e"/><rect x="2" y="2" width="4" height="28" fill="#1e4d3b"/><rect x="26" y="2" width="4" height="28" fill="#1e4d3b"/><rect x="6" y="7" width="2" height="2" fill="#a7f3d0"/><rect x="23" y="14" width="2" height="2" fill="#fde047"/>' },
+        zakum:   { name: '자쿰의 제단',   price: 240, svg: '<rect width="32" height="32" fill="#240b0b"/><rect y="24" width="32" height="8" fill="#7f1d1d"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#ea580c" stroke-width="2"/><rect x="5" y="6" width="2" height="2" fill="#fb923c"/><rect x="25" y="10" width="2" height="2" fill="#facc15"/>' }
       },
       skin: {
         light:       { name: '밝은 톤',   price: 0,   fill: '#f5cfa8', shade: '#deb085' },
@@ -1017,7 +1027,10 @@
         sparkle: { name: '초롱초롱',   price: 90,  svg: '<rect x="12" y="13" width="2" height="3" fill="#1e293b"/><rect x="18" y="13" width="2" height="3" fill="#1e293b"/><rect x="12" y="13" width="1" height="1" fill="#ffffff"/><rect x="18" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#be4b62"/>' },
         cyclops: { name: '외눈 고글',  price: 130, svg: '<rect x="10" y="13" width="12" height="2" fill="#334155"/><rect x="14" y="12" width="4" height="4" fill="#38bdf8"/><rect x="15" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
         shades:  { name: '선글라스',   price: 150, svg: '<rect x="10" y="12" width="5" height="4" fill="#111118"/><rect x="17" y="12" width="5" height="4" fill="#111118"/><rect x="15" y="13" width="2" height="1" fill="#f0c05a"/><rect x="11" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#8f533a"/>' },
-        laser:   { name: '레이저 눈빛', price: 260, svg: '<rect x="12" y="13" width="2" height="2" fill="#ef4444"/><rect x="18" y="13" width="2" height="2" fill="#ef4444"/><rect x="10" y="14" width="2" height="1" fill="#fca5a5"/><rect x="20" y="14" width="2" height="1" fill="#fca5a5"/><rect x="14" y="18" width="4" height="1" fill="#7f1d1d"/>' }
+        laser:      { name: '레이저 눈빛', price: 260, svg: '<rect x="12" y="13" width="2" height="2" fill="#ef4444"/><rect x="18" y="13" width="2" height="2" fill="#ef4444"/><rect x="10" y="14" width="2" height="1" fill="#fca5a5"/><rect x="20" y="14" width="2" height="1" fill="#fca5a5"/><rect x="14" y="18" width="4" height="1" fill="#7f1d1d"/>' },
+        maple_hero: { name: '메이플 용사', price: 110, svg: '<rect x="11" y="12" width="3" height="4" fill="#1e293b"/><rect x="18" y="12" width="3" height="4" fill="#1e293b"/><rect x="12" y="13" width="1" height="1" fill="#ffffff"/><rect x="19" y="13" width="1" height="1" fill="#ffffff"/><rect x="14" y="18" width="4" height="1" fill="#9a3412"/>' },
+        sleepy:     { name: '졸린 눈',     price: 90,  svg: '<rect x="11" y="14" width="3" height="1" fill="#1f1a24"/><rect x="18" y="14" width="3" height="1" fill="#1f1a24"/><rect x="15" y="18" width="2" height="2" fill="#703522"/>' },
+        star_eyes:  { name: '별빛 눈동자', price: 170, svg: '<rect x="12" y="13" width="2" height="3" fill="#4338ca"/><rect x="18" y="13" width="2" height="3" fill="#4338ca"/><rect x="12" y="13" width="1" height="1" fill="#fde047"/><rect x="18" y="13" width="1" height="1" fill="#fde047"/><rect x="14" y="18" width="4" height="1" fill="#be4b62"/>' }
       },
       outfit: {
         peon:        { name: '농노 조끼',   price: 0,   svg: '<rect x="9" y="21" width="14" height="10" fill="#6e5a46"/><rect x="13" y="21" width="6" height="10" fill="#8c755d"/><rect x="11" y="23" width="2" height="6" fill="#4f3e2e"/><rect x="19" y="23" width="2" height="6" fill="#4f3e2e"/>' },
@@ -1028,7 +1041,10 @@
         robe:        { name: '마법사 로브', price: 190, svg: '<rect x="8" y="21" width="16" height="10" fill="#4338ca"/><rect x="13" y="21" width="6" height="10" fill="#312e81"/><rect x="15" y="23" width="2" height="4" fill="#fde047"/>' },
         tuxedo:      { name: '귀족 턱시도', price: 210, svg: '<rect x="8" y="21" width="16" height="10" fill="#18181b"/><rect x="13" y="21" width="6" height="9" fill="#f8fafc"/><rect x="14" y="22" width="4" height="2" fill="#dc2626"/>' },
         royal:       { name: '달무티 망토', price: 250, svg: '<rect x="7" y="21" width="18" height="10" fill="#8f1d24"/><rect x="12" y="21" width="8" height="10" fill="#f5ead4"/><rect x="10" y="21" width="12" height="2" fill="#f0c05a"/>' },
-        dragon_mail: { name: '용린 갑옷',   price: 320, svg: '<rect x="7" y="21" width="18" height="10" fill="#14532d"/><rect x="10" y="22" width="12" height="8" fill="#166534"/><rect x="14" y="21" width="4" height="10" fill="#f0c05a"/>' }
+        dragon_mail:    { name: '용린 갑옷',     price: 320, svg: '<rect x="7" y="21" width="18" height="10" fill="#14532d"/><rect x="10" y="22" width="12" height="8" fill="#166534"/><rect x="14" y="21" width="4" height="10" fill="#f0c05a"/>' },
+        beginner_tee:   { name: '초보자 티셔츠', price: 60,  svg: '<rect x="8" y="21" width="16" height="7" fill="#f8fafc"/><rect x="9" y="27" width="14" height="4" fill="#2563eb"/><rect x="11" y="21" width="2" height="6" fill="#2563eb"/><rect x="19" y="21" width="2" height="6" fill="#2563eb"/>' },
+        henesys_hoodie: { name: '주황버섯 후드', price: 190, svg: '<rect x="8" y="21" width="16" height="10" fill="#ea580c"/><rect x="12" y="22" width="8" height="8" fill="#fef3c7"/><rect x="10" y="23" width="2" height="2" fill="#ffffff"/><rect x="20" y="23" width="2" height="2" fill="#ffffff"/>' },
+        zakum_armor:    { name: '자쿰의 갑주',   price: 280, svg: '<rect x="7" y="21" width="18" height="10" fill="#451a03"/><rect x="10" y="22" width="12" height="8" fill="#78350f"/><rect x="14" y="22" width="4" height="4" fill="#ef4444"/><rect x="8" y="21" width="16" height="2" fill="#f59e0b"/>' }
       },
       hat: {
         hair_brown:  { name: '기본 헤어',   price: 0,   svg: '<rect x="9" y="7" width="14" height="4" fill="#5c3a21"/><rect x="8" y="9" width="2" height="6" fill="#5c3a21"/><rect x="22" y="9" width="2" height="6" fill="#5c3a21"/>' },
@@ -1042,7 +1058,11 @@
         halo:        { name: '천사 링',     price: 240, svg: '<rect x="10" y="3" width="12" height="2" fill="#fde047"/><rect x="12" y="2" width="8" height="1" fill="#fef08a"/><rect x="9" y="7" width="14" height="3" fill="#5c3a21"/>' },
         horns:       { name: '마왕의 뿔',   price: 280, svg: '<rect x="8" y="4" width="3" height="5" fill="#991b1b"/><rect x="21" y="4" width="3" height="5" fill="#991b1b"/><rect x="7" y="2" width="2" height="3" fill="#ef4444"/><rect x="23" y="2" width="2" height="3" fill="#ef4444"/><rect x="9" y="8" width="14" height="2" fill="#1e293b"/>' },
         crown:       { name: '황금 왕관',   price: 300, svg: '<rect x="9" y="6" width="14" height="4" fill="#f0c05a"/><rect x="9" y="4" width="3" height="2" fill="#ffe58f"/><rect x="14" y="3" width="4" height="3" fill="#ffe58f"/><rect x="20" y="4" width="3" height="2" fill="#ffe58f"/><rect x="15" y="7" width="2" height="2" fill="#ef4444"/>' },
-        straw_hat:   { name: '밀짚모자',    price: 110, svg: '<rect x="6" y="8" width="20" height="2" fill="#eab308"/><rect x="10" y="5" width="12" height="3" fill="#facc15"/><rect x="10" y="7" width="12" height="1" fill="#dc2626"/>' }
+        straw_hat:       { name: '밀짚모자',      price: 110, svg: '<rect x="6" y="8" width="20" height="2" fill="#eab308"/><rect x="10" y="5" width="12" height="3" fill="#facc15"/><rect x="10" y="7" width="12" height="1" fill="#dc2626"/>' },
+        slime_hat:       { name: '슬라임 모자',   price: 140, svg: '<rect x="8" y="6" width="16" height="4" fill="#4ade80"/><rect x="10" y="4" width="12" height="2" fill="#86efac"/><rect x="15" y="2" width="2" height="2" fill="#4ade80"/><rect x="12" y="7" width="1" height="1" fill="#14532d"/><rect x="19" y="7" width="1" height="1" fill="#14532d"/>' },
+        orange_mushroom: { name: '주황버섯 모자', price: 180, svg: '<rect x="7" y="7" width="18" height="3" fill="#ea580c"/><rect x="9" y="4" width="14" height="3" fill="#f97316"/><rect x="11" y="5" width="2" height="2" fill="#ffffff"/><rect x="18" y="6" width="2" height="2" fill="#ffffff"/><rect x="14" y="4" width="2" height="1" fill="#ffffff"/>' },
+        pink_bean_hat:   { name: '핑크빈 후드',   price: 260, svg: '<rect x="8" y="6" width="16" height="4" fill="#f472b6"/><rect x="10" y="3" width="3" height="3" fill="#ec4899"/><rect x="19" y="3" width="3" height="3" fill="#ec4899"/><rect x="14" y="7" width="4" height="1" fill="#fef08a"/>' },
+        zakum_helm:      { name: '자쿰의 투구',   price: 320, svg: '<rect x="8" y="5" width="16" height="5" fill="#44403c"/><rect x="6" y="3" width="3" height="4" fill="#f59e0b"/><rect x="23" y="3" width="3" height="4" fill="#f59e0b"/><rect x="12" y="6" width="2" height="2" fill="#ef4444"/><rect x="18" y="6" width="2" height="2" fill="#ef4444"/>' }
       },
       prop: {
         none:     { name: '없음',       price: 0,   svg: '' },
@@ -1055,7 +1075,11 @@
         scepter:  { name: '황금 홀',    price: 240, svg: '<rect x="26" y="16" width="2" height="12" fill="#d9a043"/><rect x="25" y="13" width="4" height="4" fill="#fde047"/><rect x="26" y="14" width="2" height="2" fill="#38bdf8"/>' },
         trophy:       { name: '우승 트로피', price: 300, svg: '<rect x="24" y="17" width="6" height="5" fill="#f0c05a"/><rect x="26" y="22" width="2" height="4" fill="#d9a043"/><rect x="24" y="26" width="6" height="2" fill="#78350f"/>' },
         watering_can: { name: '물뿌리개',    price: 130, svg: '<rect x="24" y="21" width="5" height="5" fill="#3b82f6"/><rect x="23" y="20" width="2" height="2" fill="#93c5fd"/><rect x="29" y="22" width="2" height="3" fill="#1d4ed8"/>' },
-        red_soul:     { name: '붉은 영혼',   price: 200, svg: '<rect x="24" y="19" width="2" height="2" fill="#ef4444"/><rect x="27" y="19" width="2" height="2" fill="#ef4444"/><rect x="24" y="21" width="5" height="2" fill="#ef4444"/><rect x="25" y="23" width="3" height="1" fill="#ef4444"/><rect x="26" y="24" width="1" height="1" fill="#ef4444"/>' }
+        red_soul:     { name: '붉은 영혼',   price: 200, svg: '<rect x="24" y="19" width="2" height="2" fill="#ef4444"/><rect x="27" y="19" width="2" height="2" fill="#ef4444"/><rect x="24" y="21" width="5" height="2" fill="#ef4444"/><rect x="25" y="23" width="3" height="1" fill="#ef4444"/><rect x="26" y="24" width="1" height="1" fill="#ef4444"/>' },
+        maple_leaf:   { name: '단풍잎',      price: 90,  svg: '<rect x="26" y="18" width="2" height="2" fill="#ef4444"/><rect x="24" y="20" width="6" height="3" fill="#dc2626"/><rect x="25" y="23" width="4" height="1" fill="#b91c1c"/><rect x="26" y="24" width="2" height="3" fill="#78350f"/>' },
+        pan_lid:      { name: '냄비뚜껑',    price: 160, svg: '<rect x="23" y="19" width="7" height="7" fill="#94a3b8"/><rect x="24" y="20" width="5" height="5" fill="#cbd5e1"/><rect x="26" y="22" width="1" height="1" fill="#334155"/>' },
+        ilbi:         { name: '일비 표창',   price: 220, svg: '<rect x="26" y="18" width="2" height="6" fill="#38bdf8"/><rect x="24" y="20" width="6" height="2" fill="#38bdf8"/><rect x="26" y="20" width="2" height="2" fill="#0f172a"/>' },
+        maple_sword:  { name: '단풍 대검',   price: 240, svg: '<rect x="26" y="11" width="2" height="12" fill="#f97316"/><rect x="27" y="12" width="1" height="10" fill="#fed7aa"/><rect x="24" y="23" width="6" height="2" fill="#facc15"/><rect x="26" y="25" width="2" height="3" fill="#78350f"/>' }
       },
       pet: {
         none:    { name: '없음',       price: 0,   svg: '' },
@@ -1065,7 +1089,11 @@
         bat:     { name: '흡혈 박쥐',  price: 220, svg: '<rect x="3" y="12" width="4" height="3" fill="#4c1d95"/><rect x="1" y="12" width="2" height="2" fill="#6d28d9"/><rect x="7" y="12" width="2" height="2" fill="#6d28d9"/><rect x="4" y="13" width="1" height="1" fill="#ef4444"/><rect x="6" y="13" width="1" height="1" fill="#ef4444"/>' },
         dragon:       { name: '황금 드래곤', price: 350, svg: '<rect x="2" y="13" width="5" height="5" fill="#f59e0b"/><rect x="1" y="14" width="2" height="3" fill="#fbbf24"/><rect x="4" y="14" width="1" height="1" fill="#7f1d1d"/><rect x="3" y="11" width="1" height="2" fill="#fef08a"/><rect x="5" y="11" width="1" height="2" fill="#fef08a"/>' },
         junimo:       { name: '초록 주니모', price: 210, svg: '<rect x="2" y="21" width="5" height="5" fill="#4ade80"/><rect x="4" y="19" width="1" height="2" fill="#166534"/><rect x="3" y="23" width="1" height="1" fill="#14532d"/><rect x="5" y="23" width="1" height="1" fill="#14532d"/>' },
-        blue_chicken: { name: '파란 닭',     price: 240, svg: '<rect x="2" y="22" width="5" height="4" fill="#38bdf8"/><rect x="3" y="20" width="2" height="2" fill="#ef4444"/><rect x="1" y="23" width="1" height="1" fill="#facc15"/><rect x="3" y="23" width="1" height="1" fill="#0f172a"/>' }
+        blue_chicken:        { name: '파란 닭',     price: 240, svg: '<rect x="2" y="22" width="5" height="4" fill="#38bdf8"/><rect x="3" y="20" width="2" height="2" fill="#ef4444"/><rect x="1" y="23" width="1" height="1" fill="#facc15"/><rect x="3" y="23" width="1" height="1" fill="#0f172a"/>' },
+        slime_pet:           { name: '초록 슬라임', price: 190, svg: '<rect x="2" y="22" width="5" height="4" fill="#4ade80"/><rect x="4" y="20" width="1" height="2" fill="#22c55e"/><rect x="3" y="24" width="1" height="1" fill="#14532d"/><rect x="5" y="24" width="1" height="1" fill="#14532d"/>' },
+        orange_mushroom_pet: { name: '주황버섯',    price: 230, svg: '<rect x="1" y="21" width="7" height="3" fill="#f97316"/><rect x="2" y="24" width="5" height="3" fill="#fef3c7"/><rect x="2" y="21" width="2" height="1" fill="#ffffff"/><rect x="3" y="25" width="1" height="1" fill="#1e293b"/><rect x="5" y="25" width="1" height="1" fill="#1e293b"/>' },
+        pink_bean_pet:       { name: '핑크빈',      price: 300, svg: '<rect x="2" y="21" width="5" height="5" fill="#f472b6"/><rect x="2" y="19" width="1" height="2" fill="#ec4899"/><rect x="6" y="19" width="1" height="2" fill="#ec4899"/><rect x="3" y="23" width="1" height="1" fill="#831843"/><rect x="5" y="23" width="1" height="1" fill="#831843"/>' },
+        balrog_pet:          { name: '주니어 발록', price: 340, svg: '<rect x="2" y="12" width="5" height="5" fill="#4c1d95"/><rect x="1" y="10" width="2" height="2" fill="#facc15"/><rect x="6" y="10" width="2" height="2" fill="#facc15"/><rect x="3" y="14" width="1" height="1" fill="#ef4444"/><rect x="5" y="14" width="1" height="1" fill="#ef4444"/>' }
       }
     };
 
@@ -2189,7 +2217,7 @@
           }
           if (room.lastChat && room.lastChat.id && !App.seenActionIds.has(room.lastChat.id)) {
             App.seenActionIds.add(room.lastChat.id);
-            showDalmutiChat(room.lastChat.playerId, room.lastChat.playerName, room.lastChat.text || '');
+            showDalmutiChat(room.lastChat.playerId, room.lastChat.playerName, room.lastChat.text || '', room.lastChat.isDalmuti);
           }
         } catch (_) {}
       }, 850);
@@ -2271,6 +2299,7 @@
         tempReverseTrick: false,
         turnDir: 1,
         reverseRankOrder: false,
+        chatAllowedForAll: false,
         players: playerDefs.map((p, idx) => ({
           id: p.id,
           name: p.name,
@@ -3777,6 +3806,7 @@
         chaosLaw: g.chaosLaw,
         turnDir: g.turnDir,
         reverseRankOrder: g.reverseRankOrder,
+        chatAllowedForAll: !!g.chatAllowedForAll,
         specialWin: g.specialWin,
         players: g.players.map(p => ({
           id: p.id,
@@ -3835,25 +3865,59 @@
       }
     }
 
-    function showDalmutiChat(playerId, playerName, text) {
+    function showRoyalDecreeBanner(playerName, text) {
+      const layer = document.getElementById('royalDecreeLayer');
+      if (!layer) return;
+      layer.innerHTML = `
+        <div class="royal-decree-banner relative left-1/2 rounded-xl border-2 border-[#f0c05a] bg-gradient-to-b from-[#3b2512]/95 via-[#24160b]/95 to-[#160d06]/95 px-5 py-3.5 text-center backdrop-blur-md">
+          <div class="medieval-serif text-[10px] font-extrabold tracking-[0.25em] text-[#d9a043]">ROYAL DECREE · 위대한 달무티의 어명</div>
+          <div class="mt-1 flex items-center justify-center gap-2 text-xs font-bold text-[#ffe599]">
+            <span>👑</span>
+            <span>${escapeHtml(playerName)}</span>
+            <span>👑</span>
+          </div>
+          <div class="mt-1.5 text-base font-black tracking-tight text-[#fff7db] drop-shadow-[0_2px_6px_rgba(240,192,90,0.45)] sm:text-lg">
+            “${escapeHtml(text)}”
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        if (layer) layer.innerHTML = '';
+      }, 5400);
+    }
+
+    function showDalmutiChat(playerId, playerName, text, isDalmutiSpeaker = null) {
       const clean = String(text || '').trim().slice(0, 60);
       if (!clean) return;
+      const g = App.game;
+      const speaker = g && g.players ? g.players.find(p => p.id === playerId) : null;
+      const isKing = isDalmutiSpeaker !== null ? !!isDalmutiSpeaker : !!(speaker && speaker.roleIndex === 0);
+
       const box = document.getElementById(`player-box-${playerId}`);
       if (box) {
         const old = box.querySelector('.flex-bubble');
         if (old) old.remove();
         const b = document.createElement('div');
-        b.className = 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 max-w-[220px] -translate-x-1/2 truncate rounded-lg border border-[#f0c05a] bg-[#261a10]/95 px-2.5 py-1 text-[11px] font-extrabold text-[#ffe58f] shadow-xl';
-        b.textContent = `👑 "${clean}"`;
+        b.className = isKing
+          ? 'flex-bubble pointer-events-none absolute -top-9 left-1/2 z-40 max-w-[230px] -translate-x-1/2 truncate rounded-lg border-2 border-[#f0c05a] bg-[#2e1c0e]/95 px-3 py-1 text-xs font-black text-[#fff0b3] shadow-2xl'
+          : 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 max-w-[200px] -translate-x-1/2 truncate rounded-lg border border-slate-500/70 bg-[#181c26]/95 px-2.5 py-1 text-[11px] font-bold text-slate-100 shadow-xl';
+        b.textContent = isKing ? `👑 "${clean}"` : `💬 "${clean}"`;
         box.appendChild(b);
         const av = box.querySelector('.player-avatar-wrap');
         if (av) { av.classList.remove('avatar-jump'); void av.offsetWidth; av.classList.add('avatar-jump'); }
         setTimeout(() => b.remove(), 5000);
       }
-      SoundFX.turn();
-      showToast(`👑 [위대한 달무티] ${playerName}: "${clean}"`, 'info');
+
+      if (isKing) {
+        showRoyalDecreeBanner(playerName, clean);
+        SoundFX.win();
+      } else {
+        SoundFX.card();
+        showToast(`💬 ${playerName}: "${clean}"`, 'info');
+      }
+
       if (App.game && App.mode !== 'guest') {
-        addLog(`👑 [어명] ${playerName}: "${clean}"`);
+        addLog(isKing ? `👑 [어명] ${playerName}: "${clean}"` : `💬 [채팅] ${playerName}: "${clean}"`);
         syncAndRender();
       }
     }
@@ -3862,24 +3926,43 @@
       const g = App.game;
       if (!g) return;
       const me = g.players.find(p => p.id === App.myId);
-      if (!me || me.roleIndex !== 0) {
-        showToast('위대한 달무티(1위)만 채팅을 칠 수 있습니다.', 'warn');
+      const canChat = !!(me && (me.roleIndex === 0 || g.chatAllowedForAll));
+      if (!canChat) {
+        showToast('위대한 달무티(1위)가 허락해야 채팅을 칠 수 있습니다.', 'warn');
         return;
       }
       const clean = String(text || '').trim().slice(0, 60);
       if (!clean) return;
+      const isKing = me.roleIndex === 0;
       if (App.mode === 'guest') {
         sendToHost({ type: 'CHAT', text: clean });
       } else {
-        showDalmutiChat(me.id, me.name, clean);
+        showDalmutiChat(me.id, me.name, clean, isKing);
         if (App.mode === 'host' && App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastChat`, 'PUT', {
             id: `ch_${Date.now()}_${Math.random()}`,
             playerId: me.id,
             playerName: me.name,
-            text: clean
+            text: clean,
+            isDalmuti: isKing
           }).catch(() => {});
         }
+      }
+    }
+
+    function toggleAllChatPermission() {
+      const g = App.game;
+      if (!g) return;
+      const me = g.players.find(p => p.id === App.myId);
+      if (!me || me.roleIndex !== 0) return;
+      const next = !g.chatAllowedForAll;
+      if (App.mode === 'guest') {
+        sendToHost({ type: 'SET_ALL_CHAT', allowed: next });
+      } else {
+        g.chatAllowedForAll = next;
+        addLog(next ? '🔓 [어명] 위대한 달무티가 모두의 채팅을 허락했습니다!' : '🔒 [어명] 위대한 달무티가 일반 채팅을 다시 잠갔습니다.');
+        SoundFX.turn();
+        syncAndRender();
       }
     }
 
@@ -3944,18 +4027,27 @@
         if (App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastEmote`, 'PUT', { id: `em_${Date.now()}_${Math.random()}`, playerId: slot.id, emote: msg.emote }).catch(() => {});
         }
+      } else if (msg.type === 'SET_ALL_CHAT' && App.game) {
+        const p = App.game.players.find(pl => pl.id === slot.id);
+        if (!p || p.roleIndex !== 0) return;
+        App.game.chatAllowedForAll = !!msg.allowed;
+        addLog(App.game.chatAllowedForAll ? '🔓 [어명] 위대한 달무티가 모두의 채팅을 허락했습니다!' : '🔒 [어명] 위대한 달무티가 일반 채팅을 다시 잠갔습니다.');
+        SoundFX.turn();
+        syncAndRender();
       } else if (msg.type === 'CHAT') {
         const p = App.game && App.game.players.find(pl => pl.id === slot.id);
-        if (!p || p.roleIndex !== 0) return;
+        if (!p || (p.roleIndex !== 0 && !App.game.chatAllowedForAll)) return;
         const clean = String(msg.text || '').trim().slice(0, 60);
         if (!clean) return;
-        showDalmutiChat(p.id, p.name, clean);
+        const isKing = p.roleIndex === 0;
+        showDalmutiChat(p.id, p.name, clean, isKing);
         if (App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastChat`, 'PUT', {
             id: `ch_${Date.now()}_${Math.random()}`,
             playerId: p.id,
             playerName: p.name,
-            text: clean
+            text: clean,
+            isDalmuti: isKing
           }).catch(() => {});
         }
       } else if (msg.type === 'FLEX') {
@@ -4030,29 +4122,12 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    const SPECIAL_NICKS = {
-      '주원맘':         { cls: 'nick-juwon',   pre: '✨', post: '👑' },
-      '1호선 바나나 도둑': { cls: 'nick-banana',  pre: '🚇', post: '🍌' },
-      '촉수여왕김뽀미':   { cls: 'nick-octopus', pre: '🐙', post: '👑' },
-      '혀그지닝':        { cls: 'nick-tongue',  pre: '👅', post: '✨' },
-      '황암재':          { cls: 'nick-hwang',   pre: '🔥', post: '🪨' },
-      '조교박민':        { cls: 'nick-jogyo',   pre: '📢', post: '📋' },
-      '빨간유니폼':      { cls: 'nick-red',     pre: '⚽', post: '🔴' },
-      '안바껴':          { cls: 'nick-anbak',   pre: '🧊', post: '⚡' },
-      '공주원':          { cls: 'nick-gongju',  pre: '🌸', post: '👑' }
-    };
-
     function formatNicknameHtml(name, nickEffect = 'none', customTitle = 'none') {
       const trimmed = String(name || '').trim();
-      const spec = SPECIAL_NICKS[trimmed];
       let nickHtml = escapeHtml(name);
-      if (spec) {
-        nickHtml = `<span class="special-nick ${spec.cls}">${spec.pre} ${escapeHtml(trimmed)} ${spec.post}</span>`;
-      } else {
-        const eff = NICK_EFFECTS[nickEffect];
-        if (eff && nickEffect !== 'none') {
-          nickHtml = `<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
-        }
+      const eff = NICK_EFFECTS[nickEffect];
+      if (eff && nickEffect !== 'none') {
+        nickHtml = `<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
       }
       const titleText = (customTitle && PROFILE_TITLES[customTitle] && PROFILE_TITLES[customTitle].badge)
         ? PROFILE_TITLES[customTitle].badge
@@ -4360,16 +4435,35 @@
 
       const chatInput = document.getElementById('inputDalmutiChat');
       const chatBtn = document.getElementById('btnSendDalmutiChat');
+      const chatToggleBtn = document.getElementById('btnToggleAllChat');
+      const chatBadge = document.getElementById('badgeChatMode');
       if (chatInput && chatBtn) {
         const isDalmuti = !!(myPlayer && myPlayer.roleIndex === 0);
-        chatInput.disabled = !isDalmuti;
-        chatBtn.disabled = !isDalmuti;
+        const allowAll = !!g.chatAllowedForAll;
+        const canChat = isDalmuti || allowAll;
+        chatInput.disabled = !canChat;
+        chatBtn.disabled = !canChat;
+        if (chatBadge) {
+          chatBadge.textContent = isDalmuti ? '👑 달무티 어명' : (allowAll ? '💬 자유 채팅' : '👑 달무티 채팅');
+        }
         chatInput.placeholder = isDalmuti
           ? '👑 위대한 달무티의 어명을 입력하세요 (Enter)...'
-          : '🔒 위대한 달무티(1위)만 채팅을 칠 수 있습니다...';
+          : (allowAll
+            ? '💬 달무티의 허락으로 채팅이 가능합니다 (Enter)...'
+            : '🔒 위대한 달무티(1위)만 채팅을 칠 수 있습니다...');
+        if (chatToggleBtn) {
+          chatToggleBtn.classList.toggle('hidden', !isDalmuti);
+          chatToggleBtn.textContent = allowAll ? '🔓 전원 채팅 허용 중' : '🔒 전원 채팅 잠금';
+          chatToggleBtn.className = allowAll
+            ? 'shrink-0 rounded-lg border border-emerald-400/60 bg-emerald-950/60 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 transition hover:brightness-110'
+            : 'shrink-0 rounded-lg border border-[#7d5f34]/60 bg-[#261a10] px-2.5 py-1.5 text-[11px] font-bold text-[#ffe299] transition hover:border-[#f0c05a] hover:bg-[#3a2716]';
+        }
       }
       const logEl = document.getElementById('gameLog');
-      logEl.innerHTML = g.logs.map(l => `<div class="border-b border-slate-800/50 pb-1">${escapeHtml(l)}</div>`).join('');
+      logEl.innerHTML = g.logs.map(l => {
+        const isDecree = l.startsWith('👑 [어명]');
+        return `<div class="border-b border-slate-800/50 pb-1 ${isDecree ? 'rounded bg-[#c49a5c]/15 px-1.5 py-0.5 font-bold text-[#ffe299]' : ''}">${escapeHtml(l)}</div>`;
+      }).join('');
 
       // My Augment Bar & Active Skill Controls
       const augBar = document.getElementById('myAugmentBar');
@@ -4696,8 +4790,7 @@
       App.myNickname = nextNick;
       try { localStorage.setItem('dalmuti_nick', App.myNickname); } catch (_) {}
       if (changed || forceRemote) {
-        return renderDailyQuestBoard();
-      ProfileStore.syncWithRemote(App.myNickname);
+        return ProfileStore.syncWithRemote(App.myNickname);
       }
       return ProfileStore._readyPromise;
     }
@@ -5248,6 +5341,7 @@
         broadcastDalmutiChat(txt);
       };
       document.getElementById('btnSendDalmutiChat').addEventListener('click', sendChatHandler);
+      document.getElementById('btnToggleAllChat').addEventListener('click', toggleAllChatPermission);
       document.getElementById('inputDalmutiChat').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') sendChatHandler();
       });
