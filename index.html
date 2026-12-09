@@ -358,7 +358,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 rounded border border-[#c49a5c]/50 bg-[#5c3a1a]/45 px-3 py-1 text-xs font-bold text-[#ffe299]">
                 <i data-lucide="scroll-text" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-                직접 카드 섞기 귀찮아서 만든 온라인 달무티
+                오늘은 황수현 님의 생일입니다. 축하해주세요.
               </span>
               <span class="medieval-serif hidden text-[11px] font-bold tracking-[0.2em] text-[#b8925a] sm:inline">ANNO REGNI · THE GREAT DALMUTI</span>
             </div>
@@ -377,7 +377,7 @@
               <span>모험가 칭호 · 닉네임</span>
             </label>
             <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-2 w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 text-sm text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
-            <p class="mt-2 text-[11px] text-[#a3927e]">왕국 테이블과 순위표 양피지에 새겨질 이름입니다.</p>
+            <p id="nickSyncStatus" class="mt-2 text-[11px] text-[#a3927e]">왕국 테이블과 순위표 양피지에 새겨질 이름입니다. (닉네임별 클라우드 저장)</p>
           </div>
         </div>
       </div>
@@ -1073,38 +1073,141 @@
       return owned;
     }
 
+    function getProfileKey(nick) {
+      const clean = String(nick || '플레이어').trim() || '플레이어';
+      return encodeURIComponent(clean).replace(/\./g, '%2E');
+    }
+
+    function setNickSyncStatus(msg, tone = 'muted') {
+      const el = document.getElementById('nickSyncStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = tone === 'ok'
+        ? 'mt-2 text-[11px] font-medium text-[#7dd898]'
+        : tone === 'new'
+        ? 'mt-2 text-[11px] font-medium text-[#f0c05a]'
+        : tone === 'warn'
+        ? 'mt-2 text-[11px] text-[#e09d6b]'
+        : 'mt-2 text-[11px] text-[#a3927e]';
+    }
+
     const ProfileStore = {
+      currentNick: '플레이어',
       unlocked: new Set(),
       gamesPlayed: 0,
       coins: 100,
       ownedParts: new Set(defaultOwnedParts()),
       equipped: { nick: 'none', skin: 'parchment', title: 'none' },
       avatar: { ...DEFAULT_AVATAR },
-      load() {
+      updatedAt: 0,
+      _syncSeq: 0,
+      _remoteTimer: null,
+      _readyPromise: Promise.resolve(),
+      resetToDefaults() {
+        this.unlocked = new Set();
+        this.gamesPlayed = 0;
+        this.coins = 100;
+        this.ownedParts = new Set(defaultOwnedParts());
+        this.equipped = { nick: 'none', skin: 'parchment', title: 'none' };
+        this.avatar = { ...DEFAULT_AVATAR };
+        this.updatedAt = 0;
+      },
+      applyData(d) {
+        this.unlocked = new Set(d.unlocked || []);
+        this.gamesPlayed = d.gamesPlayed || 0;
+        this.coins = d.coins !== undefined ? d.coins : 100;
+        this.ownedParts = new Set([...defaultOwnedParts(), ...(d.ownedParts || [])]);
+        this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
+        this.avatar = { ...DEFAULT_AVATAR, ...(d.avatar || {}) };
+        this.updatedAt = d.updatedAt || 0;
+      },
+      serialize() {
+        return {
+          nickname: this.currentNick,
+          unlocked: Array.from(this.unlocked),
+          gamesPlayed: this.gamesPlayed,
+          coins: this.coins,
+          ownedParts: Array.from(this.ownedParts),
+          equipped: this.equipped,
+          avatar: this.avatar,
+          updatedAt: this.updatedAt
+        };
+      },
+      load(nick) {
+        const target = String(nick || this.currentNick || '플레이어').trim() || '플레이어';
+        this.currentNick = target;
+        const key = getProfileKey(target);
         try {
-          const raw = localStorage.getItem('dalmuti_profile_v1');
-          if (raw) {
-            const d = JSON.parse(raw);
-            this.unlocked = new Set(d.unlocked || []);
-            this.gamesPlayed = d.gamesPlayed || 0;
-            this.coins = d.coins !== undefined ? d.coins : 100;
-            this.ownedParts = new Set([...defaultOwnedParts(), ...(d.ownedParts || [])]);
-            this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
-            this.avatar = { ...DEFAULT_AVATAR, ...(d.avatar || {}) };
+          const rawV2 = localStorage.getItem(`dalmuti_profile_v2_${key}`);
+          if (rawV2) {
+            this.applyData(JSON.parse(rawV2));
+            return;
+          }
+          const migrated = localStorage.getItem('dalmuti_v1_migrated');
+          const rawV1 = localStorage.getItem('dalmuti_profile_v1');
+          if (rawV1 && !migrated) {
+            this.applyData(JSON.parse(rawV1));
+            this.updatedAt = this.updatedAt || Date.now();
+            localStorage.setItem(`dalmuti_profile_v2_${key}`, JSON.stringify(this.serialize()));
+            localStorage.setItem('dalmuti_v1_migrated', '1');
+            return;
           }
         } catch (_) {}
+        this.resetToDefaults();
       },
-      save() {
+      save(pushRemote = true) {
+        this.updatedAt = Date.now();
+        const key = getProfileKey(this.currentNick);
+        const payload = this.serialize();
         try {
-          localStorage.setItem('dalmuti_profile_v1', JSON.stringify({
-            unlocked: Array.from(this.unlocked),
-            gamesPlayed: this.gamesPlayed,
-            coins: this.coins,
-            ownedParts: Array.from(this.ownedParts),
-            equipped: this.equipped,
-            avatar: this.avatar
-          }));
+          localStorage.setItem(`dalmuti_profile_v2_${key}`, JSON.stringify(payload));
         } catch (_) {}
+        if (pushRemote && typeof fbRequest === 'function') {
+          clearTimeout(this._remoteTimer);
+          this._remoteTimer = setTimeout(() => {
+            fbRequest(`/profiles/${key}`, 'PUT', payload).catch(() => {});
+          }, 250);
+        }
+      },
+      async syncWithRemote(nick) {
+        const target = String(nick || '플레이어').trim() || '플레이어';
+        const seq = ++this._syncSeq;
+        if (target !== this.currentNick) {
+          this.load(target);
+          updateHeaderAchCount();
+        }
+        setNickSyncStatus(`☁️ '${target}' 프로필 불러오는 중...`, 'muted');
+        const key = getProfileKey(target);
+        const p = (async () => {
+          try {
+            const remote = await fbRequest(`/profiles/${key}`);
+            if (seq !== this._syncSeq) return;
+            if (remote && typeof remote === 'object') {
+              const rUpdated = remote.updatedAt || 0;
+              if (this.updatedAt === 0 || rUpdated >= this.updatedAt) {
+                this.applyData(remote);
+                try {
+                  localStorage.setItem(`dalmuti_profile_v2_${key}`, JSON.stringify(this.serialize()));
+                } catch (_) {}
+              } else {
+                fbRequest(`/profiles/${key}`, 'PUT', this.serialize()).catch(() => {});
+              }
+              updateHeaderAchCount();
+              if (typeof window._refreshProfileModal === 'function') window._refreshProfileModal();
+              setNickSyncStatus(`☁️ '${target}' 클라우드 동기화 완료 (업적 ${this.unlocked.size} · ${this.coins} 코인)`, 'ok');
+            } else if (this.updatedAt > 0) {
+              fbRequest(`/profiles/${key}`, 'PUT', this.serialize()).catch(() => {});
+              setNickSyncStatus(`☁️ '${target}' 기존 기록을 클라우드에 저장했습니다`, 'ok');
+            } else {
+              setNickSyncStatus(`✨ '${target}' 새 모험가 프로필 (업적 0 · 100 코인)`, 'new');
+            }
+          } catch (_) {
+            if (seq !== this._syncSeq) return;
+            setNickSyncStatus(`💾 '${target}' 로컬 캐시 사용 중 (오프라인)`, 'warn');
+          }
+        })();
+        this._readyPromise = p;
+        return p;
       },
       hasReward(type, id) {
         if (id === 'none' || id === 'parchment') return true;
@@ -1125,7 +1228,6 @@
         SoundFX.win();
       }
     };
-    ProfileStore.load();
 
     function updateHeaderAchCount() {
       const el = document.getElementById('hdrAchCount');
@@ -1580,6 +1682,7 @@
       const savedAp = localStorage.getItem('dalmuti_autopass');
       if (savedAp !== null) App.autoPassEnabled = savedAp === '1';
     } catch (_) {}
+    ProfileStore.load(App.myNickname);
 
     // ==================== VIEW SWITCHING ====================
     function showView(name) {
@@ -4387,10 +4490,16 @@
     }
 
     // ==================== EVENT LISTENERS ====================
-    function syncNickname() {
+    function syncNickname(forceRemote = false) {
       const val = document.getElementById('inputNickname').value.trim();
-      App.myNickname = val || '플레이어';
+      const nextNick = val || '플레이어';
+      const changed = nextNick !== App.myNickname || nextNick !== ProfileStore.currentNick;
+      App.myNickname = nextNick;
       try { localStorage.setItem('dalmuti_nick', App.myNickname); } catch (_) {}
+      if (changed || forceRemote) {
+        return ProfileStore.syncWithRemote(App.myNickname);
+      }
+      return ProfileStore._readyPromise;
     }
 
     let pinnedPopoverEl = null;
@@ -4710,7 +4819,12 @@
         }));
       }
 
-      document.getElementById('btnProfile').addEventListener('click', () => {
+      window._refreshProfileModal = () => {
+        const m = document.getElementById('modalProfile');
+        if (m && !m.classList.contains('hidden')) renderProfileModal();
+      };
+      document.getElementById('btnProfile').addEventListener('click', async () => {
+        await syncNickname();
         renderProfileModal();
         const m = document.getElementById('modalProfile');
         m.classList.remove('hidden');
@@ -4736,7 +4850,18 @@
       document.getElementById('tabCustom').addEventListener('click', () => switchProfileTab('tabCustom'));
 
       if (window.lucide) lucide.createIcons();
-      document.getElementById('inputNickname').value = App.myNickname;
+      const nickInputEl = document.getElementById('inputNickname');
+      nickInputEl.value = App.myNickname;
+      ProfileStore.syncWithRemote(App.myNickname);
+      let nickDebounceTimer = null;
+      nickInputEl.addEventListener('input', () => {
+        clearTimeout(nickDebounceTimer);
+        nickDebounceTimer = setTimeout(() => syncNickname(true), 450);
+      });
+      nickInputEl.addEventListener('change', () => {
+        clearTimeout(nickDebounceTimer);
+        syncNickname(true);
+      });
 
       document.getElementById('btnStartSolo').addEventListener('click', () => {
         syncNickname();
@@ -4768,8 +4893,8 @@
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
       });
 
-      document.getElementById('btnCreateHostRoom').addEventListener('click', () => {
-        syncNickname();
+      document.getElementById('btnCreateHostRoom').addEventListener('click', async () => {
+        await syncNickname();
         const total = Number(document.getElementById('selectHostPlayers').value);
         setupHostLobby(total);
       });
@@ -4787,21 +4912,21 @@
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
       });
 
-      document.getElementById('btnOpenJoin').addEventListener('click', () => {
-        syncNickname();
+      document.getElementById('btnOpenJoin').addEventListener('click', async () => {
+        await syncNickname();
         setupGuestLobby();
       });
 
       document.getElementById('btnCopyRoomCode').addEventListener('click', () => {
         copyText(App.roomCode, '방 번호');
       });
-      document.getElementById('btnJoinRoomCode').addEventListener('click', () => {
-        syncNickname();
+      document.getElementById('btnJoinRoomCode').addEventListener('click', async () => {
+        await syncNickname();
         joinRoomByCode(document.getElementById('inputRoomCode').value);
       });
-      document.getElementById('inputRoomCode').addEventListener('keydown', (e) => {
+      document.getElementById('inputRoomCode').addEventListener('keydown', async (e) => {
         if (e.key === 'Enter') {
-          syncNickname();
+          await syncNickname();
           joinRoomByCode(document.getElementById('inputRoomCode').value);
         }
       });
