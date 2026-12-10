@@ -1038,7 +1038,7 @@
               <span class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">← → 이동 · ↑ 점프 · Space 공격</span>
             </div>
             <h3 class="text-lg font-extrabold text-[#fff1d0]">스틱맨 코인 결투장</h3>
-            <p class="text-xs text-[#b8a996]">각자 코인을 걸고 벌이는 초간단 1:1 스틱맨 격투! 승리 시 배팅한 코인의 <strong class="text-[#f0c05a]">2배</strong>를 획득합니다.</p>
+            <p class="text-xs text-[#b8a996]">AI 연습은 무료로 즐길 수 있으며, 1:1 온라인 결투에서 승리 시 배팅한 코인의 <strong class="text-[#f0c05a]">2배</strong>를 획득합니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="glass-sub flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs">
@@ -1052,7 +1052,7 @@
                 <option value="1000" class="bg-[#1b1410]">1000 코인</option>
               </select>
             </div>
-            <button id="btnDuelSolo" type="button" class="medieval-crest-btn rounded-xl border border-[#ffe082]/70 bg-gradient-to-b from-[#e0ad48] to-[#a8751d] px-3.5 py-2 text-xs font-extrabold text-[#1a1106] transition hover:brightness-110">🤖 AI 결투</button>
+            <button id="btnDuelSolo" type="button" class="medieval-crest-btn rounded-xl border border-[#ffe082]/70 bg-gradient-to-b from-[#e0ad48] to-[#a8751d] px-3.5 py-2 text-xs font-extrabold text-[#1a1106] transition hover:brightness-110">🤖 AI 연습 (무료)</button>
             <button id="btnDuelHost" type="button" class="medieval-crest-btn rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-3.5 py-2 text-xs font-bold text-white transition hover:brightness-110">🛡️ 결투 방 만들기</button>
             <div class="flex items-center gap-1">
               <input id="inputDuelCode" type="text" maxlength="4" inputmode="numeric" placeholder="방코드" class="w-16 rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-2 py-2 text-center text-xs font-bold tracking-widest text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
@@ -6947,7 +6947,7 @@
           this.p1Name = mode === 'guest' ? '호스트' : (App.myNickname || '나');
           this.p2Name = mode === 'solo' ? 'AI 스틱맨' : (mode === 'guest' ? (App.myNickname || '나') : '대기 중...');
 
-          document.getElementById('duelPotBadge').textContent = `💰 상금: ${bet * 2} 코인`;
+          document.getElementById('duelPotBadge').textContent = mode === 'solo' ? '🤖 AI 연습 (무료)' : `💰 상금: ${bet * 2} 코인`;
           document.getElementById('duelTimerBadge').textContent = '⏱ 60s';
           document.getElementById('duelResultBox').classList.add('hidden');
           document.getElementById('duelResultBox').classList.remove('flex');
@@ -7417,9 +7417,7 @@
 
       document.getElementById('btnDuelSolo').addEventListener('click', () => {
         if (!requireLogin()) return;
-        const bet = Number(document.getElementById('selectDuelBet').value || 0);
-        if (ProfileStore.coins < bet) return showToast(`코인이 부족합니다! (필요: ${bet} 코인)`, 'warn');
-        StickmanDuel.openModal('solo', bet);
+        StickmanDuel.openModal('solo', 0);
       });
 
       document.getElementById('btnDuelHost').addEventListener('click', async () => {
