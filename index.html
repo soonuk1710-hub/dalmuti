@@ -7111,16 +7111,44 @@
           this.popups = this.popups.filter(pp => pp.life > 0);
 
           if (this.p1.hp <= 0 || this.p2.hp <= 0 || this.timeLeft <= 0) {
-            this.finishFight();
+            if (this.mode === 'solo') {
+              let w = 'draw';
+              if (this.p1.hp > this.p2.hp) w = 'p1';
+              else if (this.p2.hp > this.p1.hp) w = 'p2';
+              this.finishFight(w);
+            } else if (this.mode === 'host') {
+              this.phase = 'settling';
+              document.getElementById('duelSubInfo').textContent = '⏳ 승패 판정 동기화 중...';
+              if (this._settleTimer) clearTimeout(this._settleTimer);
+              this._settleTimer = setTimeout(() => {
+                if (!this.active || this.phase !== 'settling') return;
+                let w = 'draw';
+                if (this.p1.hp <= 0 && this.p2.hp <= 0) w = 'draw';
+                else if (this.p1.hp > this.p2.hp) w = 'p1';
+                else if (this.p2.hp > this.p1.hp) w = 'p2';
+                fbRequest(`/duels/${this.roomCode}`, 'PATCH', {
+                  status: 'over',
+                  winner: w,
+                  finishedAt: Date.now()
+                }).catch(() => {});
+                this.finishFight(w);
+              }, 150);
+            } else {
+              // Guest strictly waits for Host's single authoritative winner
+              this.phase = 'settling';
+              document.getElementById('duelSubInfo').textContent = '⏳ 승패 판정 동기화 중...';
+            }
           }
         },
 
-        finishFight() {
+        finishFight(forcedWinner = null) {
           if (this.phase === 'over') return;
           this.phase = 'over';
-          let winner = 'draw';
-          if (this.p1.hp > this.p2.hp) winner = 'p1';
-          else if (this.p2.hp > this.p1.hp) winner = 'p2';
+          let winner = forcedWinner || 'draw';
+          if (!forcedWinner) {
+            if (this.p1.hp > this.p2.hp) winner = 'p1';
+            else if (this.p2.hp > this.p1.hp) winner = 'p2';
+          }
 
           const iWon = winner === this.mySlot;
           const isDraw = winner === 'draw';
@@ -7303,7 +7331,11 @@
                 this.startFight();
                 return;
               }
-              if (this.phase === 'fighting') {
+              if (data.status === 'over' && data.winner && this.phase !== 'over') {
+                this.finishFight(data.winner);
+                return;
+              }
+              if (this.phase === 'fighting' || this.phase === 'settling') {
                 const oppSlot = this.mySlot === 'p1' ? 'p2' : 'p1';
                 const opp = this.mySlot === 'p1' ? this.p2 : this.p1;
                 const remoteOpp = data[oppSlot];
@@ -7332,12 +7364,13 @@
                 }
               }
             } catch (_) {}
-          }, 90);
+          }, 65);
         },
 
         cleanup() {
           this.active = false;
           this.phase = 'idle';
+          if (this._settleTimer) { clearTimeout(this._settleTimer); this._settleTimer = null; }
           if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
           if (this.syncTimer) { clearInterval(this.syncTimer); this.syncTimer = null; }
         },
