@@ -1029,16 +1029,16 @@
         </div>
       </div>
 
-      <!-- Mini-game: Stickman Coin Duel -->
+      <!-- Mini-game: 농노의 난 -->
       <div class="glass-panel rounded-2xl p-5 transition hover:border-[#d9a043]">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded border border-[#e07aa8]/50 bg-[#e07aa8]/15 px-2 py-0.5 text-[11px] font-bold text-[#ffd6eb]">⚔️ 미니게임</span>
+              <span class="rounded border border-[#e07aa8]/50 bg-[#e07aa8]/15 px-2 py-0.5 text-[11px] font-bold text-[#ffd6eb]">🌾 미니게임</span>
               <span class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">← → 이동 · ↑ 점프 · Space 공격</span>
             </div>
-            <h3 class="text-lg font-extrabold text-[#fff1d0]">스틱맨 코인 결투장</h3>
-            <p class="text-xs text-[#b8a996]">AI 연습은 무료로 즐길 수 있으며, 1:1 온라인 결투에서 승리 시 배팅한 코인의 <strong class="text-[#f0c05a]">2배</strong>를 획득합니다.</p>
+            <h3 class="text-lg font-extrabold text-[#fff1d0]">농노의 난</h3>
+            <p class="text-xs text-[#b8a996]">농노 캐릭터로 코인을 걸고 벌이는 1:1 반란 결투! AI 연습은 무료이며, 1:1 온라인 결투 승리 시 배팅한 코인의 <strong class="text-[#f0c05a]">2배</strong>를 획득합니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="glass-sub flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs">
@@ -1435,7 +1435,7 @@
         <div class="flex items-center gap-2">
           <span class="text-lg">⚔️</span>
           <div>
-            <h3 class="text-sm font-extrabold text-white sm:text-base">스틱맨 코인 결투장</h3>
+            <h3 class="text-sm font-extrabold text-white sm:text-base">🌾 농노의 난</h3>
             <p id="duelSubInfo" class="text-[11px] text-slate-400">← → 이동 · ↑ 점프 · Space 공격</p>
           </div>
         </div>
@@ -6945,7 +6945,7 @@
           this.p1 = this.makeFighter(140, 1, '#38bdf8');
           this.p2 = this.makeFighter(500, -1, '#fb7185');
           this.p1Name = mode === 'guest' ? '호스트' : (App.myNickname || '나');
-          this.p2Name = mode === 'solo' ? 'AI 스틱맨' : (mode === 'guest' ? (App.myNickname || '나') : '대기 중...');
+          this.p2Name = mode === 'solo' ? 'AI 농노' : (mode === 'guest' ? (App.myNickname || '나') : '대기 중...');
 
           document.getElementById('duelPotBadge').textContent = mode === 'solo' ? '🤖 AI 연습 (무료)' : `💰 상금: ${bet * 2} 코인`;
           document.getElementById('duelTimerBadge').textContent = '⏱ 60s';
@@ -7182,72 +7182,99 @@
         drawStickman(ctx, f, label, isHurt) {
           ctx.save();
           ctx.translate(f.x, f.y);
-          const col = isHurt ? '#ffffff' : f.color;
-          ctx.strokeStyle = col;
-          ctx.fillStyle = col;
-          ctx.lineWidth = 3.5;
-          ctx.lineCap = 'round';
+          const d = f.dir;
 
           // Shadow
-          ctx.save();
-          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          ctx.fillStyle = 'rgba(0,0,0,0.32)';
           ctx.beginPath();
-          ctx.ellipse(0, 2, 14, 4, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 2, 16, 4, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
+
+          const stride = Math.abs(f.vx) > 0.4 && f.y >= this.GROUND_Y - 1
+            ? Math.sin(f.walkPhase) * 7
+            : (f.y < this.GROUND_Y - 1 ? 5 : 4);
+
+          // Legs & boots
+          ctx.fillStyle = isHurt ? '#ffffff' : '#451a03';
+          ctx.fillRect(-7 - stride * 0.4, -13, 5, 13);
+          ctx.fillRect(2 + stride * 0.4, -13, 5, 13);
+          ctx.fillStyle = isHurt ? '#ffffff' : '#292524';
+          ctx.fillRect(-8 - stride * 0.4, -4, 6, 4);
+          ctx.fillRect(2 + stride * 0.4, -4, 6, 4);
+
+          // Peasant tunic body & belt
+          ctx.fillStyle = isHurt ? '#ffffff' : '#92400e';
+          ctx.fillRect(-10, -32, 20, 20);
+          ctx.fillStyle = isHurt ? '#ffffff' : '#b45309';
+          ctx.fillRect(-7, -30, 14, 14);
+          // Colored team scarf
+          ctx.fillStyle = isHurt ? '#ffffff' : f.color;
+          ctx.fillRect(-10, -32, 20, 4);
+          ctx.fillRect(-d * 11, -30, 4, 9);
+          // Belt
+          ctx.fillStyle = isHurt ? '#ffffff' : '#451a03';
+          ctx.fillRect(-10, -18, 20, 3);
 
           // Head
-          ctx.beginPath();
-          ctx.arc(0, -42, 8.5, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.fillStyle = isHurt ? '#ffffff' : '#f5cfa8';
+          ctx.fillRect(-9, -48, 18, 16);
+          // Eyes looking toward d
+          ctx.fillStyle = '#0f172a';
+          const eyeShift = d > 0 ? 2 : -4;
+          ctx.fillRect(-2 + eyeShift, -42, 3, 3);
+          ctx.fillRect(4 + eyeShift, -42, 3, 3);
 
-          // Headband tail
-          ctx.beginPath();
-          ctx.moveTo(-f.dir * 8, -44);
-          ctx.lineTo(-f.dir * 16, -41 + Math.sin(f.walkPhase) * 2);
-          ctx.stroke();
+          // Straw Hat + Team Ribbon
+          ctx.fillStyle = isHurt ? '#ffffff' : '#eab308';
+          ctx.fillRect(-15, -50, 30, 4); // brim
+          ctx.fillStyle = isHurt ? '#ffffff' : '#facc15';
+          ctx.fillRect(-10, -57, 20, 7); // crown
+          ctx.fillStyle = isHurt ? '#ffffff' : f.color;
+          ctx.fillRect(-10, -52, 20, 2); // team hat band
 
-          // Torso
-          ctx.beginPath();
-          ctx.moveTo(0, -33);
-          ctx.lineTo(0, -14);
-          ctx.stroke();
-
-          // Legs
-          const stride = Math.abs(f.vx) > 0.4 && f.y >= this.GROUND_Y - 1 ? Math.sin(f.walkPhase) * 10 : (f.y < this.GROUND_Y - 1 ? 6 : 7);
-          ctx.beginPath();
-          ctx.moveTo(0, -14);
-          ctx.lineTo(-stride, 0);
-          ctx.moveTo(0, -14);
-          ctx.lineTo(stride, 0);
-          ctx.stroke();
-
-          // Arms & Attack Slash
+          // Pitchfork (쇠스랑) & Arm
+          ctx.save();
           if (f.atkTimer > 0) {
-            ctx.beginPath();
-            ctx.moveTo(0, -29);
-            ctx.lineTo(f.dir * 20, -29);
-            ctx.stroke();
+            // Thrust forward
+            ctx.fillStyle = isHurt ? '#ffffff' : '#f5cfa8';
+            ctx.fillRect(d > 0 ? 6 : -16, -28, 10, 5);
+            // Wooden handle
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(d > 0 ? 4 : -42, -27, 38, 3);
+            // Iron prongs
+            ctx.fillStyle = '#e2e8f0';
+            const tipX = d > 0 ? 42 : -46;
+            ctx.fillRect(tipX, -32, 4, 13);
+            ctx.fillRect(d > 0 ? tipX + 4 : tipX - 6, -32, 6, 2);
+            ctx.fillRect(d > 0 ? tipX + 4 : tipX - 6, -27, 6, 2);
+            ctx.fillRect(d > 0 ? tipX + 4 : tipX - 6, -22, 6, 2);
             // Slash arc
             ctx.strokeStyle = '#fde047';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.arc(f.dir * 16, -28, 18, f.dir > 0 ? -0.9 : Math.PI - 0.9, f.dir > 0 ? 0.9 : Math.PI + 0.9);
+            ctx.arc(d * 24, -26, 20, d > 0 ? -0.8 : Math.PI - 0.8, d > 0 ? 0.8 : Math.PI + 0.8);
             ctx.stroke();
           } else {
-            ctx.beginPath();
-            ctx.moveTo(0, -29);
-            ctx.lineTo(-f.dir * 9, -20);
-            ctx.moveTo(0, -29);
-            ctx.lineTo(f.dir * 11, -22);
-            ctx.stroke();
+            // Idle held pitchfork
+            ctx.fillStyle = isHurt ? '#ffffff' : '#f5cfa8';
+            ctx.fillRect(d > 0 ? 6 : -11, -27, 5, 6);
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(d > 0 ? 9 : -12, -46, 3, 30);
+            ctx.fillStyle = '#cbd5e1';
+            const px = d > 0 ? 6 : -15;
+            ctx.fillRect(px, -48, 9, 3);
+            ctx.fillRect(px, -53, 2, 5);
+            ctx.fillRect(px + 3.5, -53, 2, 5);
+            ctx.fillRect(px + 7, -53, 2, 5);
           }
+          ctx.restore();
 
-          // Name tag above head
-          ctx.fillStyle = '#e2e8f0';
+          // Name tag above hat
+          const isLight = document.body.classList.contains('theme-excel') || document.body.classList.contains('theme-white');
+          ctx.fillStyle = isLight ? '#1f2937' : '#e2e8f0';
           ctx.font = 'bold 11px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(label, 0, -56);
+          ctx.fillText(label, 0, -64);
           ctx.restore();
         },
 
