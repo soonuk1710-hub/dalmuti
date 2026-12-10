@@ -1029,6 +1029,39 @@
         </div>
       </div>
 
+      <!-- Mini-game: Stickman Coin Duel -->
+      <div class="glass-panel rounded-2xl p-5 transition hover:border-[#d9a043]">
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded border border-[#e07aa8]/50 bg-[#e07aa8]/15 px-2 py-0.5 text-[11px] font-bold text-[#ffd6eb]">⚔️ 미니게임</span>
+              <span class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">← → 이동 · ↑ 점프 · Space 공격</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#fff1d0]">스틱맨 코인 결투장</h3>
+            <p class="text-xs text-[#b8a996]">각자 코인을 걸고 벌이는 초간단 1:1 스틱맨 격투! 승리 시 배팅한 코인의 <strong class="text-[#f0c05a]">2배</strong>를 획득합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="glass-sub flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs">
+              <span class="text-[#d9cbb8]">배팅 코인</span>
+              <select id="selectDuelBet" class="rounded border border-[#7d5f34]/50 bg-[#231912] px-2 py-1 font-bold text-[#f0c05a] focus:outline-none">
+                <option value="0" class="bg-[#1b1410]">0 (무료 연습)</option>
+                <option value="50" class="bg-[#1b1410]">50 코인</option>
+                <option value="100" selected class="bg-[#1b1410]">100 코인</option>
+                <option value="300" class="bg-[#1b1410]">300 코인</option>
+                <option value="500" class="bg-[#1b1410]">500 코인</option>
+                <option value="1000" class="bg-[#1b1410]">1000 코인</option>
+              </select>
+            </div>
+            <button id="btnDuelSolo" type="button" class="medieval-crest-btn rounded-xl border border-[#ffe082]/70 bg-gradient-to-b from-[#e0ad48] to-[#a8751d] px-3.5 py-2 text-xs font-extrabold text-[#1a1106] transition hover:brightness-110">🤖 AI 결투</button>
+            <button id="btnDuelHost" type="button" class="medieval-crest-btn rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-3.5 py-2 text-xs font-bold text-white transition hover:brightness-110">🛡️ 결투 방 만들기</button>
+            <div class="flex items-center gap-1">
+              <input id="inputDuelCode" type="text" maxlength="4" inputmode="numeric" placeholder="방코드" class="w-16 rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-2 py-2 text-center text-xs font-bold tracking-widest text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
+              <button id="btnDuelJoin" type="button" class="medieval-crest-btn rounded-xl border border-[#74b091]/60 bg-gradient-to-b from-[#356b50] to-[#224735] px-3 py-2 text-xs font-bold text-white transition hover:brightness-110">참가</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Royal Daily Quest Board -->
       <div class="glass-panel rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#7d5f34]/40 pb-3">
@@ -1392,6 +1425,63 @@
         </button>
       </div>
       <p id="guestWaitNextRound" class="mt-3 hidden text-center text-xs text-slate-400">호스트가 다음 라운드를 시작할 때까지 기다리는 중...</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: STICKMAN DUEL MINIGAME ==================== -->
+  <div id="modalStickman" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4">
+    <div class="glass-panel flex w-full max-w-2xl flex-col rounded-2xl border border-[#d6b278]/60 p-4 shadow-2xl sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">⚔️</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-white sm:text-base">스틱맨 코인 결투장</h3>
+            <p id="duelSubInfo" class="text-[11px] text-slate-400">← → 이동 · ↑ 점프 · Space 공격</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="duelPotBadge" class="rounded-lg border border-[#f0c05a]/50 bg-[#c49a5c]/20 px-2.5 py-1 text-xs font-bold text-[#ffe599]">💰 상금: 200 코인</span>
+          <span id="duelTimerBadge" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-200">⏱ 60s</span>
+          <button id="btnCloseStickman" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">나가기</button>
+        </div>
+      </div>
+
+      <!-- Waiting Overlay for Online Room -->
+      <div id="duelWaitBox" class="mt-4 hidden rounded-xl border border-[#7b93bd]/50 bg-[#1a2438]/60 p-6 text-center">
+        <p class="text-xs font-semibold text-[#cfe0ff]">상대방의 도전을 기다리는 중...</p>
+        <div class="mt-2 flex items-center justify-center gap-2">
+          <span class="text-xs text-slate-300">결투 방 코드:</span>
+          <span id="duelRoomCodeDisp" class="rounded-lg border border-[#f0c05a]/60 bg-[#0f0b08]/80 px-3 py-1 text-lg font-black tracking-[0.25em] text-[#f0c05a]">0000</span>
+        </div>
+        <p class="mt-2 text-[11px] text-slate-400">상대가 코드를 입력하면 각자 배팅 코인이 차감되고 즉시 결투가 시작됩니다.</p>
+      </div>
+
+      <!-- Arena Canvas -->
+      <div id="duelArenaWrap" class="mt-3 overflow-hidden rounded-xl border border-white/15 bg-[#0e111a]">
+        <canvas id="stickmanCanvas" width="640" height="300" class="block w-full"></canvas>
+      </div>
+
+      <!-- Result Banner -->
+      <div id="duelResultBox" class="mt-3 hidden items-center justify-between gap-3 rounded-xl border border-[#f0c05a]/60 bg-[#c49a5c]/15 px-4 py-3">
+        <div id="duelResultText" class="text-sm font-extrabold text-[#ffe599]"></div>
+        <div class="flex gap-2">
+          <button id="btnDuelRematch" type="button" class="medieval-crest-btn rounded-lg bg-[#c49a5c] px-3 py-1.5 text-xs font-extrabold text-[#12141c] hover:brightness-110">다시 하기</button>
+          <button id="btnDuelExitResult" type="button" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700">닫기</button>
+        </div>
+      </div>
+
+      <!-- Touch / Click Controls for Mobile & Quick Reference -->
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btnStickLeft" type="button" class="select-none rounded-xl border border-white/15 bg-slate-800/80 px-4 py-2.5 text-sm font-bold text-white active:bg-slate-700">◀</button>
+          <button id="btnStickRight" type="button" class="select-none rounded-xl border border-white/15 bg-slate-800/80 px-4 py-2.5 text-sm font-bold text-white active:bg-slate-700">▶</button>
+        </div>
+        <span class="hidden text-[11px] text-slate-400 sm:inline">키보드: ← → 이동 · ↑ 점프 · Space 공격</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btnStickJump" type="button" class="select-none rounded-xl border border-[#87a2cf]/50 bg-[#293b59] px-4 py-2.5 text-xs font-bold text-white active:brightness-125">▲ 점프</button>
+          <button id="btnStickAtk" type="button" class="select-none rounded-xl border border-[#f0c05a]/60 bg-[#b88635] px-4 py-2.5 text-xs font-extrabold text-[#1a1106] active:brightness-125">⚔️ 공격</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -6813,6 +6903,542 @@
           }).catch(() => {});
         }
       });
+
+      // ==================== STICKMAN COIN DUEL MINIGAME ====================
+      const StickmanDuel = {
+        active: false,
+        mode: 'solo', // 'solo' | 'host' | 'guest'
+        phase: 'idle', // 'waiting' | 'fighting' | 'over'
+        bet: 100,
+        roomCode: '',
+        rafId: null,
+        syncTimer: null,
+        timeLeft: 60,
+        lastTickAt: 0,
+        betDeducted: false,
+        keys: { left: false, right: false, up: false, atk: false },
+        seenHitIds: new Set(),
+        particles: [],
+        popups: [],
+        p1: null,
+        p2: null,
+        p1Name: '나',
+        p2Name: 'AI 스틱맨',
+        mySlot: 'p1',
+        GROUND_Y: 254,
+
+        makeFighter(x, dir, color) {
+          return { x, y: this.GROUND_Y, vx: 0, vy: 0, dir, hp: 100, maxHp: 100, atkTimer: 0, atkCd: 0, hurtTimer: 0, walkPhase: 0, color };
+        },
+
+        openModal(mode, bet, roomCode = '') {
+          this.cleanup();
+          this.mode = mode;
+          this.bet = bet;
+          this.roomCode = roomCode;
+          this.mySlot = mode === 'guest' ? 'p2' : 'p1';
+          this.betDeducted = false;
+          this.seenHitIds = new Set();
+          this.particles = [];
+          this.popups = [];
+          this.timeLeft = 60;
+          this.p1 = this.makeFighter(140, 1, '#38bdf8');
+          this.p2 = this.makeFighter(500, -1, '#fb7185');
+          this.p1Name = mode === 'guest' ? '호스트' : (App.myNickname || '나');
+          this.p2Name = mode === 'solo' ? 'AI 스틱맨' : (mode === 'guest' ? (App.myNickname || '나') : '대기 중...');
+
+          document.getElementById('duelPotBadge').textContent = `💰 상금: ${bet * 2} 코인`;
+          document.getElementById('duelTimerBadge').textContent = '⏱ 60s';
+          document.getElementById('duelResultBox').classList.add('hidden');
+          document.getElementById('duelResultBox').classList.remove('flex');
+
+          const m = document.getElementById('modalStickman');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          this.active = true;
+
+          if (mode === 'solo') {
+            this.startFight();
+          } else if (mode === 'host') {
+            this.phase = 'waiting';
+            document.getElementById('duelWaitBox').classList.remove('hidden');
+            document.getElementById('duelArenaWrap').classList.add('hidden');
+            document.getElementById('duelRoomCodeDisp').textContent = roomCode;
+            document.getElementById('duelSubInfo').textContent = `방 코드 ${roomCode} · 배팅 ${bet} 코인`;
+            this.startNetLoop();
+          } else {
+            this.startFight();
+            this.startNetLoop();
+          }
+        },
+
+        startFight() {
+          if (!this.betDeducted && this.bet > 0) {
+            if (ProfileStore.coins < this.bet) {
+              showToast('코인이 부족하여 결투를 시작할 수 없습니다.', 'warn');
+              this.closeModal();
+              return;
+            }
+            ProfileStore.coins -= this.bet;
+            ProfileStore.save();
+            updateHeaderAchCount();
+            this.betDeducted = true;
+          }
+          this.phase = 'fighting';
+          this.timeLeft = 60;
+          this.lastTickAt = performance.now();
+          document.getElementById('duelWaitBox').classList.add('hidden');
+          document.getElementById('duelArenaWrap').classList.remove('hidden');
+          document.getElementById('duelResultBox').classList.add('hidden');
+          document.getElementById('duelResultBox').classList.remove('flex');
+          document.getElementById('duelSubInfo').textContent = `${this.p1Name} vs ${this.p2Name} · ← → 이동 · ↑ 점프 · Space 공격`;
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          const loop = (now) => {
+            if (!this.active) return;
+            this.update(now);
+            this.draw();
+            this.rafId = requestAnimationFrame(loop);
+          };
+          this.rafId = requestAnimationFrame(loop);
+        },
+
+        spawnHitFx(x, y, dmg, color) {
+          this.popups.push({ x, y: y - 48, text: `-${dmg}`, life: 36, color });
+          for (let i = 0; i < 8; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 1.5 + Math.random() * 3.5;
+            this.particles.push({ x, y: y - 26, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 18, color });
+          }
+        },
+
+        tryAttack(attacker, defender, defenderSlot) {
+          if (attacker.atkCd > 0) return;
+          attacker.atkTimer = 14;
+          attacker.atkCd = 24;
+          SoundFX.card();
+          const reach = 72;
+          const dx = defender.x - attacker.x;
+          const dy = Math.abs(defender.y - attacker.y);
+          if (dx * attacker.dir > -14 && Math.abs(dx) <= reach && dy <= 52) {
+            const isAir = attacker.y < this.GROUND_Y - 8;
+            const dmg = isAir ? 18 : 13;
+            defender.hp = Math.max(0, defender.hp - dmg);
+            defender.hurtTimer = 10;
+            defender.vx = attacker.dir * 6.5;
+            if (defender.y >= this.GROUND_Y) defender.vy = -3.2;
+            this.spawnHitFx(defender.x, defender.y, dmg, '#facc15');
+            SoundFX.flex();
+
+            if (this.mode !== 'solo' && this.roomCode) {
+              const hitId = `h_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+              fbRequest(`/duels/${this.roomCode}/hits/${hitId}`, 'PUT', {
+                target: defenderSlot,
+                dmg,
+                kbDir: attacker.dir,
+                at: Date.now()
+              }).catch(() => {});
+            }
+          }
+        },
+
+        stepFighter(f, inp) {
+          if (f.atkTimer > 0) f.atkTimer--;
+          if (f.atkCd > 0) f.atkCd--;
+          if (f.hurtTimer > 0) f.hurtTimer--;
+
+          const moveSpd = 4.5;
+          if (inp.left && !inp.right) {
+            f.vx = f.vx * 0.4 - moveSpd * 0.6;
+            f.dir = -1;
+            f.walkPhase += 0.28;
+          } else if (inp.right && !inp.left) {
+            f.vx = f.vx * 0.4 + moveSpd * 0.6;
+            f.dir = 1;
+            f.walkPhase += 0.28;
+          } else {
+            f.vx *= 0.72;
+          }
+          if (inp.up && f.y >= this.GROUND_Y - 0.5) {
+            f.vy = -10.8;
+          }
+
+          f.vy += 0.58;
+          f.x += f.vx;
+          f.y += f.vy;
+          if (f.y >= this.GROUND_Y) {
+            f.y = this.GROUND_Y;
+            f.vy = 0;
+          }
+          f.x = Math.max(28, Math.min(612, f.x));
+        },
+
+        update(now) {
+          if (this.phase !== 'fighting') return;
+          const dt = Math.min(0.1, (now - this.lastTickAt) / 1000);
+          this.lastTickAt = now;
+          this.timeLeft = Math.max(0, this.timeLeft - dt);
+          document.getElementById('duelTimerBadge').textContent = `⏱ ${Math.ceil(this.timeLeft)}s`;
+
+          const me = this.mySlot === 'p1' ? this.p1 : this.p2;
+          const opp = this.mySlot === 'p1' ? this.p2 : this.p1;
+          const oppSlot = this.mySlot === 'p1' ? 'p2' : 'p1';
+
+          this.stepFighter(me, this.keys);
+          if (this.keys.atk) {
+            this.tryAttack(me, opp, oppSlot);
+          }
+
+          if (this.mode === 'solo') {
+            // Simple fun AI opponent
+            const dx = me.x - opp.x;
+            const aiInp = { left: false, right: false, up: false, atk: false };
+            if (Math.abs(dx) > 54) {
+              if (dx < 0) aiInp.left = true;
+              else aiInp.right = true;
+            } else {
+              opp.dir = dx < 0 ? -1 : 1;
+              if (opp.atkCd === 0 && Math.random() < 0.12) aiInp.atk = true;
+            }
+            if (opp.y >= this.GROUND_Y && Math.random() < 0.018) aiInp.up = true;
+            this.stepFighter(opp, aiInp);
+            if (aiInp.atk) this.tryAttack(opp, me, 'p1');
+          }
+
+          // Particles & popups
+          this.particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; });
+          this.particles = this.particles.filter(pt => pt.life > 0);
+          this.popups.forEach(pp => { pp.y -= 0.7; pp.life--; });
+          this.popups = this.popups.filter(pp => pp.life > 0);
+
+          if (this.p1.hp <= 0 || this.p2.hp <= 0 || this.timeLeft <= 0) {
+            this.finishFight();
+          }
+        },
+
+        finishFight() {
+          if (this.phase === 'over') return;
+          this.phase = 'over';
+          let winner = 'draw';
+          if (this.p1.hp > this.p2.hp) winner = 'p1';
+          else if (this.p2.hp > this.p1.hp) winner = 'p2';
+
+          const iWon = winner === this.mySlot;
+          const isDraw = winner === 'draw';
+          let msg = '';
+          if (isDraw) {
+            if (this.bet > 0 && this.betDeducted) {
+              ProfileStore.coins += this.bet;
+              ProfileStore.save();
+              updateHeaderAchCount();
+            }
+            msg = `🤝 무승부! 배팅한 ${this.bet} 코인이 반환되었습니다.`;
+          } else if (iWon) {
+            const prize = this.bet * 2;
+            if (prize > 0) {
+              ProfileStore.coins += prize;
+              ProfileStore.save();
+              updateHeaderAchCount();
+            }
+            SoundFX.win();
+            msg = `🏆 승리! ${prize > 0 ? `+${prize} 코인 획득!` : '(무료 연습 승리)'}`;
+          } else {
+            msg = `💀 패배... ${this.bet > 0 ? `(-${this.bet} 코인)` : '(무료 연습)'}`;
+          }
+          document.getElementById('duelResultText').textContent = msg;
+          document.getElementById('duelResultBox').classList.remove('hidden');
+          document.getElementById('duelResultBox').classList.add('flex');
+          document.getElementById('btnDuelRematch').classList.toggle('hidden', this.mode !== 'solo');
+          if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
+        },
+
+        drawStickman(ctx, f, label, isHurt) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          const col = isHurt ? '#ffffff' : f.color;
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+
+          // Shadow
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 14, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Head
+          ctx.beginPath();
+          ctx.arc(0, -42, 8.5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Headband tail
+          ctx.beginPath();
+          ctx.moveTo(-f.dir * 8, -44);
+          ctx.lineTo(-f.dir * 16, -41 + Math.sin(f.walkPhase) * 2);
+          ctx.stroke();
+
+          // Torso
+          ctx.beginPath();
+          ctx.moveTo(0, -33);
+          ctx.lineTo(0, -14);
+          ctx.stroke();
+
+          // Legs
+          const stride = Math.abs(f.vx) > 0.4 && f.y >= this.GROUND_Y - 1 ? Math.sin(f.walkPhase) * 10 : (f.y < this.GROUND_Y - 1 ? 6 : 7);
+          ctx.beginPath();
+          ctx.moveTo(0, -14);
+          ctx.lineTo(-stride, 0);
+          ctx.moveTo(0, -14);
+          ctx.lineTo(stride, 0);
+          ctx.stroke();
+
+          // Arms & Attack Slash
+          if (f.atkTimer > 0) {
+            ctx.beginPath();
+            ctx.moveTo(0, -29);
+            ctx.lineTo(f.dir * 20, -29);
+            ctx.stroke();
+            // Slash arc
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(f.dir * 16, -28, 18, f.dir > 0 ? -0.9 : Math.PI - 0.9, f.dir > 0 ? 0.9 : Math.PI + 0.9);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(0, -29);
+            ctx.lineTo(-f.dir * 9, -20);
+            ctx.moveTo(0, -29);
+            ctx.lineTo(f.dir * 11, -22);
+            ctx.stroke();
+          }
+
+          // Name tag above head
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, 0, -56);
+          ctx.restore();
+        },
+
+        draw() {
+          const canvas = document.getElementById('stickmanCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const isExcel = document.body.classList.contains('theme-excel');
+          const isWhite = document.body.classList.contains('theme-white');
+
+          // Background
+          ctx.fillStyle = isExcel ? '#ffffff' : (isWhite ? '#f8f4ec' : '#111622');
+          ctx.fillRect(0, 0, 640, 300);
+
+          // Ground
+          ctx.fillStyle = isExcel ? '#f1f5f9' : (isWhite ? '#e5dccb' : '#1e2436');
+          ctx.fillRect(0, this.GROUND_Y, 640, 46);
+          ctx.strokeStyle = isExcel ? '#217346' : (isWhite ? '#bfa988' : '#d9a043');
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, this.GROUND_Y);
+          ctx.lineTo(640, this.GROUND_Y);
+          ctx.stroke();
+
+          // HP Bars
+          const drawHpBar = (x, y, alignRight, hp, name, color) => {
+            ctx.fillStyle = isExcel || isWhite ? '#e2e8f0' : '#1f2937';
+            ctx.fillRect(x, y, 220, 14);
+            ctx.fillStyle = color;
+            const w = Math.max(0, (hp / 100) * 220);
+            ctx.fillRect(alignRight ? x + (220 - w) : x, y, w, 14);
+            ctx.strokeStyle = isExcel || isWhite ? '#94a3b8' : '#475569';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, 220, 14);
+            ctx.fillStyle = isExcel || isWhite ? '#111827' : '#f8fafc';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = alignRight ? 'right' : 'left';
+            ctx.fillText(`${name} (${hp})`, alignRight ? x + 220 : x, y + 30);
+          };
+          drawHpBar(20, 16, false, this.p1.hp, this.p1Name, '#38bdf8');
+          drawHpBar(400, 16, true, this.p2.hp, this.p2Name, '#fb7185');
+
+          // Stickmen
+          this.drawStickman(ctx, this.p1, this.p1Name, this.p1.hurtTimer > 0);
+          this.drawStickman(ctx, this.p2, this.p2Name, this.p2.hurtTimer > 0);
+
+          // Particles & Damage Popups
+          this.particles.forEach(pt => {
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+          });
+          this.popups.forEach(pp => {
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(pp.text, pp.x, pp.y);
+          });
+        },
+
+        startNetLoop() {
+          if (this.syncTimer) clearInterval(this.syncTimer);
+          this.syncTimer = setInterval(async () => {
+            if (!this.active || !this.roomCode) return;
+            try {
+              if (this.phase === 'fighting') {
+                const me = this.mySlot === 'p1' ? this.p1 : this.p2;
+                fbRequest(`/duels/${this.roomCode}/${this.mySlot}`, 'PUT', {
+                  x: Math.round(me.x),
+                  y: Math.round(me.y),
+                  vx: Number(me.vx.toFixed(2)),
+                  dir: me.dir,
+                  hp: me.hp,
+                  atkTimer: me.atkTimer,
+                  walkPhase: Number(me.walkPhase.toFixed(2))
+                }).catch(() => {});
+              }
+              const data = await fbRequest(`/duels/${this.roomCode}`);
+              if (!data || !this.active) return;
+              if (this.mode === 'host' && this.phase === 'waiting' && data.status === 'fighting') {
+                this.p2Name = data.guestName || '게스트';
+                this.startFight();
+                return;
+              }
+              if (this.phase === 'fighting') {
+                const oppSlot = this.mySlot === 'p1' ? 'p2' : 'p1';
+                const opp = this.mySlot === 'p1' ? this.p2 : this.p1;
+                const remoteOpp = data[oppSlot];
+                if (remoteOpp) {
+                  opp.x = remoteOpp.x;
+                  opp.y = remoteOpp.y;
+                  opp.vx = remoteOpp.vx || 0;
+                  opp.dir = remoteOpp.dir || opp.dir;
+                  opp.atkTimer = remoteOpp.atkTimer || 0;
+                  opp.walkPhase = remoteOpp.walkPhase || 0;
+                  if (typeof remoteOpp.hp === 'number') opp.hp = Math.min(opp.hp, remoteOpp.hp);
+                }
+                if (data.hits && typeof data.hits === 'object') {
+                  Object.entries(data.hits).forEach(([hid, h]) => {
+                    if (this.seenHitIds.has(hid)) return;
+                    this.seenHitIds.add(hid);
+                    if (h.target === this.mySlot) {
+                      const me = this.mySlot === 'p1' ? this.p1 : this.p2;
+                      me.hp = Math.max(0, me.hp - (h.dmg || 13));
+                      me.hurtTimer = 10;
+                      me.vx = (h.kbDir || 1) * 6;
+                      this.spawnHitFx(me.x, me.y, h.dmg || 13, '#fb7185');
+                      SoundFX.flex();
+                    }
+                  });
+                }
+              }
+            } catch (_) {}
+          }, 90);
+        },
+
+        cleanup() {
+          this.active = false;
+          this.phase = 'idle';
+          if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+          if (this.syncTimer) { clearInterval(this.syncTimer); this.syncTimer = null; }
+        },
+
+        closeModal() {
+          this.cleanup();
+          const m = document.getElementById('modalStickman');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (!StickmanDuel.active) return;
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', ' '].includes(e.key) || e.code === 'Space') {
+          e.preventDefault();
+        }
+        if (e.key === 'ArrowLeft') StickmanDuel.keys.left = true;
+        if (e.key === 'ArrowRight') StickmanDuel.keys.right = true;
+        if (e.key === 'ArrowUp') StickmanDuel.keys.up = true;
+        if (e.code === 'Space' || e.key === ' ') StickmanDuel.keys.atk = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft') StickmanDuel.keys.left = false;
+        if (e.key === 'ArrowRight') StickmanDuel.keys.right = false;
+        if (e.key === 'ArrowUp') StickmanDuel.keys.up = false;
+        if (e.code === 'Space' || e.key === ' ') StickmanDuel.keys.atk = false;
+      });
+
+      const bindTouchBtn = (id, keyName) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const on = (e) => { e.preventDefault(); StickmanDuel.keys[keyName] = true; };
+        const off = () => { StickmanDuel.keys[keyName] = false; };
+        el.addEventListener('pointerdown', on);
+        el.addEventListener('pointerup', off);
+        el.addEventListener('pointerleave', off);
+        el.addEventListener('pointercancel', off);
+      };
+      bindTouchBtn('btnStickLeft', 'left');
+      bindTouchBtn('btnStickRight', 'right');
+      bindTouchBtn('btnStickJump', 'up');
+      bindTouchBtn('btnStickAtk', 'atk');
+
+      document.getElementById('btnDuelSolo').addEventListener('click', () => {
+        if (!requireLogin()) return;
+        const bet = Number(document.getElementById('selectDuelBet').value || 0);
+        if (ProfileStore.coins < bet) return showToast(`코인이 부족합니다! (필요: ${bet} 코인)`, 'warn');
+        StickmanDuel.openModal('solo', bet);
+      });
+
+      document.getElementById('btnDuelHost').addEventListener('click', async () => {
+        if (!requireLogin()) return;
+        const bet = Number(document.getElementById('selectDuelBet').value || 0);
+        if (ProfileStore.coins < bet) return showToast(`코인이 부족합니다! (필요: ${bet} 코인)`, 'warn');
+        const code = String(Math.floor(1000 + Math.random() * 9000));
+        try {
+          await fbRequest(`/duels/${code}`, 'PUT', {
+            bet,
+            hostName: App.myNickname || '호스트',
+            status: 'waiting',
+            p1: { x: 140, y: 254, vx: 0, dir: 1, hp: 100, atkTimer: 0, walkPhase: 0 },
+            createdAt: Date.now()
+          });
+          StickmanDuel.openModal('host', bet, code);
+        } catch (_) {
+          showToast('결투 방 생성 중 네트워크 오류가 발생했습니다.', 'warn');
+        }
+      });
+
+      document.getElementById('btnDuelJoin').addEventListener('click', async () => {
+        if (!requireLogin()) return;
+        const code = String(document.getElementById('inputDuelCode').value || '').trim();
+        if (!/^\d{4}$/.test(code)) return showToast('4자리 결투 방 코드를 입력하세요.', 'warn');
+        try {
+          const data = await fbRequest(`/duels/${code}`);
+          if (!data || data.status !== 'waiting') return showToast('입장 가능한 결투 방이 없습니다.', 'warn');
+          const bet = Number(data.bet || 0);
+          if (ProfileStore.coins < bet) return showToast(`방 배팅(${bet} 코인)보다 보유 코인이 부족합니다!`, 'warn');
+          await fbRequest(`/duels/${code}`, 'PATCH', {
+            status: 'fighting',
+            guestName: App.myNickname || '게스트',
+            p2: { x: 500, y: 254, vx: 0, dir: -1, hp: 100, atkTimer: 0, walkPhase: 0 }
+          });
+          StickmanDuel.openModal('guest', bet, code);
+          StickmanDuel.p1Name = data.hostName || '호스트';
+          StickmanDuel.p2Name = App.myNickname || '게스트';
+          document.getElementById('duelSubInfo').textContent = `${StickmanDuel.p1Name} vs ${StickmanDuel.p2Name} · ← → 이동 · ↑ 점프 · Space 공격`;
+        } catch (_) {
+          showToast('결투 방 참가 중 네트워크 오류가 발생했습니다.', 'warn');
+        }
+      });
+
+      document.getElementById('btnDuelRematch').addEventListener('click', () => {
+        if (StickmanDuel.mode === 'solo') {
+          if (ProfileStore.coins < StickmanDuel.bet) return showToast('코인이 부족합니다!', 'warn');
+          StickmanDuel.openModal('solo', StickmanDuel.bet);
+        }
+      });
+      document.getElementById('btnCloseStickman').addEventListener('click', () => StickmanDuel.closeModal());
+      document.getElementById('btnDuelExitResult').addEventListener('click', () => StickmanDuel.closeModal());
 
       document.getElementById('btnLeave').addEventListener('click', () => {
         notifyGuestLeave(false);
