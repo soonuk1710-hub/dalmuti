@@ -219,11 +219,446 @@
       animation: decreeEntrance 5.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
       box-shadow: 0 0 32px rgba(240, 192, 90, 0.45), inset 0 1px 0 rgba(255, 244, 204, 0.45), 0 10px 26px rgba(0, 0, 0, 0.85);
     }
-  </style>
+    .nick-royal_crystal {
+      background-image: linear-gradient(90deg, #67e8f9, #e0f2fe, #a78bfa, #f0abfc, #67e8f9);
+      filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.75));
+    }
+    @keyframes myTurnBeacon {
+      0%, 100% { box-shadow: 0 0 0 2px #f0c05a, 0 0 22px rgba(240, 192, 90, 0.55); }
+      50% { box-shadow: 0 0 0 3px #ffe58f, 0 0 34px rgba(240, 192, 90, 0.85); }
+    }
+    .my-turn-glow {
+      animation: myTurnBeacon 1.25s ease-in-out infinite;
+      border-color: #f0c05a !important;
+    }
+    @keyframes poopSplat {
+      0% { transform: translate(-50%, -40px) scale(0.3) rotate(-18deg); opacity: 0; }
+      20% { transform: translate(-50%, 0) scale(1.22) rotate(6deg); opacity: 1; }
+      35% { transform: translate(-50%, 0) scale(0.95) rotate(-3deg); opacity: 1; }
+      85% { transform: translate(-50%, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, 12px) scale(0.88); opacity: 0; }
+    }
+    .poop-bomb-banner {
+      animation: poopSplat 3.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+      box-shadow: 0 0 36px rgba(146, 64, 14, 0.65), 0 12px 28px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ===== Theme: Black (OLED Dark) ===== */
+    body.theme-black {
+      background-color: #050507;
+      background-image: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.08) 0%, transparent 55%);
+      color: #f8fafc;
+    }
+    body.theme-black #castleBackdrop { opacity: 0.14 !important; filter: grayscale(1); }
+    body.theme-black header {
+      background: linear-gradient(180deg, #0d0e12 0%, #07080b 100%) !important;
+      border-bottom-color: #2c313d !important;
+    }
+    body.theme-black .glass-panel {
+      background: linear-gradient(180deg, #111318 0%, #0a0b0e 100%);
+      border-color: #2f3542;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.85);
+    }
+    body.theme-black .glass-sub {
+      background: linear-gradient(180deg, #0b0c10 0%, #07080a 100%);
+      border-color: #232732;
+    }
+
+    /* ===== Theme: White (Light Parchment) ===== */
+    body.theme-white {
+      background-color: #f4f0e6;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(217, 160, 67, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(120, 90, 50, 0.045) 0px, rgba(120, 90, 50, 0.045) 1px, transparent 1px, transparent 28px);
+      color: #1f1a16;
+    }
+    body.theme-white #castleBackdrop { opacity: 0.07 !important; filter: invert(1) sepia(0.35); }
+    body.theme-white header {
+      background: linear-gradient(180deg, #ffffff 0%, #f3ece0 100%) !important;
+      border-bottom-color: #cbbba0 !important;
+      box-shadow: 0 4px 14px rgba(60, 45, 25, 0.1) !important;
+    }
+    body.theme-white header h1 { color: #3a2610 !important; text-shadow: none !important; }
+    body.theme-white .glass-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f8f4ec 100%) !important;
+      border-color: #c7b59a !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 16px rgba(60, 45, 25, 0.1) !important;
+    }
+    body.theme-white .glass-sub {
+      background: linear-gradient(180deg, #f3ede1 0%, #ebe2d2 100%) !important;
+      border-color: #cbb99e !important;
+      box-shadow: inset 0 1px 2px rgba(60, 45, 25, 0.07) !important;
+    }
+    /* Convert all dark container backgrounds (except table felt, cards, solid buttons, decree/toast) */
+    body.theme-white .bg-slate-900,
+    body.theme-white .bg-slate-800,
+    body.theme-white .bg-slate-800\/70,
+    body.theme-white .bg-slate-800\/80,
+    body.theme-white .bg-slate-700,
+    body.theme-white .bg-\[\#1a130f\],
+    body.theme-white .bg-\[\#140e0a\]\/80,
+    body.theme-white .bg-\[\#0f0b08\]\/75,
+    body.theme-white .bg-\[\#0f0b08\]\/80,
+    body.theme-white .bg-\[\#1a1520\]\/90,
+    body.theme-white .bg-\[\#1a1520\]\/95,
+    body.theme-white .bg-\[\#1b1410\],
+    body.theme-white .bg-\[\#1c1824\]\/90,
+    body.theme-white .bg-\[\#1d222e\]\/95,
+    body.theme-white .bg-\[\#231912\],
+    body.theme-white .bg-\[\#261a10\],
+    body.theme-white .bg-\[\#291e12\]\/95,
+    body.theme-white .bg-white\/5,
+    body.theme-white .bg-white\/10,
+    body.theme-white .bg-black\/25,
+    body.theme-white .bg-black\/30,
+    body.theme-white .bg-black\/40 {
+      background-color: #ebe3d5 !important;
+      border-color: #c7b59a !important;
+    }
+    body.theme-white input,
+    body.theme-white select {
+      background-color: #ffffff !important;
+      color: #1f1a16 !important;
+      border-color: #bfa988 !important;
+    }
+    /* High-contrast text overrides scoped away from cards, green felt, and overlay banners */
+    body.theme-white :not(.card-tile):not(.tavern-felt):not(#royalDecreeLayer):not(#toastContainer) {
+      --tw-text-opacity: 1;
+    }
+    body.theme-white .text-white,
+    body.theme-white .text-slate-100,
+    body.theme-white .text-slate-200,
+    body.theme-white .text-\[\#fff1d0\],
+    body.theme-white .text-\[\#ffe5a3\],
+    body.theme-white .text-\[\#ffe299\],
+    body.theme-white .text-\[\#ffe599\],
+    body.theme-white .text-\[\#f4ead8\],
+    body.theme-white .text-\[\#f7ebd4\],
+    body.theme-white .text-\[\#f5f2ed\],
+    body.theme-white .text-\[\#eef1fa\],
+    body.theme-white .text-\[\#edf7f2\],
+    body.theme-white .text-\[\#eff7f0\],
+    body.theme-white .text-\[\#f3effa\],
+    body.theme-white .text-\[\#faebf4\],
+    body.theme-white .text-\[\#fdf2e9\],
+    body.theme-white .text-\[\#fff0f4\] { color: #1f1a16 !important; }
+    body.theme-white .text-slate-300,
+    body.theme-white .text-slate-400,
+    body.theme-white .text-slate-500,
+    body.theme-white .text-\[\#b8a996\],
+    body.theme-white .text-\[\#a3927e\],
+    body.theme-white .text-\[\#8a7965\],
+    body.theme-white .text-\[\#d6c8b4\],
+    body.theme-white .text-\[\#d6d0c7\],
+    body.theme-white .text-\[\#ebd2a4\],
+    body.theme-white .text-\[\#d9cbb8\] { color: #524538 !important; }
+    body.theme-white .text-\[\#f0c05a\],
+    body.theme-white .text-amber-200,
+    body.theme-white .text-amber-300,
+    body.theme-white .text-amber-400,
+    body.theme-white .text-\[\#ffe58f\] { color: #9a5b00 !important; }
+    body.theme-white .text-emerald-200,
+    body.theme-white .text-emerald-400,
+    body.theme-white .text-\[\#7dd898\],
+    body.theme-white .text-\[\#c8e0d6\],
+    body.theme-white .text-\[\#b8decb\],
+    body.theme-white .text-\[\#9bc4b3\] { color: #065f46 !important; }
+    body.theme-white .text-indigo-300,
+    body.theme-white .text-\[\#d4daf5\],
+    body.theme-white .text-\[\#c5cbe8\],
+    body.theme-white .text-\[\#d4cceb\] { color: #4338ca !important; }
+    body.theme-white .text-\[\#c5dce8\] { color: #0369a1 !important; }
+    body.theme-white .text-\[\#cfd3de\] { color: #334155 !important; }
+    body.theme-white .text-\[\#ffd6eb\] { color: #9d174d !important; }
+    body.theme-white .text-\[\#faebf4\] { color: #4a1942 !important; }
+    body.theme-white .from-\[\#2b1a36\]\/95 {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fae8ff 100%) !important;
+      border-color: #db2777 !important;
+    }
+    body.theme-white .bg-\[\#e07aa8\]\/25 {
+      background-color: #fce7f3 !important;
+      border-color: #db2777 !important;
+    }
+    body.theme-white .bg-\[\#6388a3\]\/20 {
+      background-color: #e0f2fe !important;
+      border-color: #0284c7 !important;
+    }
+    body.theme-white .bg-\[\#7f74a6\]\/25 {
+      background-color: #ede9fe !important;
+      border-color: #6d28d9 !important;
+    }
+    body.theme-white .bg-\[\#6e7382\]\/30 {
+      background-color: #e2e8f0 !important;
+      border-color: #64748b !important;
+    }
+    body.theme-white .text-rose-200,
+    body.theme-white .text-rose-300,
+    body.theme-white .text-rose-400,
+    body.theme-white .text-\[\#f2d4dc\] { color: #9f1239 !important; }
+    body.theme-white .text-\[\#e6d9ed\] { color: #581c87 !important; }
+
+    /* Preserve white/light text on solid colored buttons, green tavern felt, cards, and overlay banners */
+    body.theme-white .bg-\[\#638b7a\],
+    body.theme-white .bg-\[\#6e77a8\],
+    body.theme-white .bg-\[\#a66877\],
+    body.theme-white .bg-\[\#5d8574\],
+    body.theme-white .bg-\[\#78350f\],
+    body.theme-white .bg-emerald-950\/60 { color: #ffffff !important; }
+    body.theme-white .bg-\[\#638b7a\] *,
+    body.theme-white .bg-\[\#6e77a8\] *,
+    body.theme-white .bg-\[\#a66877\] *,
+    body.theme-white .bg-\[\#5d8574\] *,
+    body.theme-white .bg-\[\#78350f\] * { color: #ffffff !important; }
+    body.theme-white .bg-\[\#c49a5c\]\/85,
+    body.theme-white .bg-\[\#f0c05a\],
+    body.theme-white .bg-amber-500 { color: #1a1106 !important; }
+    body.theme-white .tavern-felt .bg-black\/35 { background-color: rgba(0, 0, 0, 0.45) !important; }
+    body.theme-white .tavern-felt .text-white,
+    body.theme-white .tavern-felt .text-\[\#e6e0d0\],
+    body.theme-white .tavern-felt .text-\[\#b8decb\],
+    body.theme-white .tavern-felt .text-slate-200 { color: #f8fafc !important; }
+    body.theme-white .tavern-felt .text-\[\#f0c05a\] { color: #fde047 !important; }
+    body.theme-white #royalDecreeLayer *,
+    body.theme-white #toastContainer * { color: inherit; }
+    body.theme-white #royalDecreeLayer .text-\[\#fff7db\],
+    body.theme-white #royalDecreeLayer .text-\[\#ffe599\],
+    body.theme-white #royalDecreeLayer .text-\[\#fef08a\] { color: #fff7db !important; }
+    body.theme-white #royalDecreeLayer .text-\[\#fde047\] { color: #fde047 !important; }
+    body.theme-white .card-tile.text-white,
+    body.theme-white .card-tile .text-white { color: #ffffff !important; }
+    body.theme-white .card-tile.text-\[\#f2e8cf\],
+    body.theme-white .card-tile .text-\[\#f2e8cf\] { color: #f2e8cf !important; }
+    body.theme-white .card-tile.text-\[\#dce3f7\],
+    body.theme-white .card-tile .text-\[\#dce3f7\] { color: #dce3f7 !important; }
+    body.theme-white .card-tile.text-\[\#ffe6a3\],
+    body.theme-white .card-tile .text-\[\#ffe6a3\] { color: #ffe6a3 !important; }
+    body.theme-white .card-tile.text-\[\#fff3d6\],
+    body.theme-white .card-tile .text-\[\#fff3d6\] { color: #fff3d6 !important; }
+    body.theme-white .card-tile.text-\[\#e3fcff\],
+    body.theme-white .card-tile .text-\[\#e3fcff\] { color: #e3fcff !important; }
+    body.theme-white .card-tile.text-\[\#f7d4eb\],
+    body.theme-white .card-tile .text-\[\#f7d4eb\] { color: #f7d4eb !important; }
+    body.theme-white #myTurnIndicatorPill { background-color: #f0c05a !important; color: #1a1106 !important; }
+    body.theme-white #textTurnBanner.border-\[\#f0c05a\] { background-color: #fef3c7 !important; color: #78350f !important; }
+
+    /* ===== Theme: Excel (Stealth Office Mode - 100 Games Unlock) ===== */
+    body.theme-excel {
+      font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif !important;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+        linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+      background-size: 96px 26px;
+      color: #111827;
+    }
+    body.theme-excel #castleBackdrop,
+    body.theme-excel .tavern-prop-deco { display: none !important; }
+    body.theme-excel #excelFormulaBar { display: flex !important; }
+    body.theme-excel header {
+      background: #217346 !important;
+      border-bottom: 1px solid #185c37 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    body.theme-excel header h1,
+    body.theme-excel header h1.text-\[\#ffe5a3\],
+    body.theme-excel header p,
+    body.theme-excel header p.text-slate-400 { color: #ffffff !important; text-shadow: none !important; }
+    body.theme-excel header button[id] {
+      background: rgba(255, 255, 255, 0.18) !important;
+      background-color: rgba(255, 255, 255, 0.18) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      color: #ffffff !important;
+      border-radius: 3px !important;
+    }
+    body.theme-excel header button[id] * { color: #ffffff !important; }
+    body.theme-excel .glass-panel {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    body.theme-excel .glass-sub {
+      background: #f8fafc !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    body.theme-excel .tavern-table-frame {
+      background: #f3f4f6 !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 2px !important;
+      padding: 8px !important;
+      box-shadow: none !important;
+    }
+    body.theme-excel .tavern-table-frame > span { display: none !important; }
+    body.theme-excel .tavern-felt {
+      background-color: #ffffff !important;
+      background-image:
+        linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+        linear-gradient(to bottom, #e5e7eb 1px, transparent 1px) !important;
+      background-size: 96px 26px !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    body.theme-excel .tavern-stitch { border: 1px solid #e5e7eb !important; border-radius: 2px !important; }
+    body.theme-excel .card-tile {
+      background: #f9fafb !important;
+      background-image: none !important;
+      border: 1px solid #9ca3af !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      color: #111827 !important;
+    }
+    body.theme-excel .card-tile * { color: #111827 !important; background-color: transparent !important; border-color: #d1d5db !important; }
+    body.theme-excel .card-tile.card-selected {
+      border: 2px solid #217346 !important;
+      box-shadow: 0 0 0 1px #217346 !important;
+      background: #ecfdf5 !important;
+    }
+    body.theme-excel .my-turn-glow,
+    body.theme-excel .turn-pulse {
+      animation: none !important;
+      border: 2px solid #217346 !important;
+      box-shadow: inset 0 0 0 1px #217346 !important;
+      background-color: #f0fdf4 !important;
+    }
+    body.theme-excel .bg-slate-900,
+    body.theme-excel .bg-slate-800,
+    body.theme-excel .bg-slate-800\/70,
+    body.theme-excel .bg-slate-800\/80,
+    body.theme-excel .bg-slate-700,
+    body.theme-excel .bg-\[\#1a130f\],
+    body.theme-excel .bg-\[\#140e0a\]\/80,
+    body.theme-excel .bg-\[\#0f0b08\]\/75,
+    body.theme-excel .bg-\[\#0f0b08\]\/80,
+    body.theme-excel .bg-\[\#1a1520\]\/90,
+    body.theme-excel .bg-\[\#1a1520\]\/95,
+    body.theme-excel .bg-\[\#1b1410\],
+    body.theme-excel .bg-\[\#1c1824\]\/90,
+    body.theme-excel .bg-\[\#1d222e\]\/95,
+    body.theme-excel .bg-\[\#231912\],
+    body.theme-excel .bg-\[\#261a10\],
+    body.theme-excel .bg-\[\#291e12\]\/95,
+    body.theme-excel .bg-white\/5,
+    body.theme-excel .bg-white\/10,
+    body.theme-excel .bg-black\/25,
+    body.theme-excel .bg-black\/30,
+    body.theme-excel .bg-black\/35,
+    body.theme-excel .bg-black\/40,
+    body.theme-excel .bg-slate-300\/20 {
+      background-color: #f3f4f6 !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 2px !important;
+    }
+    body.theme-excel .from-\[\#2b1a36\]\/95 {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fae8ff 100%) !important;
+      border-color: #db2777 !important;
+    }
+    body.theme-excel .bg-\[\#e07aa8\]\/25 { background-color: #fce7f3 !important; border-color: #db2777 !important; }
+    body.theme-excel .bg-\[\#6388a3\]\/20 { background-color: #e0f2fe !important; border-color: #0284c7 !important; }
+    body.theme-excel .bg-\[\#7f74a6\]\/25 { background-color: #ede9fe !important; border-color: #6d28d9 !important; }
+    body.theme-excel .bg-\[\#6e7382\]\/30 { background-color: #e2e8f0 !important; border-color: #64748b !important; }
+    body.theme-excel .bg-\[\#7a746c\]\/30 { background-color: #e5e7eb !important; border-color: #6b7280 !important; }
+    body.theme-excel .bg-\[\#c49a5c\]\/25,
+    body.theme-excel .bg-\[\#c49a5c\]\/20,
+    body.theme-excel .bg-\[\#c49a5c\]\/15,
+    body.theme-excel .bg-\[\#f0c05a\]\/25,
+    body.theme-excel .bg-\[\#f0c05a\]\/20 { background-color: #fef3c7 !important; border-color: #d97706 !important; }
+    body.theme-excel input,
+    body.theme-excel select {
+      background-color: #ffffff !important;
+      color: #111827 !important;
+      border: 1px solid #9ca3af !important;
+      border-radius: 2px !important;
+    }
+    body.theme-excel .text-white,
+    body.theme-excel .text-slate-100,
+    body.theme-excel .text-slate-200,
+    body.theme-excel .text-\[\#fff1d0\],
+    body.theme-excel .text-\[\#ffe5a3\],
+    body.theme-excel .text-\[\#ffe299\],
+    body.theme-excel .text-\[\#ffe599\],
+    body.theme-excel .text-\[\#f4ead8\],
+    body.theme-excel .text-\[\#e6e0d0\],
+    body.theme-excel .text-\[\#f7ebd4\],
+    body.theme-excel .text-\[\#faebf4\],
+    body.theme-excel .text-\[\#f5f2ed\],
+    body.theme-excel .text-\[\#eef1fa\] { color: #111827 !important; }
+    body.theme-excel .text-slate-300,
+    body.theme-excel .text-slate-400,
+    body.theme-excel .text-slate-500,
+    body.theme-excel .text-\[\#b8a996\],
+    body.theme-excel .text-\[\#a3927e\],
+    body.theme-excel .text-\[\#8a7965\],
+    body.theme-excel .text-\[\#d6c8b4\],
+    body.theme-excel .text-\[\#d6d0c7\],
+    body.theme-excel .text-\[\#ebd2a4\],
+    body.theme-excel .text-\[\#cbd5e1\],
+    body.theme-excel .text-\[\#d9cbb8\],
+    body.theme-excel .text-\[\#e09d6b\] { color: #374151 !important; }
+    body.theme-excel .text-\[\#f0c05a\],
+    body.theme-excel .text-amber-200,
+    body.theme-excel .text-amber-300,
+    body.theme-excel .text-amber-400,
+    body.theme-excel .text-\[\#ffe58f\],
+    body.theme-excel .text-\[\#fff3b0\] { color: #854d0e !important; }
+    body.theme-excel .text-\[\#7dd898\],
+    body.theme-excel .text-emerald-200,
+    body.theme-excel .text-emerald-400,
+    body.theme-excel .text-\[\#b8decb\],
+    body.theme-excel .text-\[\#a3c7b8\],
+    body.theme-excel .text-\[\#9bc4b3\],
+    body.theme-excel .text-\[\#c8e0d6\],
+    body.theme-excel .text-\[\#a8cbb8\] { color: #166534 !important; }
+    body.theme-excel .text-indigo-300,
+    body.theme-excel .text-\[\#d4cceb\],
+    body.theme-excel .text-\[\#d4daf5\],
+    body.theme-excel .text-\[\#c5cbe8\],
+    body.theme-excel .text-\[\#b4bce0\] { color: #3730a3 !important; }
+    body.theme-excel .text-\[\#c5dce8\] { color: #0369a1 !important; }
+    body.theme-excel .text-\[\#cfd3de\] { color: #334155 !important; }
+    body.theme-excel .text-\[\#ffd6eb\] { color: #9d174d !important; }
+    body.theme-excel .text-\[\#e6d9ed\] { color: #581c87 !important; }
+    body.theme-excel .text-rose-200,
+    body.theme-excel .text-rose-300,
+    body.theme-excel .text-rose-400,
+    body.theme-excel .text-\[\#f2d4dc\] { color: #9f1239 !important; }
+    body.theme-excel .medieval-crest-btn,
+    body.theme-excel .bg-\[\#c49a5c\]\/85,
+    body.theme-excel .bg-\[\#c49a5c\],
+    body.theme-excel .bg-\[\#5d8574\],
+    body.theme-excel .bg-\[\#638b7a\],
+    body.theme-excel .bg-\[\#6e77a8\],
+    body.theme-excel .bg-\[\#a66877\],
+    body.theme-excel .bg-\[\#78350f\],
+    body.theme-excel .bg-\[\#8f5c14\] {
+      background: #217346 !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border-color: #185c37 !important;
+      border-radius: 2px !important;
+      box-shadow: none !important;
+    }
+    body.theme-excel .medieval-crest-btn *,
+    body.theme-excel .bg-\[\#638b7a\] *,
+    body.theme-excel .bg-\[\#6e77a8\] *,
+    body.theme-excel .bg-\[\#a66877\] * { color: #ffffff !important; }
+    body.theme-excel #myTurnIndicatorPill { background-color: #217346 !important; color: #ffffff !important; border-color: #185c37 !important; animation: none !important; }
+    body.theme-excel #textTurnBanner.border-\[\#f0c05a\] { background-color: #dcfce7 !important; border-color: #217346 !important; color: #14532d !important; box-shadow: none !important; }
+    body.theme-excel #royalDecreeLayer .text-\[\#fff7db\],
+    body.theme-excel #royalDecreeLayer .text-\[\#ffe599\],
+    body.theme-excel #royalDecreeLayer .text-\[\#fef08a\],
+    body.theme-excel #royalDecreeLayer .text-\[\#fde047\] { color: #fff7db !important; }
+    body.theme-excel #royalDecreeLayer .text-\[\#cbd5e1\] { color: #e2e8f0 !important; }
+    body.theme-excel .special-nick,
+    body.theme-white .special-nick { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+    </style>
 </head>
 <body class="min-h-[100dvh] overflow-x-hidden pb-[env(safe-area-inset-bottom)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
   <!-- Pixel-Art Medieval Castle & Torchlight Backdrop -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-55">
+  <div id="castleBackdrop" aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-55">
     <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" class="h-full w-full" shape-rendering="crispEdges">
       <!-- Night Sky Gradient Bands -->
       <rect width="160" height="90" fill="#100c0a"/>
@@ -329,6 +764,9 @@
           <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
           <span>규칙</span>
         </button>
+        <button id="btnTheme" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="배경 테마 변경 (클래식 / 블랙 / 화이트)">
+          <span id="labelTheme">🎨 클래식</span>
+        </button>
         <button id="btnSound" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="효과음 켜기/끄기">
           <i id="iconSound" data-lucide="volume-2" class="h-3.5 w-3.5 text-emerald-400"></i>
         </button>
@@ -339,6 +777,13 @@
       </div>
     </div>
   </header>
+
+  <!-- Excel Stealth Formula Bar (visible only in Excel theme) -->
+  <div id="excelFormulaBar" class="hidden items-center gap-2 border-b border-[#cbd5e1] bg-[#f8fafc] px-3 py-1 text-[11px] text-[#374151]">
+    <span class="rounded border border-[#cbd5e1] bg-white px-2 py-0.5 font-mono font-bold text-[#111827]">A1</span>
+    <span class="font-serif italic text-[#6b7280]">fx</span>
+    <span class="flex-1 truncate rounded border border-[#cbd5e1] bg-white px-2 py-0.5 font-mono text-[#111827]">=VLOOKUP(분기매출, $B$2:$G$48, 3, FALSE) · 2026_4분기_실적보고서.xlsx</span>
+  </div>
 
   <!-- Hover / Tap Info Popover -->
   <div id="infoPopover" class="glass-panel pointer-events-none fixed z-[70] hidden max-w-[290px] rounded-xl p-3 shadow-2xl transition-opacity duration-150">
@@ -382,13 +827,52 @@
             </p>
           </div>
 
-          <div class="glass-sub w-full max-w-sm rounded-xl p-4">
-            <label for="inputNickname" class="flex items-center gap-1.5 text-xs font-bold text-[#ebd2a4]">
-              <i data-lucide="feather" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-              <span>모험가 칭호 · 닉네임</span>
-            </label>
-            <input id="inputNickname" type="text" maxlength="20" placeholder="예: 대달무티" class="mt-2 w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 text-sm text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
-            <p id="nickSyncStatus" class="mt-2 text-[11px] text-[#a3927e]">왕국 테이블과 순위표 양피지에 새겨질 이름입니다. (닉네임별 클라우드 저장)</p>
+          <div id="accountCard" class="glass-sub w-full max-w-sm rounded-xl p-4">
+            <!-- Logged Out: Login / Register -->
+            <div id="authLoggedOutBox">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-xs font-bold text-[#ebd2a4]">
+                  <i data-lucide="key-round" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
+                  <span>모험가 계정 로그인</span>
+                </div>
+                <div class="flex rounded-lg border border-[#7d5f34]/45 bg-[#0f0b08]/60 p-0.5 text-[11px]">
+                  <button id="tabAuthLogin" type="button" class="rounded-md bg-[#c49a5c] px-2.5 py-0.5 font-bold text-[#12141c] transition">로그인</button>
+                  <button id="tabAuthRegister" type="button" class="rounded-md px-2.5 py-0.5 font-bold text-slate-300 transition hover:text-white">신규 가입</button>
+                </div>
+              </div>
+
+              <div class="mt-2.5 space-y-2">
+                <input id="inputAuthNickname" type="text" maxlength="20" autocomplete="username" placeholder="닉네임 (예: 대달무티)" class="w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 text-sm text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
+                <div class="relative flex items-center">
+                  <input id="inputAuthPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="비밀번호 (숫자 4자리)" class="w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 pr-14 text-sm tracking-[0.25em] text-[#fff3d6] placeholder-[#7d6c5a] placeholder:tracking-normal focus:border-[#f0c05a] focus:outline-none" />
+                  <button id="btnTogglePinVis" type="button" class="absolute right-2 rounded px-1.5 py-0.5 text-[11px] font-bold text-slate-400 hover:text-[#f0c05a]">보기</button>
+                </div>
+                <button id="btnAuthSubmit" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#d6b278]/60 bg-gradient-to-b from-[#b88635] to-[#875e1c] px-3 py-2 text-xs font-extrabold text-[#fff8e6] transition hover:brightness-110">
+                  <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
+                  <span id="labelAuthSubmit">닉네임으로 로그인</span>
+                </button>
+              </div>
+              <p id="authStatusMsg" class="mt-2 text-[11px] text-[#a3927e]">닉네임 중복은 허용되지 않으며, 숫자 4자리 비밀번호로 계정이 보호됩니다.</p>
+            </div>
+
+            <!-- Logged In: Account Summary -->
+            <div id="authLoggedInBox" class="hidden">
+              <div class="flex items-center gap-3">
+                <div id="authAvatarPreview" class="shrink-0"></div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="authNickDisplay" class="truncate text-sm font-extrabold text-[#fff3d6]"></span>
+                    <span id="authMasterBadge" class="hidden rounded border border-[#f0c05a]/70 bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-extrabold text-[#ffe5a3]">👑 마스터</span>
+                  </div>
+                  <div id="authAccountSummary" class="mt-0.5 text-[11px] text-[#d9cbb8]"></div>
+                </div>
+              </div>
+              <div class="mt-3 flex gap-2">
+                <button id="btnAuthOpenProfile" type="button" class="flex-1 rounded-lg border border-[#7d5f34]/60 bg-[#291e12]/80 px-2.5 py-1.5 text-xs font-bold text-[#ffe5a3] transition hover:border-[#f0c05a]">캐릭·상점·업적</button>
+                <button id="btnAuthLogout" type="button" class="rounded-lg border border-slate-600/60 bg-slate-800/70 px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-slate-700">로그아웃</button>
+              </div>
+              <p id="nickSyncStatus" class="mt-2 text-[11px] text-[#a3927e]">클라우드 동기화 대기 중...</p>
+            </div>
           </div>
         </div>
       </div>
@@ -480,7 +964,7 @@
             <span class="text-lg">📜</span>
             <div>
               <h3 class="text-sm font-extrabold text-[#fff1d0]">왕실 의뢰 게시판 (일일 퀘스트)</h3>
-              <p class="text-[11px] text-[#b8a996]">매일 3개의 왕실 의뢰를 완수하고 추가 달무티 코인을 수확하세요.</p>
+              <p class="text-[11px] text-[#b8a996]">매일 4개의 왕실 의뢰를 완수하고 추가 달무티 코인을 수확하세요.</p>
             </div>
           </div>
           <span id="dailyQuestDate" class="rounded-md border border-[#7d5f34]/50 bg-[#140e0a]/80 px-2.5 py-1 text-[11px] font-bold text-[#f0c05a]"></span>
@@ -604,7 +1088,7 @@
 
         <div class="tavern-felt p-4 sm:p-6">
           <!-- Tabletop Props: 32x32 Pixel Deck & Mug (left) + Flickering Candelabra (right) -->
-          <div class="pointer-events-none mb-2 flex items-center justify-between sm:mb-0">
+          <div class="tavern-prop-deco pointer-events-none mb-2 flex items-center justify-between sm:mb-0">
             <div class="hidden items-center gap-2.5 sm:flex">
               <svg viewBox="0 0 32 32" class="h-10 w-10 drop-shadow-[2px_3px_0_rgba(0,0,0,0.55)]" shape-rendering="crispEdges">
                 <rect x="6" y="8" width="16" height="20" fill="#2b1b10"/>
@@ -660,9 +1144,10 @@
       </div>
 
       <!-- My Hand & Controls -->
-      <div class="glass-panel rounded-2xl p-4">
+      <div id="myHandPanel" class="glass-panel rounded-2xl p-4 transition-all">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="myTurnIndicatorPill" class="hidden animate-bounce rounded-md border border-[#f0c05a] bg-[#f0c05a] px-2 py-0.5 text-xs font-black text-[#1a1106] shadow-[0_0_12px_rgba(240,192,90,0.75)]">⚡ 지금 내 차례!</span>
             <span id="myRoleBadge" class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-amber-300">상인</span>
             <span class="text-sm font-bold text-white">내 손패 <span id="myHandCount" class="text-amber-400">0</span>장</span>
             <span id="selectionSummary" class="text-xs text-slate-400"></span>
@@ -887,6 +1372,10 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-[#b4bce0]">🏷️ 프로필 칭호</h4>
           <div id="customTitleGrid" class="mt-2 grid gap-2 sm:grid-cols-3"></div>
         </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#7dd898]">🎨 바탕화면 테마</h4>
+          <div id="customThemeGrid" class="mt-2 grid gap-2 sm:grid-cols-4"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -949,7 +1438,24 @@
       { id: 'ach_harvest',    name: '농노의 수확',      desc: '한 라운드에서 12(농노) 카드를 총 6장 이상 내고 탈출하세요.',           rewardType: 'title', rewardId: 'farmer',    rewardLabel: '칭호: 🌾 전설의 농부' },
       { id: 'ach_rich',       name: '펠리컨 마을 거물', desc: '보유 코인 1,000 코인 이상을 달성하세요.',                              rewardType: 'skin',  rewardId: 'spring_blossom', rewardLabel: '카드 스킨: 🌸 봄 벚꽃 농장' },
       { id: 'ach_poker_face', name: '포커 페이스',      desc: '한 라운드에서 어릿광대(13)를 2회 이상 사용하고 탈출하세요.',           rewardType: 'title', rewardId: 'polychrome',rewardLabel: '칭호: 🃏 폴리크롬 조커' },
-      { id: 'ach_pacifist',   name: '자비로운 승자',    desc: '3장 이상 동시 제출(쾅!) 없이 1위(위대한 달무티)를 달성하세요.',        rewardType: 'nick',  rewardId: 'mercy_soul',rewardLabel: '닉네임: ❤️ 자비의 의지' }
+      { id: 'ach_pacifist',   name: '자비로운 승자',    desc: '3장 이상 동시 제출(쾅!) 없이 1위(위대한 달무티)를 달성하세요.',        rewardType: 'nick',  rewardId: 'mercy_soul',rewardLabel: '닉네임: ❤️ 자비의 의지' },
+      { id: 'ach_poop',       name: '히히 똥 투하',     desc: '"히히 똥" 증강으로 모두에게 거대한 똥을 투하하세요.',                  rewardType: 'title', rewardId: 'poop_king', rewardLabel: '칭호: 💩 똥테러범' },
+      { id: 'ach_fashion',    name: '패셔니스타',       desc: '아바타 상점에서 코디 파츠나 코스튬을 3개 이상 구매하세요.',            rewardType: 'title', rewardId: 'cosplayer', rewardLabel: '칭호: 🎭 코디 장인' },
+      { id: 'ach_royal_skin', name: '황금빛 서고',      desc: '총 20판의 게임을 완료하세요.',                                         rewardType: 'nick',  rewardId: 'royal_crystal', rewardLabel: '닉네임: 💎 로열 크리스탈' },
+      { id: 'ach_decree3',    name: '왕실의 확성기',    desc: '위대한 달무티(1위)로서 어명 채팅을 3회 이상 내리세요.',                rewardType: 'title', rewardId: 'chat_ruler', rewardLabel: '칭호: 📢 왕실 스피커' },
+      { id: 'ach_all_clean',  name: '완벽주의자',       desc: '패스 0회 · 어릿광대 미사용으로 1위(위대한 달무티)를 달성하세요.',      rewardType: 'title', rewardId: 'perfect_king', rewardLabel: '칭호: 💎 퍼펙트 달무티' },
+      { id: 'ach_full_house', name: '한 방에 쓸어버려', desc: '한 번에 같은 계급 6장 이상을 동시에 투하하세요.',                     rewardType: 'nick',  rewardId: 'thunder_lord', rewardLabel: '닉네임: ⚡ 천둥의 지배자' },
+      { id: 'ach_peon_miracle', name: '밑바닥의 기적',  desc: '직전 라운드 농노(꼴찌)로 시작해 어릿광대 없이 1위를 달성하세요.',     rewardType: 'title', rewardId: 'iron_peon',    rewardLabel: '칭호: 🔥 불굴의 농노' },
+      { id: 'ach_collector',  name: '코스튬 부자',      desc: '상점에서 1,500 코인 특별 코스튬을 2개 이상 보유하세요.',                rewardType: 'nick',  rewardId: 'star_collector', rewardLabel: '닉네임: 🌟 별빛 컬렉터' },
+      { id: 'ach_50_games',   name: '달무티의 전설',    desc: '총 50판의 게임을 완료하세요.',                                         rewardType: 'title', rewardId: 'living_legend', rewardLabel: '칭호: 👑 살아있는 전설' },
+      { id: 'ach_flawless_emperor', name: '무결점 황제',  desc: '6인 이상 방에서 농노로 시작해 세금 2장을 바친 뒤, 패스·어릿광대 0회로 1위 달성!', rewardType: 'title', rewardId: 'flawless_emperor', rewardLabel: '칭호: 👑 무결점 황제' },
+      { id: 'ach_great_rev_win',    name: '대혁명 원툴',  desc: '직접 역전 대혁명을 선언하고 그 라운드에서 1위까지 완주하세요.',        rewardType: 'title', rewardId: 'great_rev',     rewardLabel: '칭호: 🔥 대혁명가' },
+      { id: 'ach_bomb_defuser',     name: '폭탄 해체반',  desc: '혼돈 모드에서 손패가 15장 이상으로 불어난 상태에서 1위로 탈출하세요.', rewardType: 'nick',  rewardId: 'bomb_defuser',  rewardLabel: '닉네임: 💣 폭탄 해체반' },
+      { id: 'ach_speedrun',         name: '스피드런 마스터', desc: '8초 스피드전 법칙에서 시간 초과 자동 패스 없이 1위를 달성하세요.', rewardType: 'title', rewardId: 'speedrun',      rewardLabel: '칭호: ⚡ 스피드런' },
+      { id: 'ach_no_jester_circus', name: '광대 없는 서커스', desc: '광대 대방출 법칙에서 어릿광대를 1장도 쓰지 않고 1위를 달성하세요.', rewardType: 'title', rewardId: 'circus_master', rewardLabel: '칭호: 🃏 서커스 단장' },
+      { id: 'ach_dynasty3',         name: '3연속 달무티', desc: '같은 게임 세션에서 3라운드 연속 1위(위대한 달무티)를 유지하세요.',    rewardType: 'nick',  rewardId: 'dynasty_gold',  rewardLabel: '닉네임: 🏆 불멸의 왕조' },
+      { id: 'ach_brick12',          name: '12장 벽돌 장인', desc: '한 라운드에서 10~12 하위 카드만 12장 이상 내고 3위 이내로 탈출하세요.', rewardType: 'title', rewardId: 'brick_master',  rewardLabel: '칭호: 🧱 벽돌 장인' },
+      { id: 'ach_100_games',        name: '월급 루팡의 전설', desc: '총 100판의 게임을 완료하세요.', rewardType: 'theme', rewardId: 'excel', rewardLabel: '테마: 📊 몰컴 엑셀 테마' }
     ];
 
     const NICK_EFFECTS = {
@@ -961,7 +1467,12 @@
       moon_star:  { name: '달빛 별빛',      cls: 'nick-moon_star',  pre: '🌙', post: '⭐' },
       crown_gold: { name: '황금 왕관 테두리', cls: 'nick-crown_gold', pre: '👑', post: '✨' },
       fire_neon:  { name: '불꽃 네온',      cls: 'nick-fire_neon',  pre: '🔥', post: '🔥' },
-      mercy_soul: { name: '자비의 의지',      cls: 'nick-mercy_soul', pre: '❤️', post: '✨' }
+      mercy_soul:    { name: '자비의 의지',      cls: 'nick-mercy_soul',    pre: '❤️', post: '✨' },
+      royal_crystal:  { name: '로열 크리스탈',    cls: 'nick-royal_crystal',  pre: '💎', post: '👑' },
+      thunder_lord:   { name: '천둥의 지배자',    cls: 'nick-fire_rev',       pre: '⚡', post: '⚡' },
+      star_collector: { name: '별빛 컬렉터',      cls: 'nick-moon_star',      pre: '🌟', post: '🧸' },
+      bomb_defuser:   { name: '폭탄 해체반',      cls: 'nick-fire_neon',      pre: '💣', post: '💥' },
+      dynasty_gold:   { name: '불멸의 왕조',      cls: 'nick-gold_crown',     pre: '🏆', post: '👑' }
     };
 
     const CARD_SKINS = {
@@ -983,7 +1494,18 @@
       underdog:   { name: '🗡️ 하극상',  badge: '🗡️ 하극상' },
       rev_master: { name: '🔄 역전 장인', badge: '🔄 역전 장인' },
       farmer:     { name: '🌾 전설의 농부', badge: '🌾 전설의 농부' },
-      polychrome: { name: '🃏 폴리크롬 조커', badge: '🃏 폴리크롬 조커' }
+      polychrome: { name: '🃏 폴리크롬 조커', badge: '🃏 폴리크롬 조커' },
+      poop_king:  { name: '💩 똥테러범', badge: '💩 똥테러범' },
+      cosplayer:  { name: '🎭 코디 장인', badge: '🎭 코디 장인' },
+      chat_ruler:    { name: '📢 왕실 스피커', badge: '📢 왕실 스피커' },
+      perfect_king:  { name: '💎 퍼펙트 달무티', badge: '💎 퍼펙트 달무티' },
+      iron_peon:     { name: '🔥 불굴의 농노', badge: '🔥 불굴의 농노' },
+      living_legend:    { name: '👑 살아있는 전설', badge: '👑 살아있는 전설' },
+      flawless_emperor: { name: '👑 무결점 황제',   badge: '👑 무결점 황제' },
+      great_rev:        { name: '🔥 대혁명가',      badge: '🔥 대혁명가' },
+      speedrun:         { name: '⚡ 스피드런',      badge: '⚡ 스피드런' },
+      circus_master:    { name: '🃏 서커스 단장',   badge: '🃏 서커스 단장' },
+      brick_master:     { name: '🧱 벽돌 장인',     badge: '🧱 벽돌 장인' }
     };
 
     const DEFAULT_AVATAR = { bg: 'slate', skin: 'light', eyes: 'normal', outfit: 'peon', hat: 'hair_brown', prop: 'none', pet: 'none', costume: 'none' };
@@ -1104,14 +1626,42 @@
         momonga:   { name: '모몽가',         price: 1500, svg: '<rect x="7" y="7" width="4" height="4" fill="#cbd5e1"/><rect x="21" y="7" width="4" height="4" fill="#cbd5e1"/><rect x="2" y="16" width="6" height="10" fill="#e2e8f0"/><rect x="8" y="9" width="16" height="13" fill="#ffffff"/><rect x="7" y="12" width="18" height="8" fill="#ffffff"/><rect x="9" y="21" width="14" height="8" fill="#e2e8f0"/><rect x="11" y="21" width="10" height="7" fill="#ffffff"/><rect x="10" y="13" width="3" height="3" fill="#1e293b"/><rect x="19" y="13" width="3" height="3" fill="#1e293b"/><rect x="11" y="13" width="1" height="1" fill="#ffffff"/><rect x="20" y="13" width="1" height="1" fill="#ffffff"/><rect x="9" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="21" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="14" y="16" width="4" height="1" fill="#1e293b"/>' },
         kurimanju: { name: '쿠리만주',       price: 1500, svg: '<rect x="9" y="7" width="14" height="4" fill="#92400e"/><rect x="8" y="9" width="16" height="4" fill="#78350f"/><rect x="8" y="12" width="16" height="10" fill="#fef3c7"/><rect x="9" y="21" width="14" height="8" fill="#fef3c7"/><rect x="7" y="22" width="2" height="4" fill="#fef3c7"/><rect x="23" y="22" width="2" height="4" fill="#fef3c7"/><rect x="10" y="15" width="3" height="1" fill="#1e293b"/><rect x="19" y="15" width="3" height="1" fill="#1e293b"/><rect x="14" y="17" width="4" height="1" fill="#78350f"/><rect x="24" y="20" width="4" height="6" fill="#22c55e"/><rect x="25" y="19" width="2" height="1" fill="#cbd5e1"/>' },
         rakko:       { name: '랏코',             price: 1500, svg: '<rect x="8" y="7" width="3" height="3" fill="#94a3b8"/><rect x="21" y="7" width="3" height="3" fill="#94a3b8"/><rect x="8" y="9" width="16" height="13" fill="#cbd5e1"/><rect x="10" y="13" width="12" height="7" fill="#f1f5f9"/><rect x="8" y="21" width="16" height="8" fill="#3b82f6"/><rect x="10" y="21" width="12" height="8" fill="#cbd5e1"/><rect x="11" y="14" width="2" height="2" fill="#1e293b"/><rect x="19" y="14" width="2" height="2" fill="#1e293b"/><rect x="14" y="15" width="4" height="2" fill="#475569"/><rect x="18" y="12" width="3" height="1" fill="#ef4444"/><rect x="24" y="13" width="2" height="12" fill="#e2e8f0"/><rect x="23" y="22" width="4" height="2" fill="#facc15"/>' },
-        sans:        { name: '샌즈 (언더테일)',  price: 1500, svg: '<rect x="9" y="7" width="14" height="11" fill="#f8fafc"/><rect x="8" y="10" width="16" height="6" fill="#f8fafc"/><rect x="11" y="11" width="3" height="3" fill="#0f172a"/><rect x="18" y="11" width="3" height="3" fill="#0f172a"/><rect x="19" y="12" width="2" height="2" fill="#38bdf8"/><rect x="12" y="16" width="8" height="1" fill="#0f172a"/><rect x="13" y="15" width="1" height="2" fill="#0f172a"/><rect x="15" y="15" width="1" height="2" fill="#0f172a"/><rect x="17" y="15" width="1" height="2" fill="#0f172a"/><rect x="7" y="18" width="18" height="8" fill="#2563eb"/><rect x="12" y="18" width="8" height="8" fill="#e2e8f0"/><rect x="9" y="26" width="14" height="3" fill="#0f172a"/><rect x="10" y="29" width="4" height="2" fill="#f472b6"/><rect x="18" y="29" width="4" height="2" fill="#f472b6"/>' },
-        yeti:        { name: '예티 (메이플)',    price: 1500, svg: '<rect x="10" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="19" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="6" y="8" width="20" height="20" fill="#f8fafc"/><rect x="5" y="12" width="22" height="13" fill="#e2e8f0"/><rect x="9" y="11" width="14" height="9" fill="#93c5fd"/><rect x="11" y="14" width="2" height="2" fill="#1e293b"/><rect x="19" y="14" width="2" height="2" fill="#1e293b"/><rect x="14" y="17" width="4" height="1" fill="#1e293b"/><rect x="8" y="28" width="5" height="2" fill="#cbd5e1"/><rect x="19" y="28" width="5" height="2" fill="#cbd5e1"/>' },
-        rock_spirit: { name: '돌의 정령 (메이플)',price: 1500, svg: '<rect x="15" y="3" width="2" height="4" fill="#22c55e"/><rect x="13" y="3" width="2" height="2" fill="#4ade80"/><rect x="17" y="4" width="2" height="2" fill="#4ade80"/><rect x="9" y="7" width="14" height="7" fill="#94a3b8"/><rect x="7" y="14" width="18" height="14" fill="#64748b"/><rect x="9" y="15" width="14" height="11" fill="#94a3b8"/><rect x="11" y="17" width="3" height="1" fill="#1e293b"/><rect x="18" y="17" width="3" height="1" fill="#1e293b"/><rect x="14" y="20" width="4" height="1" fill="#1e293b"/><rect x="12" y="24" width="8" height="2" fill="#475569"/>' },
-        krobus:      { name: '크로버스 (스듀)',  price: 1500, svg: '<rect x="10" y="6" width="3" height="3" fill="#0f172a"/><rect x="19" y="6" width="3" height="3" fill="#0f172a"/><rect x="9" y="8" width="14" height="21" fill="#0f172a"/><rect x="7" y="12" width="18" height="15" fill="#1e293b"/><rect x="10" y="10" width="12" height="17" fill="#090d16"/><rect x="11" y="14" width="2" height="2" fill="#ffffff"/><rect x="19" y="14" width="2" height="2" fill="#ffffff"/><rect x="13" y="18" width="6" height="1" fill="#e2e8f0"/><rect x="14" y="19" width="1" height="1" fill="#e2e8f0"/><rect x="17" y="19" width="1" height="1" fill="#e2e8f0"/>' },
-        kuromi:      { name: '쿠로미 (산리오)',  price: 1500, svg: '<rect x="7" y="3" width="4" height="6" fill="#18181b"/><rect x="21" y="3" width="4" height="6" fill="#18181b"/><rect x="8" y="7" width="16" height="14" fill="#18181b"/><rect x="14" y="8" width="4" height="3" fill="#f472b6"/><rect x="10" y="12" width="12" height="8" fill="#ffffff"/><rect x="11" y="14" width="2" height="2" fill="#18181b"/><rect x="19" y="14" width="2" height="2" fill="#18181b"/><rect x="15" y="17" width="2" height="1" fill="#f472b6"/><rect x="10" y="21" width="12" height="8" fill="#18181b"/><rect x="12" y="21" width="8" height="2" fill="#f472b6"/><rect x="14" y="23" width="4" height="5" fill="#ffffff"/>' },
-        cinnamoroll: { name: '시나모롤 (산리오)',price: 1500, svg: '<rect x="3" y="12" width="5" height="9" fill="#ffffff"/><rect x="24" y="12" width="5" height="9" fill="#ffffff"/><rect x="8" y="9" width="16" height="12" fill="#ffffff"/><rect x="10" y="21" width="12" height="8" fill="#ffffff"/><rect x="11" y="14" width="2" height="2" fill="#38bdf8"/><rect x="19" y="14" width="2" height="2" fill="#38bdf8"/><rect x="9" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="21" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="14" y="16" width="4" height="1" fill="#38bdf8"/>' },
-        pompompurin: { name: '폼폼푸린 (산리오)',price: 1500, svg: '<rect x="10" y="5" width="12" height="4" fill="#78350f"/><rect x="15" y="4" width="2" height="1" fill="#78350f"/><rect x="5" y="11" width="3" height="8" fill="#fde047"/><rect x="24" y="11" width="3" height="8" fill="#fde047"/><rect x="8" y="9" width="16" height="12" fill="#fef08a"/><rect x="9" y="21" width="14" height="8" fill="#fef08a"/><rect x="11" y="14" width="2" height="2" fill="#451a03"/><rect x="19" y="14" width="2" height="2" fill="#451a03"/><rect x="15" y="16" width="2" height="1" fill="#451a03"/><rect x="14" y="17" width="4" height="1" fill="#78350f"/>' },
-        pepe:        { name: '개구리 페페',      price: 1500, svg: '<rect x="9" y="7" width="5" height="4" fill="#4ade80"/><rect x="18" y="7" width="5" height="4" fill="#4ade80"/><rect x="7" y="10" width="18" height="12" fill="#4ade80"/><rect x="10" y="10" width="4" height="3" fill="#ffffff"/><rect x="18" y="10" width="4" height="3" fill="#ffffff"/><rect x="11" y="11" width="2" height="2" fill="#0f172a"/><rect x="19" y="11" width="2" height="2" fill="#0f172a"/><rect x="11" y="17" width="10" height="2" fill="#dc2626"/><rect x="13" y="16" width="6" height="1" fill="#ef4444"/><rect x="8" y="22" width="16" height="8" fill="#2563eb"/><rect x="11" y="22" width="10" height="3" fill="#4ade80"/>' }
+        sans:        { name: '샌즈',  price: 1500, svg: '<rect x="9" y="7" width="14" height="11" fill="#f8fafc"/><rect x="8" y="10" width="16" height="6" fill="#f8fafc"/><rect x="11" y="11" width="3" height="3" fill="#0f172a"/><rect x="18" y="11" width="3" height="3" fill="#0f172a"/><rect x="19" y="12" width="2" height="2" fill="#38bdf8"/><rect x="12" y="16" width="8" height="1" fill="#0f172a"/><rect x="13" y="15" width="1" height="2" fill="#0f172a"/><rect x="15" y="15" width="1" height="2" fill="#0f172a"/><rect x="17" y="15" width="1" height="2" fill="#0f172a"/><rect x="7" y="18" width="18" height="8" fill="#2563eb"/><rect x="12" y="18" width="8" height="8" fill="#e2e8f0"/><rect x="9" y="26" width="14" height="3" fill="#0f172a"/><rect x="10" y="29" width="4" height="2" fill="#f472b6"/><rect x="18" y="29" width="4" height="2" fill="#f472b6"/>' },
+        yeti:        { name: '예티',    price: 1500, svg: '<rect x="10" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="19" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="6" y="8" width="20" height="20" fill="#f8fafc"/><rect x="5" y="12" width="22" height="13" fill="#e2e8f0"/><rect x="9" y="11" width="14" height="9" fill="#93c5fd"/><rect x="11" y="14" width="2" height="2" fill="#1e293b"/><rect x="19" y="14" width="2" height="2" fill="#1e293b"/><rect x="14" y="17" width="4" height="1" fill="#1e293b"/><rect x="8" y="28" width="5" height="2" fill="#cbd5e1"/><rect x="19" y="28" width="5" height="2" fill="#cbd5e1"/>' },
+        rock_spirit: { name: '돌의 정령',price: 1500, svg: '<rect x="15" y="3" width="2" height="4" fill="#22c55e"/><rect x="13" y="3" width="2" height="2" fill="#4ade80"/><rect x="17" y="4" width="2" height="2" fill="#4ade80"/><rect x="9" y="7" width="14" height="7" fill="#94a3b8"/><rect x="7" y="14" width="18" height="14" fill="#64748b"/><rect x="9" y="15" width="14" height="11" fill="#94a3b8"/><rect x="11" y="17" width="3" height="1" fill="#1e293b"/><rect x="18" y="17" width="3" height="1" fill="#1e293b"/><rect x="14" y="20" width="4" height="1" fill="#1e293b"/><rect x="12" y="24" width="8" height="2" fill="#475569"/>' },
+        krobus:      { name: '크로버스',  price: 1500, svg: '<rect x="10" y="6" width="3" height="3" fill="#0f172a"/><rect x="19" y="6" width="3" height="3" fill="#0f172a"/><rect x="9" y="8" width="14" height="21" fill="#0f172a"/><rect x="7" y="12" width="18" height="15" fill="#1e293b"/><rect x="10" y="10" width="12" height="17" fill="#090d16"/><rect x="11" y="14" width="2" height="2" fill="#ffffff"/><rect x="19" y="14" width="2" height="2" fill="#ffffff"/><rect x="13" y="18" width="6" height="1" fill="#e2e8f0"/><rect x="14" y="19" width="1" height="1" fill="#e2e8f0"/><rect x="17" y="19" width="1" height="1" fill="#e2e8f0"/>' },
+        kuromi:      { name: '쿠로미',  price: 1500, svg: '<rect x="7" y="3" width="4" height="6" fill="#18181b"/><rect x="21" y="3" width="4" height="6" fill="#18181b"/><rect x="8" y="7" width="16" height="14" fill="#18181b"/><rect x="14" y="8" width="4" height="3" fill="#f472b6"/><rect x="10" y="12" width="12" height="8" fill="#ffffff"/><rect x="11" y="14" width="2" height="2" fill="#18181b"/><rect x="19" y="14" width="2" height="2" fill="#18181b"/><rect x="15" y="17" width="2" height="1" fill="#f472b6"/><rect x="10" y="21" width="12" height="8" fill="#18181b"/><rect x="12" y="21" width="8" height="2" fill="#f472b6"/><rect x="14" y="23" width="4" height="5" fill="#ffffff"/>' },
+        cinnamoroll: { name: '시나모롤',price: 1500, svg: '<rect x="3" y="12" width="5" height="9" fill="#ffffff"/><rect x="24" y="12" width="5" height="9" fill="#ffffff"/><rect x="8" y="9" width="16" height="12" fill="#ffffff"/><rect x="10" y="21" width="12" height="8" fill="#ffffff"/><rect x="11" y="14" width="2" height="2" fill="#38bdf8"/><rect x="19" y="14" width="2" height="2" fill="#38bdf8"/><rect x="9" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="21" y="16" width="2" height="1" fill="#f9a8d4"/><rect x="14" y="16" width="4" height="1" fill="#38bdf8"/>' },
+        pompompurin: { name: '폼폼푸린',price: 1500, svg: '<rect x="10" y="5" width="12" height="4" fill="#78350f"/><rect x="15" y="4" width="2" height="1" fill="#78350f"/><rect x="5" y="11" width="3" height="8" fill="#fde047"/><rect x="24" y="11" width="3" height="8" fill="#fde047"/><rect x="8" y="9" width="16" height="12" fill="#fef08a"/><rect x="9" y="21" width="14" height="8" fill="#fef08a"/><rect x="11" y="14" width="2" height="2" fill="#451a03"/><rect x="19" y="14" width="2" height="2" fill="#451a03"/><rect x="15" y="16" width="2" height="1" fill="#451a03"/><rect x="14" y="17" width="4" height="1" fill="#78350f"/>' },
+        pepe:        { name: '개구리 페페',      price: 1500, svg: '<rect x="9" y="7" width="5" height="4" fill="#4ade80"/><rect x="18" y="7" width="5" height="4" fill="#4ade80"/><rect x="7" y="10" width="18" height="12" fill="#4ade80"/><rect x="10" y="10" width="4" height="3" fill="#ffffff"/><rect x="18" y="10" width="4" height="3" fill="#ffffff"/><rect x="11" y="11" width="2" height="2" fill="#0f172a"/><rect x="19" y="11" width="2" height="2" fill="#0f172a"/><rect x="11" y="17" width="10" height="2" fill="#dc2626"/><rect x="13" y="16" width="6" height="1" fill="#ef4444"/><rect x="8" y="22" width="16" height="8" fill="#2563eb"/><rect x="11" y="22" width="10" height="3" fill="#4ade80"/>' },
+        shisa:       { name: '시사',    price: 1500, svg: '<rect x="7" y="6" width="4" height="4" fill="#f59e0b"/><rect x="21" y="6" width="4" height="4" fill="#f59e0b"/><rect x="8" y="8" width="16" height="14" fill="#fed7aa"/><rect x="7" y="11" width="18" height="8" fill="#fed7aa"/><rect x="9" y="7" width="14" height="3" fill="#fb923c"/><rect x="10" y="11" width="3" height="2" fill="#ea580c"/><rect x="19" y="11" width="3" height="2" fill="#ea580c"/><rect x="11" y="14" width="2" height="2" fill="#1e293b"/><rect x="19" y="14" width="2" height="2" fill="#1e293b"/><rect x="14" y="16" width="4" height="2" fill="#ef4444"/><rect x="9" y="22" width="14" height="7" fill="#fef3c7"/><rect x="11" y="21" width="10" height="2" fill="#dc2626"/>' },
+        tanjiro:     { name: '탄지로',    price: 1500, svg: '<rect x="8" y="5" width="16" height="6" fill="#7f1d1d"/><rect x="7" y="8" width="3" height="7" fill="#7f1d1d"/><rect x="22" y="8" width="3" height="7" fill="#7f1d1d"/><rect x="10" y="9" width="12" height="12" fill="#f5cfa8"/><rect x="11" y="10" width="2" height="2" fill="#dc2626"/><rect x="11" y="14" width="2" height="2" fill="#7f1d1d"/><rect x="19" y="14" width="2" height="2" fill="#7f1d1d"/><rect x="8" y="16" width="1" height="3" fill="#f8fafc"/><rect x="23" y="16" width="1" height="3" fill="#f8fafc"/><rect x="8" y="21" width="4" height="5" fill="#16a34a"/><rect x="12" y="21" width="4" height="5" fill="#18181b"/><rect x="16" y="21" width="4" height="5" fill="#16a34a"/><rect x="20" y="21" width="4" height="5" fill="#18181b"/><rect x="8" y="26" width="4" height="4" fill="#18181b"/><rect x="12" y="26" width="4" height="4" fill="#16a34a"/><rect x="16" y="26" width="4" height="4" fill="#18181b"/><rect x="20" y="26" width="4" height="4" fill="#16a34a"/>' },
+        nezuko:      { name: '네즈코',    price: 1500, svg: '<rect x="8" y="5" width="16" height="6" fill="#18181b"/><rect x="7" y="8" width="3" height="15" fill="#18181b"/><rect x="22" y="8" width="3" height="15" fill="#18181b"/><rect x="7" y="21" width="3" height="4" fill="#fb923c"/><rect x="22" y="21" width="3" height="4" fill="#fb923c"/><rect x="19" y="5" width="3" height="2" fill="#f472b6"/><rect x="10" y="9" width="12" height="12" fill="#fde2cc"/><rect x="11" y="13" width="2" height="3" fill="#ec4899"/><rect x="19" y="13" width="2" height="3" fill="#ec4899"/><rect x="13" y="17" width="6" height="3" fill="#22c55e"/><rect x="8" y="21" width="16" height="9" fill="#f472b6"/><rect x="12" y="21" width="8" height="9" fill="#18181b"/>' },
+        zenitsu:     { name: '젠이츠',    price: 1500, svg: '<rect x="8" y="5" width="16" height="6" fill="#facc15"/><rect x="7" y="7" width="3" height="5" fill="#f97316"/><rect x="22" y="7" width="3" height="5" fill="#f97316"/><rect x="10" y="9" width="12" height="12" fill="#f5cfa8"/><rect x="11" y="14" width="2" height="2" fill="#92400e"/><rect x="19" y="14" width="2" height="2" fill="#92400e"/><rect x="14" y="18" width="4" height="1" fill="#78350f"/><rect x="8" y="21" width="16" height="9" fill="#facc15"/><rect x="10" y="23" width="3" height="3" fill="#ffffff"/><rect x="19" y="24" width="3" height="3" fill="#ffffff"/><rect x="14" y="21" width="4" height="9" fill="#18181b"/>' },
+        pikachu:     { name: '피카츄',  price: 1500, svg: '<rect x="8" y="3" width="3" height="4" fill="#0f172a"/><rect x="21" y="3" width="3" height="4" fill="#0f172a"/><rect x="9" y="6" width="3" height="4" fill="#facc15"/><rect x="20" y="6" width="3" height="4" fill="#facc15"/><rect x="8" y="9" width="16" height="12" fill="#facc15"/><rect x="9" y="21" width="14" height="8" fill="#facc15"/><rect x="11" y="13" width="2" height="2" fill="#0f172a"/><rect x="19" y="13" width="2" height="2" fill="#0f172a"/><rect x="9" y="16" width="3" height="3" fill="#ef4444"/><rect x="20" y="16" width="3" height="3" fill="#ef4444"/><rect x="14" y="16" width="4" height="1" fill="#78350f"/><rect x="24" y="16" width="4" height="2" fill="#eab308"/><rect x="23" y="18" width="3" height="4" fill="#eab308"/>' },
+        snorlax:     { name: '잠만보',  price: 1500, svg: '<rect x="8" y="5" width="3" height="4" fill="#115e59"/><rect x="21" y="5" width="3" height="4" fill="#115e59"/><rect x="7" y="8" width="18" height="21" fill="#115e59"/><rect x="10" y="10" width="12" height="9" fill="#fef3c7"/><rect x="8" y="19" width="16" height="10" fill="#fef3c7"/><rect x="11" y="13" width="3" height="1" fill="#1e293b"/><rect x="18" y="13" width="3" height="1" fill="#1e293b"/><rect x="14" y="16" width="4" height="1" fill="#1e293b"/>' },
+        gengar:      { name: '팬텀',    price: 1500, svg: '<rect x="7" y="4" width="3" height="5" fill="#6b21a8"/><rect x="14" y="3" width="4" height="4" fill="#6b21a8"/><rect x="22" y="4" width="3" height="5" fill="#6b21a8"/><rect x="6" y="8" width="20" height="20" fill="#7e22ce"/><rect x="10" y="13" width="3" height="3" fill="#ef4444"/><rect x="19" y="13" width="3" height="3" fill="#ef4444"/><rect x="10" y="19" width="12" height="4" fill="#ffffff"/><rect x="12" y="19" width="1" height="4" fill="#7e22ce"/><rect x="16" y="19" width="1" height="4" fill="#7e22ce"/><rect x="20" y="19" width="1" height="4" fill="#7e22ce"/>' },
+        squirtle:    { name: '꼬부기',  price: 1500, svg: '<rect x="9" y="7" width="14" height="13" fill="#38bdf8"/><rect x="8" y="10" width="16" height="8" fill="#38bdf8"/><rect x="9" y="12" width="6" height="3" fill="#0f172a"/><rect x="17" y="12" width="6" height="3" fill="#0f172a"/><rect x="15" y="13" width="2" height="1" fill="#0f172a"/><rect x="14" y="17" width="4" height="1" fill="#0369a1"/><rect x="9" y="20" width="14" height="9" fill="#fde047"/><rect x="7" y="21" width="2" height="6" fill="#92400e"/><rect x="23" y="21" width="2" height="6" fill="#92400e"/>' },
+        levi:        { name: '리바이',  price: 1500, svg: '<rect x="9" y="6" width="14" height="5" fill="#0f172a"/><rect x="8" y="8" width="2" height="4" fill="#0f172a"/><rect x="22" y="8" width="2" height="4" fill="#0f172a"/><rect x="10" y="10" width="12" height="10" fill="#f5cfa8"/><rect x="11" y="13" width="3" height="2" fill="#1e293b"/><rect x="18" y="13" width="3" height="2" fill="#1e293b"/><rect x="14" y="17" width="4" height="1" fill="#78350f"/><rect x="7" y="20" width="18" height="10" fill="#15803d"/><rect x="11" y="20" width="10" height="10" fill="#78350f"/><rect x="14" y="20" width="4" height="4" fill="#f8fafc"/>' },
+        colossal_titan: { name: '초대형 거인', price: 1500, svg: '<rect x="9" y="4" width="14" height="16" fill="#b91c1c"/><rect x="11" y="6" width="10" height="2" fill="#fca5a5"/><rect x="10" y="11" width="3" height="3" fill="#fef08a"/><rect x="19" y="11" width="3" height="3" fill="#fef08a"/><rect x="11" y="16" width="10" height="3" fill="#f8fafc"/><rect x="13" y="16" width="1" height="3" fill="#7f1d1d"/><rect x="16" y="16" width="1" height="3" fill="#7f1d1d"/><rect x="19" y="16" width="1" height="3" fill="#7f1d1d"/><rect x="6" y="20" width="20" height="10" fill="#991b1b"/><rect x="10" y="22" width="12" height="2" fill="#f8fafc"/><rect x="11" y="25" width="10" height="2" fill="#f8fafc"/><rect x="4" y="6" width="2" height="4" fill="#e2e8f0"/><rect x="26" y="8" width="2" height="5" fill="#e2e8f0"/>' },
+        luffy:       { name: '루피',       price: 1500, svg: '<rect x="5" y="7" width="22" height="2" fill="#eab308"/><rect x="9" y="4" width="14" height="3" fill="#facc15"/><rect x="9" y="6" width="14" height="1" fill="#dc2626"/><rect x="10" y="9" width="12" height="11" fill="#f5cfa8"/><rect x="11" y="13" width="2" height="2" fill="#1e293b"/><rect x="19" y="13" width="2" height="2" fill="#1e293b"/><rect x="18" y="16" width="3" height="1" fill="#991b1b"/><rect x="13" y="17" width="6" height="2" fill="#ffffff"/><rect x="8" y="20" width="16" height="9" fill="#dc2626"/><rect x="13" y="20" width="6" height="9" fill="#f5cfa8"/><rect x="10" y="28" width="12" height="2" fill="#2563eb"/>' },
+        chopper:     { name: '쵸파',       price: 1500, svg: '<rect x="5" y="5" width="3" height="4" fill="#78350f"/><rect x="24" y="5" width="3" height="4" fill="#78350f"/><rect x="8" y="5" width="16" height="7" fill="#f472b6"/><rect x="6" y="10" width="20" height="2" fill="#ec4899"/><rect x="15" y="7" width="2" height="4" fill="#ffffff"/><rect x="14" y="8" width="4" height="2" fill="#ffffff"/><rect x="9" y="12" width="14" height="9" fill="#d97706"/><rect x="11" y="14" width="2" height="2" fill="#0f172a"/><rect x="19" y="14" width="2" height="2" fill="#0f172a"/><rect x="15" y="16" width="2" height="2" fill="#38bdf8"/><rect x="10" y="21" width="12" height="8" fill="#b45309"/>' },
+        zoro:        { name: '조로',       price: 1500, svg: '<rect x="9" y="6" width="14" height="5" fill="#16a34a"/><rect x="10" y="10" width="12" height="10" fill="#f5cfa8"/><rect x="11" y="13" width="2" height="2" fill="#1e293b"/><rect x="11" y="11" width="1" height="5" fill="#991b1b"/><rect x="19" y="13" width="2" height="2" fill="#1e293b"/><rect x="13" y="17" width="14" height="1" fill="#e2e8f0"/><rect x="8" y="20" width="16" height="10" fill="#15803d"/><rect x="8" y="25" width="16" height="3" fill="#dc2626"/>' },
+        totoro:      { name: '토토로',     price: 1500, svg: '<rect x="14" y="3" width="4" height="2" fill="#22c55e"/><rect x="15" y="5" width="2" height="2" fill="#15803d"/><rect x="9" y="5" width="3" height="5" fill="#64748b"/><rect x="20" y="5" width="3" height="5" fill="#64748b"/><rect x="7" y="9" width="18" height="20" fill="#64748b"/><rect x="9" y="17" width="14" height="11" fill="#fef3c7"/><rect x="11" y="12" width="2" height="2" fill="#ffffff"/><rect x="19" y="12" width="2" height="2" fill="#ffffff"/><rect x="12" y="12" width="1" height="1" fill="#0f172a"/><rect x="20" y="12" width="1" height="1" fill="#0f172a"/><rect x="15" y="14" width="2" height="1" fill="#1e293b"/><rect x="12" y="20" width="2" height="1" fill="#64748b"/><rect x="18" y="20" width="2" height="1" fill="#64748b"/>' },
+        kaonashi:    { name: '가오나시',   price: 1500, svg: '<rect x="9" y="5" width="14" height="25" fill="#0f172a"/><rect x="7" y="10" width="18" height="20" fill="#0f172a"/><rect x="11" y="7" width="10" height="12" fill="#f8fafc"/><rect x="12" y="11" width="2" height="2" fill="#1e293b"/><rect x="18" y="11" width="2" height="2" fill="#1e293b"/><rect x="12" y="9" width="2" height="1" fill="#a855f7"/><rect x="18" y="9" width="2" height="1" fill="#a855f7"/><rect x="12" y="14" width="2" height="2" fill="#a855f7"/><rect x="18" y="14" width="2" height="2" fill="#a855f7"/><rect x="14" y="17" width="4" height="1" fill="#1e293b"/>' },
+        creeper:     { name: '크리퍼',     price: 1500, svg: '<rect x="9" y="6" width="14" height="14" fill="#22c55e"/><rect x="11" y="10" width="3" height="3" fill="#0f172a"/><rect x="18" y="10" width="3" height="3" fill="#0f172a"/><rect x="14" y="13" width="4" height="3" fill="#0f172a"/><rect x="12" y="14" width="2" height="4" fill="#0f172a"/><rect x="18" y="14" width="2" height="4" fill="#0f172a"/><rect x="10" y="20" width="12" height="10" fill="#16a34a"/><rect x="11" y="22" width="2" height="2" fill="#4ade80"/><rect x="19" y="24" width="2" height="2" fill="#15803d"/>' },
+        steve:       { name: '스티브',     price: 1500, svg: '<rect x="9" y="6" width="14" height="4" fill="#451a03"/><rect x="9" y="10" width="14" height="10" fill="#deb085"/><rect x="11" y="13" width="1" height="2" fill="#ffffff"/><rect x="12" y="13" width="2" height="2" fill="#2563eb"/><rect x="18" y="13" width="2" height="2" fill="#2563eb"/><rect x="20" y="13" width="1" height="2" fill="#ffffff"/><rect x="14" y="16" width="4" height="2" fill="#78350f"/><rect x="8" y="20" width="16" height="10" fill="#06b6d4"/><rect x="10" y="28" width="12" height="2" fill="#1d4ed8"/>' },
+        ditto:       { name: '메타몽',     price: 1500, svg: '<rect x="10" y="8" width="12" height="4" fill="#c084fc"/><rect x="7" y="11" width="18" height="13" fill="#c084fc"/><rect x="5" y="15" width="22" height="11" fill="#c084fc"/><rect x="8" y="24" width="16" height="5" fill="#a855f7"/><rect x="11" y="14" width="2" height="2" fill="#0f172a"/><rect x="19" y="14" width="2" height="2" fill="#0f172a"/><rect x="12" y="18" width="8" height="1" fill="#0f172a"/><rect x="11" y="17" width="1" height="1" fill="#0f172a"/><rect x="20" y="17" width="1" height="1" fill="#0f172a"/>' },
+        eevee:       { name: '이브이',     price: 1500, svg: '<rect x="7" y="3" width="4" height="8" fill="#92400e"/><rect x="21" y="3" width="4" height="8" fill="#92400e"/><rect x="8" y="5" width="2" height="4" fill="#451a03"/><rect x="22" y="5" width="2" height="4" fill="#451a03"/><rect x="9" y="9" width="14" height="11" fill="#b45309"/><rect x="11" y="13" width="2" height="2" fill="#0f172a"/><rect x="19" y="13" width="2" height="2" fill="#0f172a"/><rect x="14" y="16" width="4" height="1" fill="#451a03"/><rect x="7" y="19" width="18" height="5" fill="#fef3c7"/><rect x="10" y="24" width="12" height="5" fill="#b45309"/>' },
+        kirby:       { name: '커비',       price: 1500, svg: '<rect x="9" y="8" width="14" height="16" fill="#f9a8d4"/><rect x="7" y="11" width="18" height="10" fill="#f9a8d4"/><rect x="5" y="15" width="3" height="4" fill="#f9a8d4"/><rect x="24" y="15" width="3" height="4" fill="#f9a8d4"/><rect x="12" y="12" width="2" height="4" fill="#1d4ed8"/><rect x="18" y="12" width="2" height="4" fill="#1d4ed8"/><rect x="12" y="12" width="2" height="1" fill="#ffffff"/><rect x="18" y="12" width="2" height="1" fill="#ffffff"/><rect x="9" y="16" width="2" height="1" fill="#f43f5e"/><rect x="21" y="16" width="2" height="1" fill="#f43f5e"/><rect x="15" y="17" width="2" height="2" fill="#be123c"/><rect x="9" y="24" width="5" height="3" fill="#dc2626"/><rect x="18" y="24" width="5" height="3" fill="#dc2626"/>' },
+        mario:       { name: '마리오',     price: 1500, svg: '<rect x="8" y="5" width="16" height="4" fill="#dc2626"/><rect x="6" y="8" width="20" height="2" fill="#dc2626"/><rect x="14" y="6" width="4" height="2" fill="#ffffff"/><rect x="10" y="10" width="12" height="10" fill="#f5cfa8"/><rect x="11" y="12" width="2" height="3" fill="#1e293b"/><rect x="19" y="12" width="2" height="3" fill="#1e293b"/><rect x="11" y="16" width="10" height="2" fill="#451a03"/><rect x="8" y="20" width="16" height="9" fill="#dc2626"/><rect x="10" y="22" width="12" height="7" fill="#2563eb"/><rect x="11" y="23" width="2" height="2" fill="#facc15"/><rect x="19" y="23" width="2" height="2" fill="#facc15"/>' },
+        hellokitty:  { name: '헬로키티',   price: 1500, svg: '<rect x="8" y="5" width="4" height="5" fill="#ffffff"/><rect x="20" y="5" width="4" height="5" fill="#ffffff"/><rect x="19" y="6" width="5" height="3" fill="#dc2626"/><rect x="21" y="7" width="1" height="1" fill="#facc15"/><rect x="7" y="9" width="18" height="12" fill="#ffffff"/><rect x="10" y="14" width="2" height="2" fill="#0f172a"/><rect x="20" y="14" width="2" height="2" fill="#0f172a"/><rect x="15" y="16" width="2" height="1" fill="#facc15"/><rect x="9" y="21" width="14" height="8" fill="#2563eb"/><rect x="12" y="21" width="8" height="3" fill="#dc2626"/>' },
+        mymelody:    { name: '마이멜로디', price: 1500, svg: '<rect x="8" y="2" width="4" height="7" fill="#f472b6"/><rect x="20" y="2" width="4" height="7" fill="#f472b6"/><rect x="7" y="8" width="18" height="13" fill="#f472b6"/><rect x="10" y="11" width="12" height="9" fill="#ffffff"/><rect x="11" y="14" width="2" height="2" fill="#0f172a"/><rect x="19" y="14" width="2" height="2" fill="#0f172a"/><rect x="15" y="16" width="2" height="1" fill="#facc15"/><rect x="10" y="21" width="12" height="8" fill="#f472b6"/><rect x="13" y="21" width="6" height="4" fill="#ffffff"/>' },
+        spongebob:   { name: '스폰지밥',   price: 1500, svg: '<rect x="8" y="6" width="16" height="16" fill="#facc15"/><rect x="10" y="9" width="5" height="5" fill="#ffffff"/><rect x="17" y="9" width="5" height="5" fill="#ffffff"/><rect x="12" y="11" width="2" height="2" fill="#0284c7"/><rect x="19" y="11" width="2" height="2" fill="#0284c7"/><rect x="11" y="17" width="10" height="2" fill="#7f1d1d"/><rect x="13" y="17" width="2" height="2" fill="#ffffff"/><rect x="17" y="17" width="2" height="2" fill="#ffffff"/><rect x="8" y="22" width="16" height="3" fill="#ffffff"/><rect x="15" y="22" width="2" height="4" fill="#dc2626"/><rect x="8" y="25" width="16" height="4" fill="#78350f"/>' },
+        patrick:     { name: '뚱이',       price: 1500, svg: '<rect x="13" y="4" width="6" height="4" fill="#fb7185"/><rect x="10" y="8" width="12" height="14" fill="#fb7185"/><rect x="8" y="15" width="16" height="8" fill="#fb7185"/><rect x="12" y="11" width="3" height="3" fill="#ffffff"/><rect x="17" y="11" width="3" height="3" fill="#ffffff"/><rect x="13" y="12" width="1" height="1" fill="#0f172a"/><rect x="18" y="12" width="1" height="1" fill="#0f172a"/><rect x="13" y="17" width="6" height="2" fill="#9f1239"/><rect x="8" y="23" width="16" height="6" fill="#84cc16"/><rect x="11" y="24" width="3" height="3" fill="#a855f7"/><rect x="18" y="25" width="3" height="3" fill="#a855f7"/>' },
+        golden_poop: { name: '황금 똥',    price: 1500, svg: '<rect x="14" y="4" width="4" height="4" fill="#fde047"/><rect x="11" y="8" width="10" height="5" fill="#facc15"/><rect x="8" y="13" width="16" height="7" fill="#eab308"/><rect x="6" y="20" width="20" height="8" fill="#ca8a04"/><rect x="11" y="15" width="2" height="3" fill="#ffffff"/><rect x="19" y="15" width="2" height="3" fill="#ffffff"/><rect x="12" y="16" width="1" height="2" fill="#0f172a"/><rect x="20" y="16" width="1" height="2" fill="#0f172a"/><rect x="13" y="22" width="6" height="2" fill="#78350f"/>' },
+        medieval_knight: { name: '중세 기사', price: 1500, svg: '<rect x="14" y="2" width="4" height="4" fill="#dc2626"/><rect x="9" y="6" width="14" height="13" fill="#94a3b8"/><rect x="11" y="11" width="10" height="2" fill="#0f172a"/><rect x="12" y="11" width="2" height="2" fill="#38bdf8"/><rect x="18" y="11" width="2" height="2" fill="#38bdf8"/><rect x="14" y="14" width="4" height="4" fill="#475569"/><rect x="7" y="19" width="18" height="11" fill="#64748b"/><rect x="10" y="20" width="12" height="9" fill="#cbd5e1"/><rect x="15" y="20" width="2" height="8" fill="#facc15"/>' },
+        tuxedo_jester: { name: '턱시도 광대', price: 1500, svg: '<rect x="8" y="5" width="8" height="4" fill="#dc2626"/><rect x="16" y="5" width="8" height="4" fill="#facc15"/><rect x="10" y="9" width="12" height="11" fill="#f8fafc"/><rect x="11" y="13" width="2" height="2" fill="#0f172a"/><rect x="19" y="13" width="2" height="2" fill="#0f172a"/><rect x="14" y="17" width="4" height="1" fill="#dc2626"/><rect x="8" y="20" width="16" height="10" fill="#18181b"/><rect x="13" y="20" width="6" height="8" fill="#ffffff"/><rect x="14" y="21" width="4" height="2" fill="#dc2626"/>' }
       }
     };
 
@@ -1172,7 +1722,11 @@
       { id: 'q_flex1',     title: '왕실의 자랑',     desc: '게임 중 비틱하기 1회 사용하기',   goal: 1, reward: 25 },
       { id: 'q_jester1',   title: '어릿광대의 무대', desc: '어릿광대(13) 카드 1회 이상 사용', goal: 1, reward: 30 },
       { id: 'q_top3',      title: '귀족 반열',       desc: '3위 이내로 라운드 탈출하기',      goal: 1, reward: 40 },
-      { id: 'q_peon_play', title: '농노의 반란',     desc: '12(농노) 카드 4장 이상 내기',     goal: 4, reward: 35 }
+      { id: 'q_peon_play', title: '농노의 반란',     desc: '12(농노) 카드 4장 이상 내기',     goal: 4, reward: 35 },
+      { id: 'q_aug1',      title: '증강의 지배자',   desc: '증강이 켜진 게임 1판 완료하기',   goal: 1, reward: 30 },
+      { id: 'q_win1',      title: '왕좌의 주인',     desc: '오늘 1위(위대한 달무티) 1회 달성', goal: 1, reward: 50 },
+      { id: 'q_chat1',     title: '선술집 수다',     desc: '채팅 또는 감정표현 2회 사용하기', goal: 2, reward: 25 },
+      { id: 'q_play5',     title: '달무티 마니아',   desc: '오늘 게임 5판 완료하기',         goal: 5, reward: 60 }
     ];
 
     function getDailyQuests() {
@@ -1181,7 +1735,7 @@
       for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) % 100000;
       const pool = [...QUEST_POOL];
       const chosen = [];
-      for (let i = 0; i < 3 && pool.length > 0; i++) {
+      for (let i = 0; i < 4 && pool.length > 0; i++) {
         const idx = (seed + i * 7) % pool.length;
         chosen.push(pool.splice(idx, 1)[0]);
       }
@@ -1262,10 +1816,204 @@
       });
     }
 
+    const MASTER_NICK = '운영자';
+    const MASTER_PIN = '8840';
+    const AUTH_STORAGE_KEY = 'dalmuti_auth_v1';
+
     function getProfileKey(nick) {
       const clean = String(nick || '플레이어').trim() || '플레이어';
       return encodeURIComponent(clean).replace(/\./g, '%2E');
     }
+
+    function isMasterNick(nick) {
+      return String(nick || '').trim() === MASTER_NICK;
+    }
+
+    function hashPin(nick, pin) {
+      const str = `dalmuti_pin_salt_2026:${String(nick || '').trim()}:${String(pin || '')}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 ^= (c + i);
+        h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+      }
+      return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+
+    const AuthStore = {
+      loggedIn: false,
+      nickname: '',
+      pinHash: '',
+      mode: 'login', // 'login' | 'register'
+      setSession(nick, pinHash) {
+        this.loggedIn = true;
+        this.nickname = nick;
+        this.pinHash = pinHash;
+        App.myNickname = nick;
+        try {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ nickname: nick, pinHash, loggedInAt: Date.now() }));
+          localStorage.setItem('dalmuti_nick', nick);
+        } catch (_) {}
+      },
+      clearSession() {
+        this.loggedIn = false;
+        this.nickname = '';
+        this.pinHash = '';
+        App.myNickname = '플레이어';
+        try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (_) {}
+      },
+      async register(rawNick, rawPin) {
+        const cleanNick = String(rawNick || '').trim();
+        const pin = String(rawPin || '').trim();
+        if (!cleanNick || cleanNick.length > 20) {
+          return { ok: false, msg: '닉네임은 1~20자로 입력해 주세요.' };
+        }
+        if (!/^\d{4}$/.test(pin)) {
+          return { ok: false, msg: '비밀번호는 반드시 숫자 4자리로 지정해 주세요.' };
+        }
+        if (isMasterNick(cleanNick)) {
+          return { ok: false, msg: '해당 닉네임은 시스템 예약 닉네임이라 가입할 수 없습니다.' };
+        }
+        const key = getProfileKey(cleanNick);
+        let existing = null;
+        try {
+          existing = await fbRequest(`/accounts/${key}`);
+        } catch (_) {
+          return { ok: false, msg: '서버에 연결할 수 없어 닉네임 중복 확인이 불가합니다.' };
+        }
+        if (existing && typeof existing === 'object') {
+          return { ok: false, msg: `'${cleanNick}'은(는) 이미 등록된 닉네임입니다. 본인 계정이면 [로그인]을 이용해 주세요.` };
+        }
+        const pHash = hashPin(cleanNick, pin);
+        const accPayload = {
+          nickname: cleanNick,
+          pinHash: pHash,
+          createdAt: Date.now()
+        };
+        try {
+          await fbRequest(`/accounts/${key}`, 'PUT', accPayload);
+          localStorage.setItem(`dalmuti_account_v1_${key}`, JSON.stringify(accPayload));
+        } catch (_) {
+          return { ok: false, msg: '계정 등록 중 네트워크 오류가 발생했습니다. 다시 시도해 주세요.' };
+        }
+        this.setSession(cleanNick, pHash);
+        await ProfileStore.syncWithRemote(cleanNick);
+        if (ProfileStore.updatedAt === 0) {
+          ProfileStore.save(true);
+        }
+        return { ok: true, msg: `'${cleanNick}' 계정이 생성되었습니다!` };
+      },
+      async login(rawNick, rawPin) {
+        const cleanNick = String(rawNick || '').trim();
+        const pin = String(rawPin || '').trim();
+        if (!cleanNick) {
+          return { ok: false, msg: '닉네임을 입력해 주세요.' };
+        }
+        if (!/^\d{4}$/.test(pin)) {
+          return { ok: false, msg: '비밀번호는 숫자 4자리로 입력해 주세요.' };
+        }
+        const key = getProfileKey(cleanNick);
+
+        // Reserved Master Account ("운영자" / 8840)
+        if (isMasterNick(cleanNick)) {
+          if (pin !== MASTER_PIN) {
+            return { ok: false, msg: '비밀번호(4자리 숫자)가 일치하지 않습니다.' };
+          }
+          const mHash = hashPin(MASTER_NICK, MASTER_PIN);
+          this.setSession(MASTER_NICK, mHash);
+          ProfileStore.load(MASTER_NICK);
+          ProfileStore.applyMasterUnlocks();
+          updateHeaderAchCount();
+          if (typeof fbRequest === 'function') {
+            fbRequest(`/accounts/${key}`, 'PUT', {
+              nickname: MASTER_NICK,
+              pinHash: mHash,
+              isMaster: true,
+              updatedAt: Date.now()
+            }).catch(() => {});
+          }
+          await ProfileStore.syncWithRemote(MASTER_NICK);
+          ProfileStore.applyMasterUnlocks();
+          ProfileStore.save(true);
+          updateHeaderAchCount();
+          return { ok: true, isMaster: true, msg: '👑 마스터 계정(운영자)으로 로그인했습니다. 모든 항목이 해금됩니다.' };
+        }
+
+        let remoteAcc = null;
+        let networkOk = true;
+        try {
+          remoteAcc = await fbRequest(`/accounts/${key}`);
+        } catch (_) {
+          networkOk = false;
+        }
+        if (!remoteAcc && !networkOk) {
+          try {
+            const cached = localStorage.getItem(`dalmuti_account_v1_${key}`);
+            if (cached) remoteAcc = JSON.parse(cached);
+          } catch (_) {}
+        }
+        if (!remoteAcc || typeof remoteAcc !== 'object') {
+          if (!networkOk) {
+            return { ok: false, msg: '네트워크 오류로 계정 확인에 실패했습니다.' };
+          }
+          return { ok: false, msg: `'${cleanNick}'은(는) 등록되지 않은 닉네임입니다. [신규 가입]으로 등록해 주세요.` };
+        }
+        const pHash = hashPin(cleanNick, pin);
+        if (remoteAcc.pinHash !== pHash) {
+          return { ok: false, msg: '비밀번호(4자리 숫자)가 일치하지 않습니다.' };
+        }
+        try { localStorage.setItem(`dalmuti_account_v1_${key}`, JSON.stringify(remoteAcc)); } catch (_) {}
+        this.setSession(cleanNick, pHash);
+        await ProfileStore.syncWithRemote(cleanNick);
+        return { ok: true, msg: `'${cleanNick}'님, 환영합니다!` };
+      },
+      async restoreSession() {
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (_) {}
+        if (!saved || !saved.nickname || !saved.pinHash) {
+          this.loggedIn = false;
+          return false;
+        }
+        const cleanNick = String(saved.nickname).trim();
+        const key = getProfileKey(cleanNick);
+        if (isMasterNick(cleanNick)) {
+          if (saved.pinHash !== hashPin(MASTER_NICK, MASTER_PIN)) {
+            this.clearSession();
+            return false;
+          }
+          this.setSession(MASTER_NICK, saved.pinHash);
+          ProfileStore.load(MASTER_NICK);
+          ProfileStore.applyMasterUnlocks();
+          updateHeaderAchCount();
+          await ProfileStore.syncWithRemote(MASTER_NICK);
+          ProfileStore.applyMasterUnlocks();
+          updateHeaderAchCount();
+          return true;
+        }
+        this.setSession(cleanNick, saved.pinHash);
+        ProfileStore.load(cleanNick);
+        updateHeaderAchCount();
+        try {
+          const remoteAcc = await fbRequest(`/accounts/${key}`);
+          if (!remoteAcc || remoteAcc.pinHash !== saved.pinHash) {
+            this.clearSession();
+            ProfileStore.resetToDefaults();
+            updateHeaderAchCount();
+            if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
+            showToast('계정 인증 정보가 만료되어 로그아웃되었습니다.', 'warn');
+            return false;
+          }
+        } catch (_) {}
+        await ProfileStore.syncWithRemote(cleanNick);
+        return true;
+      }
+    };
 
     function setNickSyncStatus(msg, tone = 'muted') {
       const el = document.getElementById('nickSyncStatus');
@@ -1303,6 +2051,19 @@
         this.dailyQuests = { date: getTodayDateStr(), progress: {}, claimed: [] };
         this.updatedAt = 0;
       },
+      isMaster() {
+        return typeof AuthStore !== 'undefined' && AuthStore.loggedIn && isMasterNick(this.currentNick);
+      },
+      applyMasterUnlocks() {
+        if (!this.isMaster()) return;
+        ACHIEVEMENTS.forEach(a => this.unlocked.add(a.id));
+        AVATAR_CATEGORIES.forEach(cat => {
+          const parts = AVATAR_PARTS[cat.key] || {};
+          Object.keys(parts).forEach(id => this.ownedParts.add(`${cat.key}:${id}`));
+        });
+        this.coins = Math.max(this.coins || 0, 999999);
+        this.gamesPlayed = Math.max(this.gamesPlayed || 0, 100);
+      },
       applyData(d) {
         this.unlocked = new Set(d.unlocked || []);
         this.gamesPlayed = d.gamesPlayed || 0;
@@ -1315,6 +2076,7 @@
           ? { date: today, progress: { ...(d.dailyQuests.progress || {}) }, claimed: [...(d.dailyQuests.claimed || [])] }
           : { date: today, progress: {}, claimed: [] };
         this.updatedAt = d.updatedAt || 0;
+        this.applyMasterUnlocks();
       },
       serialize() {
         return {
@@ -1350,6 +2112,7 @@
           }
         } catch (_) {}
         this.resetToDefaults();
+        this.applyMasterUnlocks();
       },
       save(pushRemote = true) {
         this.updatedAt = Date.now();
@@ -1388,8 +2151,10 @@
               } else {
                 fbRequest(`/profiles/${key}`, 'PUT', this.serialize()).catch(() => {});
               }
+              this.applyMasterUnlocks();
               updateHeaderAchCount();
               if (typeof window._refreshProfileModal === 'function') window._refreshProfileModal();
+              if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
               setNickSyncStatus(`☁️ '${target}' 클라우드 동기화 완료 (업적 ${this.unlocked.size} · ${this.coins} 코인)`, 'ok');
             } else if (this.updatedAt > 0) {
               fbRequest(`/profiles/${key}`, 'PUT', this.serialize()).catch(() => {});
@@ -1406,10 +2171,11 @@
         return p;
       },
       hasReward(type, id) {
-        if (id === 'none' || id === 'parchment') return true;
+        if (this.isMaster() || id === 'none' || id === 'parchment') return true;
         return ACHIEVEMENTS.some(a => a.rewardType === type && a.rewardId === id && this.unlocked.has(a.id));
       },
       hasPart(cat, id) {
+        if (this.isMaster()) return true;
         return this.ownedParts.has(`${cat}:${id}`);
       },
       unlock(achId) {
@@ -1677,7 +2443,9 @@
       { id: 'a67', tier: 'prism',  name: '영구 컷 (1회)', desc: '내 차례에 테이블에 깔린 카드와 상관없이 발동하면 즉시 트릭을 끊고 내 선공으로 전환합니다.', active: true },
       { id: 'a68', tier: 'silver', name: '주니모의 축복', desc: '12(농노) 카드를 낼 때마다 장당 +5 코인(라운드 최대 +30)을 즉시 수확합니다.' },
       { id: 'a69', tier: 'gold',   name: '고대 과일',     desc: '이 증강을 고른 채 라운드를 완료하면 수확 보너스 +40 코인을 추가 획득합니다.' },
-      { id: 'a70', tier: 'prism',  name: '마을 회관 번들', desc: '고위(1~4)·중위(5~8)·하위(9~12) 계급을 모두 1회 이상 내면 최약 카드 1장을 즉시 소멸시킵니다.' }
+      { id: 'a70', tier: 'prism',  name: '마을 회관 번들', desc: '고위(1~4)·중위(5~8)·하위(9~12) 계급을 모두 1회 이상 내면 최약 카드 1장을 즉시 소멸시킵니다.' },
+      { id: 'a71', tier: 'silver', name: '💩 히히 똥', desc: '아무 게임 능력은 없지만, 게임 중 언제든 화면 전체에 거대한 똥 이모지를 날려 모두를 도발할 수 있습니다!', active: true },
+      { id: 'a72', tier: 'silver', name: '💸 코인 뿌리기', desc: '아무 능력은 없지만, 보유 코인 10원을 소모해 화면 전체에 황금 코인 비를 내리며 재력을 과시할 수 있습니다!', active: true }
     ];
 
     const CHAOS_LAWS = [
@@ -1806,7 +2574,8 @@
       pass() { this.playTone(260, 0.09, 'sine', 0.05); },
       turn() { this.playTone(660, 0.12, 'sine', 0.06); setTimeout(() => this.playTone(880, 0.14, 'sine', 0.06), 90); },
       win()  { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, 0.18, 'triangle', 0.08), i * 85)); },
-      rev()  { [330, 440, 554, 659].forEach((f, i) => setTimeout(() => this.playTone(f, 0.2, 'sawtooth', 0.05), i * 70)); }
+      rev()  { [330, 440, 554, 659].forEach((f, i) => setTimeout(() => this.playTone(f, 0.2, 'sawtooth', 0.05), i * 70)); },
+      poop() { [190, 145, 110, 82].forEach((f, i) => setTimeout(() => this.playTone(f, 0.12, 'sawtooth', 0.09), i * 60)); }
     };
 
     // ==================== TOAST & CLIPBOARD ====================
@@ -1863,6 +2632,8 @@
       autoPassEnabled: true,
       autoPlayEnabled: false,
       lastSlamKey: '',
+      wasMyTurn: false,
+      decreeCount: 0,
       waitingNextRound: false,
       game: null,
       aiTimer: null,
@@ -1879,12 +2650,10 @@
     };
 
     try {
-      const saved = localStorage.getItem('dalmuti_nick');
-      if (saved) App.myNickname = saved;
       const savedAp = localStorage.getItem('dalmuti_autopass');
       if (savedAp !== null) App.autoPassEnabled = savedAp === '1';
     } catch (_) {}
-    ProfileStore.load(App.myNickname);
+    ProfileStore.resetToDefaults();
 
     // ==================== VIEW SWITCHING ====================
     function showView(name) {
@@ -2235,11 +3004,23 @@
           }
           if (room.lastFlex && room.lastFlex.id && !App.seenActionIds.has(room.lastFlex.id)) {
             App.seenActionIds.add(room.lastFlex.id);
-            showFlexOnPlayer(room.lastFlex.playerId, room.lastFlex.playerName, room.lastFlex.cards || []);
+            showFlexOnPlayer(room.lastFlex.playerId, room.lastFlex.playerName, room.lastFlex.cards || [], room.lastFlex.handCount);
           }
           if (room.lastChat && room.lastChat.id && !App.seenActionIds.has(room.lastChat.id)) {
             App.seenActionIds.add(room.lastChat.id);
             showDalmutiChat(room.lastChat.playerId, room.lastChat.playerName, room.lastChat.text || '', room.lastChat.isDalmuti);
+          }
+          if (room.lastPoop && room.lastPoop.id && !App.seenActionIds.has(room.lastPoop.id)) {
+            App.seenActionIds.add(room.lastPoop.id);
+            showPoopBomb(room.lastPoop.playerId, room.lastPoop.playerName);
+          }
+          if (room.lastCoinRain && room.lastCoinRain.id && !App.seenActionIds.has(room.lastCoinRain.id)) {
+            App.seenActionIds.add(room.lastCoinRain.id);
+            showCoinRain(room.lastCoinRain.playerId, room.lastCoinRain.playerName);
+          }
+          if (room.lastCeremony && room.lastCeremony.id && !App.seenActionIds.has(room.lastCeremony.id)) {
+            App.seenActionIds.add(room.lastCeremony.id);
+            showEscapeCeremony(room.lastCeremony);
           }
         } catch (_) {}
       }, 850);
@@ -2391,6 +3172,11 @@
         p.augUsesLeft = 1;
         p.wasPeonLastRound = (!isFirstRound && p.roleIndex === g.players.length - 1);
         p.wasDalmutiLastRound = (!isFirstRound && p.roleIndex === 0);
+        p.paidPeonTax = false;
+        p.declaredGreatRev = false;
+        p.speedTimedOut = false;
+        p.maxHandSize = 0;
+        p.brickPlayedCount = 0;
         p.everPassed = false;
         p.playedOnce = false;
         p.slamCount = 0;
@@ -2724,6 +3510,7 @@
         let cnt = 2;
         if (peon.activeFlags && peon.activeFlags.taxReduced) cnt = Math.max(1, cnt - 1);
         const paid = takeTaxCards(peon, cnt);
+        if (paid.length >= 2) peon.paidPeonTax = true;
         dalmuti.hand.push(...paid);
         sortHand(dalmuti.hand);
         addLog(`[세금] ${peon.name}(농노) → ${dalmuti.name}(위대한 달무티)에게 카드 ${paid.length}장을 바쳤습니다.`);
@@ -2834,6 +3621,7 @@
         }
         if (isReverse) {
           g.reverseRankOrder = true;
+          if (isGreaterPeon) p.declaredGreatRev = true;
           addLog(`🔄 [역전 혁명 이벤트] 이번 라운드는 숫자가 높을수록 강한 카드가 됩니다! (1 최약 → 12 최강)`);
         }
         if (p.id === App.myId) ProfileStore.unlock('ach_rev');
@@ -3093,6 +3881,8 @@
       if (cards.length === 1) {
         player.singlePlayCount = (player.singlePlayCount || 0) + 1;
       }
+      const brickCnt = cards.filter(c => c.rank >= 10 && c.rank <= 12).length;
+      if (brickCnt > 0) player.brickPlayedCount = (player.brickPlayedCount || 0) + brickCnt;
       const peonCnt = cards.filter(c => c.rank === 12).length;
       if (peonCnt > 0) {
         player.peonPlayedCount = (player.peonPlayedCount || 0) + peonCnt;
@@ -3237,6 +4027,7 @@
       }
 
       if (player.id === App.myId && cards.length >= 5) ProfileStore.unlock('ach_big_play');
+      if (player.id === App.myId && cards.length >= 6) ProfileStore.unlock('ach_full_house');
       if (player.hand.length === 0) {
         if (player.id === App.myId && cards.every(c => c.rank === 13)) ProfileStore.unlock('ach_jester_win');
         if (player.id === App.myId && (player.singlePlayCount || 0) >= 4) ProfileStore.unlock('ach_single4');
@@ -3247,6 +4038,13 @@
           addLog(`👑 [특수 승리 · 퍼펙트 독주] ${player.name}님이 노패스로 1위 탈출!`);
         } else {
           addLog(`🎉 ${player.name}님이 모든 카드를 털어냈습니다! (${player.outOrder + 1}위 · ${title})`);
+        }
+        if (player.outOrder === 0) {
+          const cer = { id: `cer_${Date.now()}_${Math.random()}`, name: player.name, avatar: player.avatar, nickEffect: player.nickEffect, customTitle: player.customTitle };
+          showEscapeCeremony(cer);
+          if (App.mode === 'host' && App.roomCode) {
+            fbRequest(`/rooms/${App.roomCode}/lastCeremony`, 'PUT', cer).catch(() => {});
+          }
         }
         SoundFX.win();
       }
@@ -3392,30 +4190,6 @@
         SoundFX.rev();
         syncAndRender();
       } else if (action === 'a43' && hasAug(player, 'a43') && g.trick) {
-        // a53 연쇄 증식
-        if (wonTrick && winner && hasAug(winner, 'a53') && wonTrick.cards && wonTrick.cards.length >= 3) {
-          g.players.forEach(o => {
-            if (o.id !== winner.id && o.hand.length > 0) {
-              const target = hasAug(o, 'a56') ? winner : o;
-              target.hand.push({ id: `prolif_${Date.now()}_${Math.random()}`, rank: 12 });
-              sortHand(target.hand);
-            }
-          });
-          addLog(`🦠 [연쇄 증식] ${winner.name}님의 3장 이상 승리로 상대들에게 12(농노) 1장씩 추가!`);
-        }
-
-        if (g.tempReverseTrick) {
-          g.reverseRankOrder = !g.reverseRankOrder;
-          g.tempReverseTrick = false;
-        }
-        if (g.chaosLaw && g.chaosLaw.id === 'c_zigzag') {
-          g.turnDir = -g.turnDir;
-          addLog(`🌀 [혼돈·시계 역행] 턴 진행 방향이 반대로 뒤집혔습니다!`);
-        }
-        if (g.chaosMode && Math.random() < 0.28) {
-          triggerChaosEvent();
-        }
-
         g.trick = null;
         g.trickHistory = [];
         g.players.forEach(p => { p.passed = false; p.passedCurrentBeat = false; });
@@ -3552,6 +4326,30 @@
             winner.augUsed = true;
             addLog(`[증강·어릿광대 회수] ${winner.name}님이 사용한 어릿광대 1장을 손패로 회수했습니다!`);
           }
+        }
+
+        // a53 연쇄 증식
+        if (wonTrick && winner && hasAug(winner, 'a53') && wonTrick.cards && wonTrick.cards.length >= 3) {
+          g.players.forEach(o => {
+            if (o.id !== winner.id && o.hand.length > 0) {
+              const target = hasAug(o, 'a56') ? winner : o;
+              target.hand.push({ id: `prolif_${Date.now()}_${Math.random()}`, rank: 12 });
+              sortHand(target.hand);
+            }
+          });
+          addLog(`🦠 [연쇄 증식] ${winner.name}님의 3장 이상 승리로 상대들에게 12(농노) 1장씩 추가!`);
+        }
+
+        if (g.tempReverseTrick) {
+          g.reverseRankOrder = !g.reverseRankOrder;
+          g.tempReverseTrick = false;
+        }
+        if (g.chaosLaw && g.chaosLaw.id === 'c_zigzag') {
+          g.turnDir = -g.turnDir;
+          addLog(`🌀 [혼돈·시계 역행] 턴 진행 방향이 반대로 뒤집혔습니다!`);
+        }
+        if (g.chaosMode && Math.random() < 0.28) {
+          triggerChaosEvent();
         }
 
         g.trick = null;
@@ -3745,6 +4543,7 @@
           App.speedTimer = setTimeout(() => {
             if (!App.game || App.game.phase !== 'playing') return;
             if (App.game.players[App.game.turnIndex]?.id !== curr.id) return;
+            curr.speedTimedOut = true;
             if (g.trick) {
               executePass(curr.id);
             } else if (curr.hand.length > 0) {
@@ -3864,28 +4663,183 @@
     }
 
     let lastFlexAt = 0;
-    function showFlexOnPlayer(playerId, playerName, cards) {
+    function showFlexOnPlayer(playerId, playerName, cards, handCount = 99) {
       const box = document.getElementById(`player-box-${playerId}`);
       const cardText = (cards || []).map(c => {
         const num = c.rank === 13 ? 'J' : c.rank;
         const rName = (RANK_INFO[c.rank] && RANK_INFO[c.rank].name) || '';
         return `[${num} ${rName}]`;
       }).join(' ');
+      const hasDalmuti = (cards || []).some(c => c.rank === 1);
+      const isAlmostOut = handCount <= 2;
       if (box) {
         const old = box.querySelector('.flex-bubble');
         if (old) old.remove();
         const b = document.createElement('div');
         b.className = 'flex-bubble pointer-events-none absolute -top-8 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#f0c05a]/70 bg-[#1a1520]/95 px-2.5 py-1 text-[11px] font-extrabold text-[#ffe58f] shadow-xl';
-        b.textContent = `✨ 비틱! ${cardText}`;
+        b.textContent = isAlmostOut ? `👋 먼저 갑니다~ (${handCount}장!)` : `✨ 비틱! ${cardText}`;
         box.appendChild(b);
         const av = box.querySelector('.player-avatar-wrap');
         if (av) { av.classList.remove('avatar-jump'); void av.offsetWidth; av.classList.add('avatar-jump'); }
         setTimeout(() => b.remove(), 5000);
       }
-      SoundFX.flex();
+      const hasJester = (cards || []).some(c => c.rank === 13);
+      if (hasDalmuti) {
+        const layer = document.getElementById('royalDecreeLayer');
+        if (layer) {
+          layer.innerHTML = `
+            <div class="royal-decree-banner relative left-1/2 rounded-2xl border-2 border-[#f0c05a] bg-gradient-to-b from-[#422a0f]/95 via-[#2a1a09]/95 to-[#160d04]/95 px-6 py-4 text-center backdrop-blur-md">
+              <div class="text-5xl leading-none drop-shadow-[0_4px_14px_rgba(240,192,90,0.8)] sm:text-6xl">👑</div>
+              <div class="mt-1.5 medieval-serif text-[10px] font-extrabold tracking-[0.25em] text-[#f0c05a]">ROYAL FLEX · 위대한 달무티 출현!</div>
+              <div class="mt-1 text-base font-black text-[#fff7db] sm:text-xl">${escapeHtml(playerName)}님이 <span class="text-[#fde047]">1 달무티</span> 보유 중!</div>
+              <div class="mt-0.5 text-xs font-bold text-[#ffe599]">✨ 나 이거 있다~ 부럽지? ㅋㅋ ✨</div>
+            </div>
+          `;
+          setTimeout(() => { if (layer) layer.innerHTML = ''; }, 4600);
+        }
+        const felt = document.getElementById('tableFeltArea');
+        if (felt) { felt.classList.remove('slam-shake'); void felt.offsetWidth; felt.classList.add('slam-shake'); setTimeout(() => felt.classList.remove('slam-shake'), 400); }
+        SoundFX.win();
+      } else if (isAlmostOut || hasJester || (cards || []).length >= 2) {
+        const layer = document.getElementById('royalDecreeLayer');
+        if (layer) {
+          const flexMsg = isAlmostOut ? `👋 나 먼저 탈출합니다~ (${handCount}장 남음!)` : (hasJester ? '🃏 조커 들고 판 봅니다~' : '✨ 이 패 실화냐?');
+          layer.innerHTML = `
+            <div class="royal-decree-banner relative left-1/2 rounded-xl border-2 border-[#f0c05a] bg-gradient-to-b from-[#2b1f3b]/95 via-[#1c1528]/95 to-[#120d1a]/95 px-5 py-3 text-center backdrop-blur-md">
+              <div class="text-[10px] font-extrabold tracking-[0.22em] text-[#f0c05a]">✨ FLEX TIME · 비틱 경보 ✨</div>
+              <div class="mt-1 text-sm font-black text-[#fff7db]">${escapeHtml(playerName)}: <span class="text-[#fde047]">${escapeHtml(cardText)}</span></div>
+              <div class="mt-0.5 text-xs font-bold text-[#cbd5e1]">${flexMsg}</div>
+            </div>
+          `;
+          setTimeout(() => { if (layer) layer.innerHTML = ''; }, 3600);
+        }
+        SoundFX.flex();
+      } else {
+        SoundFX.flex();
+      }
       showToast(`✨ ${playerName}님의 비틱: ${cardText}`, 'info');
       if (App.game && App.mode !== 'guest') {
         addLog(`✨ [비틱] ${playerName}님이 ${cardText} 카드를 자랑했습니다!`);
+      }
+    }
+
+    function showEscapeCeremony(cer) {
+      if (!cer) return;
+      const layer = document.getElementById('royalDecreeLayer');
+      if (!layer) return;
+      layer.innerHTML = `
+        <div class="royal-decree-banner relative left-1/2 rounded-2xl border-2 border-[#f0c05a] bg-gradient-to-b from-[#33230e]/95 via-[#1f1509]/95 to-[#120c05]/95 px-6 py-4 text-center backdrop-blur-md">
+          <div class="flex flex-col items-center justify-center gap-2">
+            ${renderAvatarSvg(cer.avatar, 'h-14 w-14 border-2 border-[#f0c05a] shadow-lg')}
+            <div class="medieval-serif text-[10px] font-extrabold tracking-[0.24em] text-[#f0c05a]">👑 FIRST PLACE · 1위 탈출 세리머니!</div>
+            <div class="text-base font-black text-[#fff7db] sm:text-lg">${formatNicknameHtml(cer.name, cer.nickEffect, cer.customTitle)}</div>
+            <div class="text-xs font-bold text-[#fde047]">🎉 새로운 위대한 달무티가 탄생했습니다! 🎉</div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => { if (layer) layer.innerHTML = ''; }, 3800);
+    }
+
+    let lastCoinRainAt = 0;
+    function showCoinRain(playerId, playerName) {
+      const layer = document.getElementById('royalDecreeLayer');
+      if (layer) {
+        layer.innerHTML = `
+          <div class="royal-decree-banner relative left-1/2 rounded-2xl border-2 border-[#facc15] bg-gradient-to-b from-[#422006]/95 via-[#291504]/95 to-[#160b02]/95 px-6 py-4 text-center backdrop-blur-md">
+            <div class="text-4xl leading-none sm:text-5xl">🪙💸🪙</div>
+            <div class="mt-2 text-base font-black text-[#fef08a] sm:text-lg">${escapeHtml(playerName)}님의 황금 코인 플렉스!</div>
+            <div class="mt-0.5 text-xs font-bold text-[#fde047]">✨ 10 코인 태워서 재력 과시 중~ ✨</div>
+          </div>
+        `;
+        setTimeout(() => { if (layer) layer.innerHTML = ''; }, 3800);
+      }
+      SoundFX.win();
+      if (App.game && App.mode !== 'guest') {
+        addLog(`💸 [코인 뿌리기] ${playerName}님이 10 코인을 뿌리며 재력을 과시했습니다!`);
+        syncAndRender();
+      }
+    }
+
+    function broadcastCoinRain() {
+      const g = App.game;
+      if (!g || g.phase !== 'playing') return;
+      const me = g.players.find(p => p.id === App.myId);
+      if (!me || !hasAug(me, 'a72')) return;
+      const now = Date.now();
+      if (now - lastCoinRainAt < 2000) return showToast('💸 2초 뒤에 다시 뿌릴 수 있습니다!', 'info');
+      if (ProfileStore.coins < 10) return showToast('코인이 부족합니다! (10 코인 필요)', 'warn');
+      lastCoinRainAt = now;
+      ProfileStore.coins -= 10;
+      ProfileStore.save();
+      updateHeaderAchCount();
+      if (App.mode === 'guest') {
+        showCoinRain(App.myId, me.name);
+        sendToHost({ type: 'COIN_RAIN' });
+      } else {
+        showCoinRain(App.myId, me.name);
+        if (App.mode === 'host' && App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastCoinRain`, 'PUT', {
+            id: `cr_${Date.now()}_${Math.random()}`,
+            playerId: App.myId,
+            playerName: me.name
+          }).catch(() => {});
+        }
+      }
+    }
+
+    let lastPoopAt = 0;
+    function showPoopBomb(playerId, playerName) {
+      const layer = document.getElementById('royalDecreeLayer');
+      if (layer) {
+        layer.innerHTML = `
+          <div class="poop-bomb-banner relative left-1/2 rounded-2xl border-2 border-[#a16207] bg-gradient-to-b from-[#451a03]/95 via-[#291306]/95 to-[#180b03]/95 px-6 py-4 text-center backdrop-blur-md">
+            <div class="text-6xl leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] sm:text-7xl">💩</div>
+            <div class="mt-2 text-base font-black text-[#fef08a] sm:text-lg">${escapeHtml(playerName)}님의 히히 똥 투하!</div>
+            <div class="mt-0.5 text-xs font-bold text-[#fdba74]">💩 푸지지직! 아무 능력 없지만 기분 나쁘죠? 💩</div>
+          </div>
+        `;
+        setTimeout(() => { if (layer) layer.innerHTML = ''; }, 3800);
+      }
+      const box = document.getElementById(`player-box-${playerId}`);
+      if (box) {
+        const av = box.querySelector('.player-avatar-wrap');
+        if (av) { av.classList.remove('avatar-jump'); void av.offsetWidth; av.classList.add('avatar-jump'); }
+      }
+      const felt = document.getElementById('tableFeltArea');
+      if (felt) {
+        felt.classList.remove('slam-shake');
+        void felt.offsetWidth;
+        felt.classList.add('slam-shake');
+        setTimeout(() => felt.classList.remove('slam-shake'), 400);
+      }
+      SoundFX.poop();
+      if (playerId === App.myId) ProfileStore.unlock('ach_poop');
+      if (App.game && App.mode !== 'guest') {
+        addLog(`💩 [히히 똥] ${playerName}님이 모두에게 거대한 똥을 투하했습니다!`);
+        syncAndRender();
+      }
+    }
+
+    function broadcastPoopBomb() {
+      const g = App.game;
+      if (!g || g.phase !== 'playing') return;
+      const me = g.players.find(p => p.id === App.myId);
+      if (!me || !hasAug(me, 'a71')) return;
+      const now = Date.now();
+      if (now - lastPoopAt < 2000) return showToast('💩 2초 뒤에 다시 투하할 수 있습니다!', 'info');
+      lastPoopAt = now;
+      if (App.mode === 'guest') {
+        showPoopBomb(App.myId, me.name);
+        sendToHost({ type: 'POOP_BOMB' });
+      } else {
+        showPoopBomb(App.myId, me.name);
+        if (App.mode === 'host' && App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastPoop`, 'PUT', {
+            id: `pp_${Date.now()}_${Math.random()}`,
+            playerId: App.myId,
+            playerName: me.name
+          }).catch(() => {});
+        }
       }
     }
 
@@ -3958,6 +4912,11 @@
       const clean = String(text || '').trim().slice(0, 60);
       if (!clean) return;
       const isKing = me.roleIndex === 0;
+      advanceDailyQuest('q_chat1', 1);
+      if (isKing) {
+        App.decreeCount = (App.decreeCount || 0) + 1;
+        if (App.decreeCount >= 3) ProfileStore.unlock('ach_decree3');
+      }
       if (App.mode === 'guest') {
         sendToHost({ type: 'CHAT', text: clean });
       } else {
@@ -3990,17 +4949,18 @@
       }
     }
 
-    function broadcastFlex(playerId, playerName, cards) {
-      showFlexOnPlayer(playerId, playerName, cards);
+    function broadcastFlex(playerId, playerName, cards, handCount = 99) {
+      showFlexOnPlayer(playerId, playerName, cards, handCount);
       if (App.mode === 'host' && App.roomCode) {
         fbRequest(`/rooms/${App.roomCode}/lastFlex`, 'PUT', {
           id: `fx_${Date.now()}_${Math.random()}`,
           playerId,
           playerName,
-          cards
+          cards,
+          handCount
         }).catch(() => {});
       } else if (App.mode === 'guest') {
-        sendToHost({ type: 'FLEX', playerId, playerName, cards });
+        sendToHost({ type: 'FLEX', playerId, playerName, cards, handCount });
       }
     }
 
@@ -4074,17 +5034,41 @@
             isDalmuti: isKing
           }).catch(() => {});
         }
+      } else if (msg.type === 'POOP_BOMB') {
+        const p = App.game && App.game.players.find(pl => pl.id === slot.id);
+        if (!p || !hasAug(p, 'a71')) return;
+        showPoopBomb(slot.id, p.name);
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastPoop`, 'PUT', {
+            id: `pp_${Date.now()}_${Math.random()}`,
+            playerId: slot.id,
+            playerName: p.name
+          }).catch(() => {});
+        }
+      } else if (msg.type === 'COIN_RAIN') {
+        const p = App.game && App.game.players.find(pl => pl.id === slot.id);
+        if (!p || !hasAug(p, 'a72')) return;
+        showCoinRain(slot.id, p.name);
+        if (App.roomCode) {
+          fbRequest(`/rooms/${App.roomCode}/lastCoinRain`, 'PUT', {
+            id: `cr_${Date.now()}_${Math.random()}`,
+            playerId: slot.id,
+            playerName: p.name
+          }).catch(() => {});
+        }
       } else if (msg.type === 'FLEX') {
         const p = App.game && App.game.players.find(pl => pl.id === slot.id);
         const pName = (p && p.name) || msg.playerName || '플레이어';
         const cards = Array.isArray(msg.cards) ? msg.cards.slice(0, 4) : [];
-        showFlexOnPlayer(slot.id, pName, cards);
+        const hCount = typeof msg.handCount === 'number' ? msg.handCount : (p && p.hand ? p.hand.length : 99);
+        showFlexOnPlayer(slot.id, pName, cards, hCount);
         if (App.roomCode) {
           fbRequest(`/rooms/${App.roomCode}/lastFlex`, 'PUT', {
             id: `fx_${Date.now()}_${Math.random()}`,
             playerId: slot.id,
             playerName: pName,
-            cards
+            cards,
+            handCount: hCount
           }).catch(() => {});
         }
       }
@@ -4136,6 +5120,11 @@
     }
 
     function syncAndRender() {
+      if (App.game && App.game.players) {
+        App.game.players.forEach(pl => {
+          pl.maxHandSize = Math.max(pl.maxHandSize || 0, (pl.hand && pl.hand.length) || 0);
+        });
+      }
       if (App.mode === 'host') broadcastGameState();
       renderGame();
     }
@@ -4213,20 +5202,37 @@
 
       const currPlayer = g.players[g.turnIndex];
       const banner = document.getElementById('textTurnBanner');
+      const handPanel = document.getElementById('myHandPanel');
+      const turnPill = document.getElementById('myTurnIndicatorPill');
+      const isHumanMyTurn = isMyTurn && !(currPlayer && (currPlayer.autoPlay || App.autoPlayEnabled));
+      if (isHumanMyTurn && !App.wasMyTurn) {
+        SoundFX.turn();
+      }
+      App.wasMyTurn = isHumanMyTurn;
+      if (handPanel) {
+        handPanel.classList.toggle('my-turn-glow', isHumanMyTurn);
+      }
+      if (turnPill) {
+        turnPill.classList.toggle('hidden', !isHumanMyTurn);
+      }
       if (g.phase === 'playing' && currPlayer) {
         if (currPlayer.id === App.myId) {
           if (currPlayer.autoPlay || App.autoPlayEnabled) {
+            banner.className = 'text-xs font-medium text-slate-200 sm:text-sm';
             banner.innerHTML = `<span class="font-bold text-[#f0c05a]">🤖 오토 플레이 중...</span> AI가 대신 카드를 고르고 있습니다.`;
           } else {
             const hasMove = !g.trick || canPlayerPlay(currPlayer, g.trick);
+            banner.className = 'rounded-xl border-2 border-[#f0c05a] bg-[#f0c05a]/20 px-3 py-1 text-xs font-extrabold text-[#fff3b0] shadow-[0_0_16px_rgba(240,192,90,0.45)] sm:text-sm';
             banner.innerHTML = (hasMove || !App.autoPassEnabled)
-              ? `<span class="font-bold text-amber-300">내 차례입니다!</span> ${hasMove ? '카드를 내거나 패스하세요.' : '낼 수 있는 카드가 없습니다. 패스 버튼을 눌러주세요.'}`
-              : `<span class="font-bold text-slate-300">낼 수 있는 카드가 없어 자동으로 패스합니다...</span>`;
+              ? `<span class="text-[#f0c05a]">⚡ 내 차례입니다!</span> ${hasMove ? '카드를 내거나 패스하세요.' : '낼 수 있는 카드가 없습니다. 패스하세요.'}`
+              : `<span class="text-slate-200">낼 수 있는 카드가 없어 자동 패스 중...</span>`;
           }
         } else {
+          banner.className = 'text-xs font-medium text-slate-200 sm:text-sm';
           banner.innerHTML = `<span class="font-semibold text-slate-200">${formatNicknameHtml(currPlayer.name)}</span>님의 차례를 기다리는 중...`;
         }
       } else {
+        banner.className = 'text-xs font-medium text-slate-200 sm:text-sm';
         banner.textContent = phaseNames[g.phase] || '';
       }
 
@@ -4241,15 +5247,15 @@
         const card = document.createElement('div');
         card.id = `player-box-${p.id}`;
         card.className = `glass-panel relative min-w-[148px] shrink-0 snap-start rounded-xl p-2.5 transition sm:min-w-0 sm:p-3 ${
-          isTurn ? 'border-[#d6b278]/70 bg-[#c49a5c]/15 turn-pulse' : 'border-white/10'
-        } ${isMe ? 'ring-1 ring-[#8c96c6]/50' : ''}`;
+          isTurn && isMe ? 'my-turn-glow bg-[#f0c05a]/20' : (isTurn ? 'border-[#d6b278]/70 bg-[#c49a5c]/15 turn-pulse' : 'border-white/10')
+        } ${isMe && !isTurn ? 'ring-1 ring-[#8c96c6]/50' : ''}`;
 
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 truncate">
               <span class="player-avatar-wrap shrink-0">${renderAvatarSvg(p.avatar, 'h-8 w-8')}</span>
               <span class="truncate text-xs font-bold text-white">${formatNicknameHtml(p.name, p.nickEffect, p.customTitle)}</span>
-              ${isMe ? '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>' : ''}${p.disconnected ? '<span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">🔌 퇴장(오토)</span>' : (p.autoPlay ? '<span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#f0c05a]">🤖 오토</span>' : '')}
+              ${isMe ? (isTurn ? '<span class="rounded bg-[#f0c05a] px-1.5 py-0.5 text-[10px] font-black text-[#1a1106]">⚡ 내 턴</span>' : '<span class="rounded bg-indigo-500/30 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">나</span>') : ''}${p.disconnected ? '<span class="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">🔌 퇴장(오토)</span>' : (p.autoPlay ? '<span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#f0c05a]">🤖 오토</span>' : '')}
               ${p.isBot ? '<span class="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">AI</span>' : ''}
             </div>
             <span class="rounded border px-1.5 py-0.5 text-[10px] font-bold ${role.badge}">${role.label}</span>
@@ -4505,6 +5511,20 @@
 
         const actBox = document.getElementById('myAugActions');
         actBox.innerHTML = '';
+        if (g.phase === 'playing' && hasAug(myPlayer, 'a71')) {
+          const bPoop = document.createElement('button');
+          bPoop.className = 'rounded-lg border border-[#a16207] bg-[#78350f] px-2.5 py-1 text-[11px] font-extrabold text-[#fef08a] transition hover:brightness-115';
+          bPoop.textContent = '💩 히히 똥 투하!';
+          bPoop.onclick = () => broadcastPoopBomb();
+          actBox.appendChild(bPoop);
+        }
+        if (g.phase === 'playing' && hasAug(myPlayer, 'a72')) {
+          const bCoin = document.createElement('button');
+          bCoin.className = 'rounded-lg border border-[#f0c05a] bg-[#8f5c14] px-2.5 py-1 text-[11px] font-extrabold text-[#fff6dc] transition hover:brightness-115';
+          bCoin.textContent = '💸 코인 뿌리기 (-10🪙)';
+          bCoin.onclick = () => broadcastCoinRain();
+          actBox.appendChild(bCoin);
+        }
         if (isMyTurn && !myPlayer.augUsed) {
           if (hasAug(myPlayer, 'a17') && myPlayer.hand.some(c => c.rank === 13)) {
             const b = document.createElement('button');
@@ -4689,22 +5709,42 @@
           ProfileStore.save();
           updateHeaderAchCount();
           advanceDailyQuest('q_play2', 1);
+          advanceDailyQuest('q_play5', 1);
+          if (g.augmentMode) advanceDailyQuest('q_aug1', 1);
+          if (myPlayer && myPlayer.outOrder === 0) advanceDailyQuest('q_win1', 1);
           if (myPlayer && myPlayer.outOrder >= 0 && myPlayer.outOrder < 3) advanceDailyQuest('q_top3', 1);
           if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
           if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
           if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
+          if (ProfileStore.gamesPlayed >= 20) ProfileStore.unlock('ach_royal_skin');
+          if (ProfileStore.gamesPlayed >= 50) ProfileStore.unlock('ach_50_games');
+          if (ProfileStore.gamesPlayed >= 100) ProfileStore.unlock('ach_100_games');
           if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
           if (myPlayer) {
             if ((myPlayer.peonPlayedCount || 0) >= 6) ProfileStore.unlock('ach_harvest');
             if ((myPlayer.jesterUseCount || 0) >= 2) ProfileStore.unlock('ach_poker_face');
             if (myPlayer.outOrder === 0) {
+              App.dalmutiStreak = (App.dalmutiStreak || 0) + 1;
               ProfileStore.unlock('ach_first_win');
               if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
+              if (!myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_all_clean');
+              if (myPlayer.wasPeonLastRound && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_peon_miracle');
+              if (g.players.length >= 6 && myPlayer.wasPeonLastRound && myPlayer.paidPeonTax && !g.reverseRankOrder && !myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_flawless_emperor');
+              if (myPlayer.declaredGreatRev) ProfileStore.unlock('ach_great_rev_win');
+              if (g.chaosMode && (myPlayer.maxHandSize || 0) >= 15) ProfileStore.unlock('ach_bomb_defuser');
+              if (g.chaosLaw && g.chaosLaw.id === 'c_speed' && !myPlayer.speedTimedOut) ProfileStore.unlock('ach_speedrun');
+              if (g.chaosLaw && g.chaosLaw.id === 'c_jesters' && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_no_jester_circus');
+              if ((App.dalmutiStreak || 0) >= 3) ProfileStore.unlock('ach_dynasty3');
               if ((myPlayer.slamCount || 0) === 0) ProfileStore.unlock('ach_pacifist');
               if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
               if (myPlayer.wasPeonLastRound) ProfileStore.unlock('ach_underdog');
               if (myPlayer.wasDalmutiLastRound) ProfileStore.unlock('ach_streak2');
               if (g.reverseRankOrder) ProfileStore.unlock('ach_rev_win');
+            } else {
+              App.dalmutiStreak = 0;
+            }
+            if (myPlayer.outOrder >= 0 && myPlayer.outOrder < 3 && (myPlayer.brickPlayedCount || 0) >= 12) {
+              ProfileStore.unlock('ach_brick12');
             }
             if (myPlayer.outOrder === g.players.length - 1) ProfileStore.unlock('ach_peon');
           }
@@ -4808,15 +5848,25 @@
 
     // ==================== EVENT LISTENERS ====================
     function syncNickname(forceRemote = false) {
-      const val = document.getElementById('inputNickname').value.trim();
-      const nextNick = val || '플레이어';
+      if (!AuthStore.loggedIn) return Promise.resolve();
+      const nextNick = AuthStore.nickname || App.myNickname || '플레이어';
       const changed = nextNick !== App.myNickname || nextNick !== ProfileStore.currentNick;
       App.myNickname = nextNick;
-      try { localStorage.setItem('dalmuti_nick', App.myNickname); } catch (_) {}
       if (changed || forceRemote) {
         return ProfileStore.syncWithRemote(App.myNickname);
       }
       return ProfileStore._readyPromise;
+    }
+
+    function requireLogin() {
+      if (AuthStore.loggedIn) return true;
+      showToast('먼저 닉네임과 숫자 4자리 비밀번호로 로그인해 주세요.', 'warn');
+      const nickEl = document.getElementById('inputAuthNickname');
+      if (nickEl) {
+        nickEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => nickEl.focus(), 200);
+      }
+      return false;
     }
 
     let pinnedPopoverEl = null;
@@ -5036,6 +6086,13 @@
             ProfileStore.ownedParts.add(`${cat}:${id}`);
             showToast(`🛒 [${info.name}] 구매 및 장착 완료!`, 'success');
             SoundFX.flex();
+            if (ProfileStore.ownedParts.size - defaultOwnedParts().length >= 3) {
+              ProfileStore.unlock('ach_fashion');
+            }
+            const costumeOwnedCount = Array.from(ProfileStore.ownedParts).filter(k => k.startsWith('costume:') && k !== 'costume:none').length;
+            if (costumeOwnedCount >= 2) {
+              ProfileStore.unlock('ach_collector');
+            }
           }
           if (cat !== 'costume' && cat !== 'bg' && cat !== 'pet' && ProfileStore.avatar.costume && ProfileStore.avatar.costume !== 'none') {
             ProfileStore.avatar.costume = 'none';
@@ -5139,13 +6196,148 @@
           if (App.game) { const me = App.game.players.find(p => p.id === App.myId); if (me) { me.customTitle = ProfileStore.equipped.title; renderGame(); } }
           renderProfileModal();
         }));
+
+        const thGrid = document.getElementById('customThemeGrid');
+        if (thGrid && window._THEMES) {
+          const curTh = window._getSavedThemeId ? window._getSavedThemeId() : 'classic';
+          thGrid.innerHTML = window._THEMES.map(t => {
+            const unlocked = window._isThemeUnlocked ? window._isThemeUnlocked(t) : true;
+            const active = curTh === t.id;
+            return `
+              <button type="button" data-eq-theme="${t.id}" ${unlocked ? '' : 'disabled'} class="glass-sub p-2.5 text-left text-xs transition ${active ? 'border-[#7dd898] bg-[#5d8574]/25' : ''} ${unlocked ? 'hover:border-white/30' : 'cursor-not-allowed opacity-50'}">
+                <div class="font-bold text-white">${unlocked ? '' : '🔒 '}${escapeHtml(t.label)}</div>
+                <div class="mt-1 text-[10px] text-slate-400">${active ? '✓ 적용 중' : (unlocked ? '클릭해 적용' : `100판 달성 해금 (${Math.min(100, ProfileStore.gamesPlayed)}/100)`)}</div>
+              </button>
+            `;
+          }).join('');
+          thGrid.querySelectorAll('[data-eq-theme]').forEach(b => b.addEventListener('click', () => {
+            if (window._applyTheme) window._applyTheme(b.dataset.eqTheme);
+            renderProfileModal();
+          }));
+        }
       }
 
       window._refreshProfileModal = () => {
         const m = document.getElementById('modalProfile');
         if (m && !m.classList.contains('hidden')) renderProfileModal();
       };
+      function setAuthStatus(msg, tone = 'muted') {
+        const el = document.getElementById('authStatusMsg');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = tone === 'ok'
+          ? 'mt-2 text-[11px] font-medium text-[#7dd898]'
+          : tone === 'err'
+          ? 'mt-2 text-[11px] font-semibold text-rose-400'
+          : 'mt-2 text-[11px] text-[#a3927e]';
+      }
+
+      function renderAuthPanel() {
+        const outBox = document.getElementById('authLoggedOutBox');
+        const inBox = document.getElementById('authLoggedInBox');
+        if (!outBox || !inBox) return;
+        if (AuthStore.loggedIn) {
+          outBox.classList.add('hidden');
+          inBox.classList.remove('hidden');
+          const avEl = document.getElementById('authAvatarPreview');
+          if (avEl) avEl.innerHTML = renderAvatarSvg(ProfileStore.avatar, 'h-12 w-12');
+          const nickEl = document.getElementById('authNickDisplay');
+          if (nickEl) nickEl.innerHTML = renderStyledNickname(AuthStore.nickname, ProfileStore.equipped.nick, ProfileStore.equipped.title);
+          const masterBadge = document.getElementById('authMasterBadge');
+          if (masterBadge) masterBadge.classList.toggle('hidden', !ProfileStore.isMaster());
+          const sumEl = document.getElementById('authAccountSummary');
+          if (sumEl) sumEl.textContent = `업적 ${ProfileStore.unlocked.size}/${ACHIEVEMENTS.length} · 💰 ${ProfileStore.coins} 코인 · ${ProfileStore.gamesPlayed}판`;
+        } else {
+          outBox.classList.remove('hidden');
+          inBox.classList.add('hidden');
+        }
+        if (window._THEMES && window._applyTheme && window._getSavedThemeId) {
+          window._applyTheme(window._getSavedThemeId());
+        }
+      }
+      window._renderAuthPanel = renderAuthPanel;
+
+      function switchAuthMode(mode) {
+        AuthStore.mode = mode;
+        const isLogin = mode === 'login';
+        document.getElementById('tabAuthLogin').className = isLogin
+          ? 'rounded-md bg-[#c49a5c] px-2.5 py-0.5 font-bold text-[#12141c] transition'
+          : 'rounded-md px-2.5 py-0.5 font-bold text-slate-300 transition hover:text-white';
+        document.getElementById('tabAuthRegister').className = !isLogin
+          ? 'rounded-md bg-[#c49a5c] px-2.5 py-0.5 font-bold text-[#12141c] transition'
+          : 'rounded-md px-2.5 py-0.5 font-bold text-slate-300 transition hover:text-white';
+        document.getElementById('labelAuthSubmit').textContent = isLogin ? '닉네임으로 로그인' : '중복 확인 후 신규 가입';
+        document.getElementById('inputAuthPin').setAttribute('autocomplete', isLogin ? 'current-password' : 'new-password');
+        setAuthStatus(isLogin
+          ? '등록한 닉네임과 숫자 4자리 비밀번호를 입력하세요.'
+          : '중복되지 않는 닉네임과 숫자 4자리 비밀번호를 설정하세요.');
+      }
+
+      document.getElementById('tabAuthLogin').addEventListener('click', () => switchAuthMode('login'));
+      document.getElementById('tabAuthRegister').addEventListener('click', () => switchAuthMode('register'));
+
+      const pinInputEl = document.getElementById('inputAuthPin');
+      pinInputEl.addEventListener('input', () => {
+        pinInputEl.value = pinInputEl.value.replace(/\D/g, '').slice(0, 4);
+      });
+      document.getElementById('btnTogglePinVis').addEventListener('click', () => {
+        const isPw = pinInputEl.type === 'password';
+        pinInputEl.type = isPw ? 'text' : 'password';
+        document.getElementById('btnTogglePinVis').textContent = isPw ? '숨김' : '보기';
+      });
+
+      let authBusy = false;
+      async function handleAuthSubmit() {
+        if (authBusy) return;
+        const nick = document.getElementById('inputAuthNickname').value;
+        const pin = document.getElementById('inputAuthPin').value;
+        authBusy = true;
+        const btn = document.getElementById('btnAuthSubmit');
+        btn.disabled = true;
+        setAuthStatus('확인 중...', 'muted');
+        try {
+          const res = AuthStore.mode === 'register'
+            ? await AuthStore.register(nick, pin)
+            : await AuthStore.login(nick, pin);
+          if (!res.ok) {
+            setAuthStatus(res.msg, 'err');
+            showToast(res.msg, 'warn');
+            return;
+          }
+          document.getElementById('inputAuthPin').value = '';
+          renderAuthPanel();
+          updateHeaderAchCount();
+          showToast(res.msg, 'success');
+          if (ProfileStore.isMaster()) SoundFX.win();
+        } finally {
+          authBusy = false;
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById('btnAuthSubmit').addEventListener('click', handleAuthSubmit);
+      document.getElementById('inputAuthNickname').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('inputAuthPin').focus();
+      });
+      document.getElementById('inputAuthPin').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleAuthSubmit();
+      });
+
+      document.getElementById('btnAuthLogout').addEventListener('click', () => {
+        AuthStore.clearSession();
+        ProfileStore.resetToDefaults();
+        updateHeaderAchCount();
+        renderAuthPanel();
+        setAuthStatus('로그아웃되었습니다. 다시 로그인해 주세요.');
+        showToast('로그아웃되었습니다.');
+      });
+
+      document.getElementById('btnAuthOpenProfile').addEventListener('click', () => {
+        document.getElementById('btnProfile').click();
+      });
+
       document.getElementById('btnProfile').addEventListener('click', async () => {
+        if (!requireLogin()) return;
         await syncNickname();
         renderProfileModal();
         const m = document.getElementById('modalProfile');
@@ -5156,6 +6348,7 @@
         const m = document.getElementById('modalProfile');
         m.classList.add('hidden');
         m.classList.remove('flex');
+        renderAuthPanel();
       });
       function switchProfileTab(activeId) {
         const map = { tabShop: 'panelShop', tabAch: 'panelAch', tabCustom: 'panelCustom' };
@@ -5172,20 +6365,14 @@
       document.getElementById('tabCustom').addEventListener('click', () => switchProfileTab('tabCustom'));
 
       if (window.lucide) lucide.createIcons();
-      const nickInputEl = document.getElementById('inputNickname');
-      nickInputEl.value = App.myNickname;
-      ProfileStore.syncWithRemote(App.myNickname);
-      let nickDebounceTimer = null;
-      nickInputEl.addEventListener('input', () => {
-        clearTimeout(nickDebounceTimer);
-        nickDebounceTimer = setTimeout(() => syncNickname(true), 450);
-      });
-      nickInputEl.addEventListener('change', () => {
-        clearTimeout(nickDebounceTimer);
-        syncNickname(true);
+      renderAuthPanel();
+      AuthStore.restoreSession().then(() => {
+        renderAuthPanel();
+        updateHeaderAchCount();
       });
 
       document.getElementById('btnStartSolo').addEventListener('click', () => {
+        if (!requireLogin()) return;
         syncNickname();
         const m = document.getElementById('modalSoloSetup');
         m.classList.remove('hidden');
@@ -5199,6 +6386,7 @@
       });
 
       document.getElementById('btnConfirmSoloStart').addEventListener('click', () => {
+        if (!requireLogin()) return;
         const m = document.getElementById('modalSoloSetup');
         m.classList.add('hidden');
         m.classList.remove('flex');
@@ -5216,6 +6404,7 @@
       });
 
       document.getElementById('btnCreateHostRoom').addEventListener('click', async () => {
+        if (!requireLogin()) return;
         await syncNickname();
         const total = Number(document.getElementById('selectHostPlayers').value);
         setupHostLobby(total);
@@ -5235,6 +6424,7 @@
       });
 
       document.getElementById('btnOpenJoin').addEventListener('click', async () => {
+        if (!requireLogin()) return;
         await syncNickname();
         setupGuestLobby();
       });
@@ -5243,11 +6433,13 @@
         copyText(App.roomCode, '방 번호');
       });
       document.getElementById('btnJoinRoomCode').addEventListener('click', async () => {
+        if (!requireLogin()) return;
         await syncNickname();
         joinRoomByCode(document.getElementById('inputRoomCode').value);
       });
       document.getElementById('inputRoomCode').addEventListener('keydown', async (e) => {
         if (e.key === 'Enter') {
+          if (!requireLogin()) return;
           await syncNickname();
           joinRoomByCode(document.getElementById('inputRoomCode').value);
         }
@@ -5274,7 +6466,7 @@
           else if (jesters.length > 0) chosen = jesters.slice(0, 4);
           else chosen = [me.hand[0]];
         }
-        broadcastFlex(App.myId, me.name, chosen.map(c => ({ rank: c.rank })));
+        broadcastFlex(App.myId, me.name, chosen.map(c => ({ rank: c.rank })), me.hand.length);
       });
 
       document.getElementById('btnClearSelect').addEventListener('click', () => {
@@ -5376,7 +6568,45 @@
       });
 
       document.querySelectorAll('.emote-btn').forEach(btn => {
-        btn.addEventListener('click', () => broadcastEmote(App.myId, btn.dataset.emote));
+        btn.addEventListener('click', () => {
+          advanceDailyQuest('q_chat1', 1);
+          broadcastEmote(App.myId, btn.dataset.emote);
+        });
+      });
+
+      const THEMES = [
+        { id: 'classic', label: '🎨 클래식', desc: '기본 중세 선술집 테마' },
+        { id: 'black',   label: '🖤 블랙',   desc: '눈이 편안한 다크 모드' },
+        { id: 'white',   label: '🤍 화이트', desc: '밝은 양피지 라이트 모드' },
+        { id: 'excel',   label: '📊 엑셀',   desc: '회사 몰컴용 스프레드시트 위장 테마 (100판 해금)', achId: 'ach_100_games' }
+      ];
+      function isThemeUnlocked(t) {
+        return ProfileStore.isMaster() || !t.achId || ProfileStore.unlocked.has(t.achId) || ProfileStore.gamesPlayed >= 100;
+      }
+      function getSavedThemeId() {
+        try { return localStorage.getItem('dalmuti_theme_v1') || 'classic'; } catch (_) { return 'classic'; }
+      }
+      function applyTheme(themeId) {
+        let t = THEMES.find(x => x.id === themeId) || THEMES[0];
+        if (!isThemeUnlocked(t)) t = THEMES[0];
+        document.body.classList.remove('theme-classic', 'theme-black', 'theme-white', 'theme-excel');
+        document.body.classList.add(`theme-${t.id}`);
+        const lbl = document.getElementById('labelTheme');
+        if (lbl) lbl.textContent = t.label;
+        try { localStorage.setItem('dalmuti_theme_v1', t.id); } catch (_) {}
+      }
+      window._applyTheme = applyTheme;
+      window._THEMES = THEMES;
+      window._isThemeUnlocked = isThemeUnlocked;
+      window._getSavedThemeId = getSavedThemeId;
+      applyTheme(getSavedThemeId());
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const unlockedList = THEMES.filter(isThemeUnlocked);
+        const cur = getSavedThemeId();
+        const idx = unlockedList.findIndex(x => x.id === cur);
+        const next = unlockedList[(idx + 1) % unlockedList.length];
+        applyTheme(next.id);
+        showToast(`테마 변경: ${next.label}`);
       });
 
       document.getElementById('btnSound').addEventListener('click', () => {
