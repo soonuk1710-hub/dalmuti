@@ -1087,14 +1087,13 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnOpenCrownEnhance" type="button" class="medieval-crest-btn rounded-xl border border-[#ffe082]/70 bg-gradient-to-b from-[#e0ad48] to-[#a8751d] px-4 py-2 text-xs font-extrabold text-[#1a1106] transition hover:brightness-110">🔨 왕관 강화하기</button>
-            <button id="btnOpenMinigameRanking" type="button" class="medieval-crest-btn rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-4 py-2 text-xs font-bold text-white transition hover:brightness-110">🏅 미니게임 랭킹</button>
           </div>
         </div>
       </div>
 
-      <!-- Royal Plaza: Ranking, Donation & Free Board -->
-      <div class="grid gap-3 md:grid-cols-3">
-        <button id="btnOpenRanking" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
+      <!-- Royal Plaza: Ranking, Minigame Ranking, Donation & Free Board -->
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <button id="btnOpenRanking" type="button" class="glass-panel flex items-center justify-between gap-2 rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
           <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#f0c05a]/50 bg-[#5c3a1a]/50 text-xl">🏆</div>
             <div>
@@ -1102,10 +1101,21 @@
               <div class="text-[11px] text-[#b8a996]">1등(달무티) 횟수 기반 전체 순위</div>
             </div>
           </div>
-          <span class="rounded-lg bg-[#c49a5c]/20 px-2.5 py-1 text-xs font-bold text-[#f0c05a]">보기</span>
+          <span class="shrink-0 whitespace-nowrap rounded-lg bg-[#c49a5c]/20 px-2.5 py-1 text-xs font-bold text-[#f0c05a]">보기</span>
         </button>
 
-        <button id="btnOpenDonation" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
+        <button id="btnOpenMinigameRanking" type="button" class="glass-panel flex items-center justify-between gap-2 rounded-2xl p-4 text-left transition hover:border-[#87a2cf]">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#87a2cf]/50 bg-[#1a2438]/70 text-xl">🏅</div>
+            <div>
+              <div class="text-sm font-extrabold text-[#fff1d0]">미니게임 랭킹</div>
+              <div class="text-[11px] text-[#b8a996]">왕관 강화 · 농노의 난 순위</div>
+            </div>
+          </div>
+          <span class="shrink-0 whitespace-nowrap rounded-lg bg-[#3f5985]/40 px-2.5 py-1 text-xs font-bold text-[#cfe0ff]">보기</span>
+        </button>
+
+        <button id="btnOpenDonation" type="button" class="glass-panel flex items-center justify-between gap-2 rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
           <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ffd700]/50 bg-[#5c4814]/50 text-xl">🏛️</div>
             <div>
@@ -1113,10 +1123,10 @@
               <div id="plazaDonationKingSub" class="text-[11px] text-[#b8a996]">최고 기부자 1인에게 🏅기부왕 훈장 수여</div>
             </div>
           </div>
-          <span class="rounded-lg bg-[#ffd700]/20 px-2.5 py-1 text-xs font-bold text-[#ffe599]">기부</span>
+          <span class="shrink-0 whitespace-nowrap rounded-lg bg-[#ffd700]/20 px-2.5 py-1 text-xs font-bold text-[#ffe599]">기부</span>
         </button>
 
-        <button id="btnOpenBoard" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#87a2cf]">
+        <button id="btnOpenBoard" type="button" class="glass-panel flex items-center justify-between gap-2 rounded-2xl p-4 text-left transition hover:border-[#87a2cf]">
           <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#87a2cf]/50 bg-[#1a2438]/70 text-xl">📜</div>
             <div>
@@ -1124,7 +1134,7 @@
               <div class="text-[11px] text-[#b8a996]">모험가들과 공략·수다·방 홍보 공유</div>
             </div>
           </div>
-          <span class="rounded-lg bg-[#3f5985]/40 px-2.5 py-1 text-xs font-bold text-[#cfe0ff]">열기</span>
+          <span class="shrink-0 whitespace-nowrap rounded-lg bg-[#3f5985]/40 px-2.5 py-1 text-xs font-bold text-[#cfe0ff]">열기</span>
         </button>
       </div>
 
