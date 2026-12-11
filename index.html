@@ -973,6 +973,13 @@
                 <option value="8" class="bg-[#1b1410]">8명</option>
               </select>
             </div>
+            <div class="glass-sub flex items-center justify-between rounded-lg px-3 py-2 text-xs">
+              <span class="text-[#d9cbb8]">방 공개 설정</span>
+              <select id="selectHostVisibility" class="rounded border border-[#7d5f34]/50 bg-[#231912] px-2 py-1 font-semibold text-[#f0c05a] focus:outline-none">
+                <option value="public" selected class="bg-[#1b1410]">🌐 공개방 (목록 노출)</option>
+                <option value="private" class="bg-[#1b1410]">🔒 비공개방 (코드 입장)</option>
+              </select>
+            </div>
 
             <button id="btnCreateHostRoom" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-2 rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110">
               <i data-lucide="plus-circle" class="h-4 w-4"></i>
@@ -989,13 +996,18 @@
             </div>
             <h3 class="text-lg font-bold text-[#fff1d0]">연회 합류 (게스트)</h3>
             <p class="text-xs leading-relaxed text-[#b8a996]">
-              방장이 건넨 4자리 비밀 번호만 입력하면 PC·모바일 어디서든 즉시 테이블에 앉습니다.
+              공개된 연회 방 목록에서 골라 입장하거나, 방장이 건넨 4자리 비밀 번호로 즉시 테이블에 앉으세요.
             </p>
           </div>
-          <button id="btnOpenJoin" type="button" class="medieval-crest-btn mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#74b091]/60 bg-gradient-to-b from-[#356b50] to-[#224735] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110">
-            <i data-lucide="log-in" class="h-4 w-4"></i>
-            <span>방 번호로 참가</span>
-          </button>
+          <div class="mt-5 flex flex-col gap-2">
+            <button id="btnOpenPublicJoin" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-3 py-2.5 text-xs font-bold text-white transition hover:brightness-110 sm:text-sm">
+              <span>🌐 공개방 참가</span>
+            </button>
+            <button id="btnOpenJoin" type="button" class="medieval-crest-btn flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#74b091]/60 bg-gradient-to-b from-[#356b50] to-[#224735] px-3 py-2.5 text-xs font-bold text-white transition hover:brightness-110 sm:text-sm">
+              <i data-lucide="log-in" class="h-4 w-4"></i>
+              <span>방 번호로 참가</span>
+            </button>
+          </div>
         </div>
 
         <!-- Solo vs AI -->
@@ -1062,6 +1074,42 @@
         </div>
       </div>
 
+      <!-- Royal Plaza: Ranking, Donation & Free Board -->
+      <div class="grid gap-3 md:grid-cols-3">
+        <button id="btnOpenRanking" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#f0c05a]/50 bg-[#5c3a1a]/50 text-xl">🏆</div>
+            <div>
+              <div class="text-sm font-extrabold text-[#fff1d0]">명예의 전당 (랭킹)</div>
+              <div class="text-[11px] text-[#b8a996]">1등(달무티) 횟수 기반 전체 순위</div>
+            </div>
+          </div>
+          <span class="rounded-lg bg-[#c49a5c]/20 px-2.5 py-1 text-xs font-bold text-[#f0c05a]">보기</span>
+        </button>
+
+        <button id="btnOpenDonation" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#f0c05a]">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ffd700]/50 bg-[#5c4814]/50 text-xl">🏛️</div>
+            <div>
+              <div class="text-sm font-extrabold text-[#fff1d0]">왕실 기부함 &amp; 기부왕</div>
+              <div id="plazaDonationKingSub" class="text-[11px] text-[#b8a996]">최고 기부자 1인에게 🏅기부왕 훈장 수여</div>
+            </div>
+          </div>
+          <span class="rounded-lg bg-[#ffd700]/20 px-2.5 py-1 text-xs font-bold text-[#ffe599]">기부</span>
+        </button>
+
+        <button id="btnOpenBoard" type="button" class="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-[#87a2cf]">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#87a2cf]/50 bg-[#1a2438]/70 text-xl">📜</div>
+            <div>
+              <div class="text-sm font-extrabold text-[#fff1d0]">자유게시판</div>
+              <div class="text-[11px] text-[#b8a996]">모험가들과 공략·수다·방 홍보 공유</div>
+            </div>
+          </div>
+          <span class="rounded-lg bg-[#3f5985]/40 px-2.5 py-1 text-xs font-bold text-[#cfe0ff]">열기</span>
+        </button>
+      </div>
+
       <!-- Royal Daily Quest Board -->
       <div class="glass-panel rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#7d5f34]/40 pb-3">
@@ -1074,7 +1122,7 @@
           </div>
           <span id="dailyQuestDate" class="rounded-md border border-[#7d5f34]/50 bg-[#140e0a]/80 px-2.5 py-1 text-[11px] font-bold text-[#f0c05a]"></span>
         </div>
-        <div id="dailyQuestGrid" class="mt-3 grid gap-3 md:grid-cols-3"></div>
+        <div id="dailyQuestGrid" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
       </div>
     </section>
 
@@ -1083,7 +1131,10 @@
       <div class="glass-panel rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#b4bce0]">호스트 대기실</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#b4bce0]">호스트 대기실</span>
+              <span id="hostRoomVisibilityBadge" class="rounded border border-[#7ca392]/50 bg-[#5d8574]/20 px-2 py-0.5 text-[11px] font-bold text-[#b8decb]">🌐 공개방</span>
+            </div>
             <h2 class="text-xl font-bold text-white">친구들에게 방 번호를 알려주세요</h2>
             <p class="mt-0.5 text-xs text-slate-400">
               친구가 방 번호를 입력하면 실시간으로 대기실에 들어옵니다. 남은 자리는 AI 봇이 대신합니다.
@@ -1130,9 +1181,17 @@
 
     <!-- ==================== VIEW: GUEST JOIN / LOBBY (FIREBASE ROOM) ==================== -->
     <section id="viewGuestLobby" class="hidden space-y-5">
-      <div class="glass-panel mx-auto max-w-md rounded-2xl p-5 sm:p-6">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#a3c7b8]">게스트 참가</span>
-        <h2 class="mt-1 text-xl font-bold text-white">4자리 방 번호로 입장</h2>
+      <div class="glass-panel mx-auto max-w-2xl rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#a3c7b8]">게스트 참가</span>
+            <h2 class="mt-1 text-xl font-bold text-white">연회 합류</h2>
+          </div>
+          <div class="flex rounded-xl border border-white/15 bg-black/30 p-1 text-xs font-bold">
+            <button id="tabGuestPublic" type="button" class="rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white">🌐 공개방 참가</button>
+            <button id="tabGuestCode" type="button" class="rounded-lg bg-[#5d8574] px-3 py-1.5 text-white transition">🔑 방 번호로 참가</button>
+          </div>
+        </div>
 
         <div id="guestStep1" class="mt-4 space-y-3">
           <label for="inputRoomCode" class="block text-xs font-semibold text-slate-300">방장이 알려준 4자리 숫자 입력</label>
@@ -1141,6 +1200,20 @@
             <button id="btnJoinRoomCode" type="button" class="shrink-0 rounded-lg bg-[#5d8574] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#6d9986]">
               입장
             </button>
+          </div>
+        </div>
+
+        <!-- Public Rooms List -->
+        <div id="publicRoomsSection" class="mt-4 hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#fff1d0]">🌐 공개된 연회 방 목록</h3>
+              <p class="text-[11px] text-slate-400">공개방으로 개설된 활성 방만 표시됩니다.</p>
+            </div>
+            <button id="btnRefreshPublicRooms" type="button" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-white/10">🔄 새로고침</button>
+          </div>
+          <div id="publicRoomsList" class="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <div class="col-span-full py-4 text-center text-xs text-slate-400">공개 방을 불러오는 중...</div>
           </div>
         </div>
 
@@ -1482,6 +1555,95 @@
           <button id="btnStickAtk" type="button" class="select-none rounded-xl border border-[#f0c05a]/60 bg-[#b88635] px-4 py-2.5 text-xs font-extrabold text-[#1a1106] active:brightness-125">⚔️ 공격</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING (1ST PLACE WINS) ==================== -->
+  <div id="modalRanking" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel flex max-h-[86vh] w-full max-w-xl flex-col rounded-2xl border border-[#f0c05a]/50 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🏆</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">왕실 명예의 전당 (1등 랭킹)</h3>
+            <p class="text-[11px] text-slate-400">위대한 달무티(1등) 달성 횟수 기준 순위입니다.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRefreshRanking" type="button" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200 hover:bg-white/20">🔄</button>
+          <button id="btnCloseRanking" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+        </div>
+      </div>
+      <div id="myRankingSummary" class="glass-sub mt-3 rounded-xl p-3 text-xs text-[#ffe599]"></div>
+      <div id="rankingList" class="mt-3 space-y-2 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ROYAL DONATION & KING MEDAL ==================== -->
+  <div id="modalDonation" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel flex max-h-[88vh] w-full max-w-xl flex-col rounded-2xl border border-[#ffd700]/50 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🏛️</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">왕실 기부함 &amp; 🏅 기부왕 훈장</h3>
+            <p class="text-[11px] text-slate-400">가장 많은 누적 코인을 기부한 단 1명에게만 [🏅 기부왕] 훈장이 수여됩니다.</p>
+          </div>
+        </div>
+        <button id="btnCloseDonation" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+      </div>
+
+      <div id="donationKingCard" class="mt-3 rounded-xl border border-[#ffd700]/55 bg-gradient-to-r from-[#4a3510]/65 via-[#2e220c]/75 to-[#4a3510]/65 p-3.5"></div>
+
+      <div class="glass-sub mt-3 space-y-2.5 rounded-xl p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-300">내 보유 코인: <strong id="donateMyCoins" class="text-[#f0c05a]">0</strong> 🪙</span>
+          <span class="text-slate-300">내 누적 기부액: <strong id="donateMyTotal" class="text-[#ffe599]">0</strong> 🪙</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-donate-preset="100" class="rounded-lg border border-[#f0c05a]/40 bg-[#c49a5c]/15 px-2.5 py-1 text-xs font-bold text-[#ffe599] hover:bg-[#c49a5c]/30">+100</button>
+          <button type="button" data-donate-preset="500" class="rounded-lg border border-[#f0c05a]/40 bg-[#c49a5c]/15 px-2.5 py-1 text-xs font-bold text-[#ffe599] hover:bg-[#c49a5c]/30">+500</button>
+          <button type="button" data-donate-preset="1000" class="rounded-lg border border-[#f0c05a]/40 bg-[#c49a5c]/15 px-2.5 py-1 text-xs font-bold text-[#ffe599] hover:bg-[#c49a5c]/30">+1,000</button>
+          <button type="button" data-donate-preset="5000" class="rounded-lg border border-[#f0c05a]/40 bg-[#c49a5c]/15 px-2.5 py-1 text-xs font-bold text-[#ffe599] hover:bg-[#c49a5c]/30">+5,000</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="inputDonateAmount" type="number" min="1" step="1" placeholder="기부할 코인 입력" class="w-full rounded-lg border border-[#7d5f34]/60 bg-[#0f0b08]/80 px-3 py-2 text-sm text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#f0c05a] focus:outline-none" />
+          <button id="btnDonateSubmit" type="button" class="medieval-crest-btn shrink-0 rounded-lg bg-[#f0c05a] px-4 py-2 text-xs font-extrabold text-[#1a1106] hover:brightness-110">코인 기부</button>
+        </div>
+        <p class="text-[11px] text-amber-200/80">⚠️ 다른 모험가가 최고 기부액을 갱신하면 기존 기부왕의 🏅 훈장은 즉시 회수됩니다.</p>
+      </div>
+
+      <div class="mt-3 text-xs font-bold text-slate-300">명예 기부자 순위</div>
+      <div id="donationLeaderboard" class="mt-2 space-y-1.5 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FREE BOARD ==================== -->
+  <div id="modalBoard" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel flex max-h-[88vh] w-full max-w-2xl flex-col rounded-2xl border border-[#87a2cf]/50 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📜</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">모험가 자유게시판</h3>
+            <p class="text-[11px] text-slate-400">자유롭게 공략, 잡담, 방 초대 홍보 글을 남겨보세요.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRefreshBoard" type="button" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200 hover:bg-white/20">🔄</button>
+          <button id="btnCloseBoard" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+        </div>
+      </div>
+
+      <div class="glass-sub mt-3 space-y-2 rounded-xl p-3">
+        <input id="inputBoardTitle" type="text" maxlength="40" placeholder="제목 (최대 40자)" class="w-full rounded-lg border border-[#7d5f34]/50 bg-[#0f0b08]/80 px-3 py-1.5 text-xs font-semibold text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#87a2cf] focus:outline-none" />
+        <textarea id="inputBoardContent" rows="2" maxlength="300" placeholder="내용을 입력하세요 (최대 300자)" class="w-full resize-none rounded-lg border border-[#7d5f34]/50 bg-[#0f0b08]/80 px-3 py-1.5 text-xs text-[#fff3d6] placeholder-[#7d6c5a] focus:border-[#87a2cf] focus:outline-none"></textarea>
+        <div class="flex justify-end">
+          <button id="btnBoardSubmit" type="button" class="medieval-crest-btn rounded-lg border border-[#87a2cf]/60 bg-gradient-to-b from-[#3f5985] to-[#293b59] px-4 py-1.5 text-xs font-bold text-white hover:brightness-110">글 등록</button>
+        </div>
+      </div>
+
+      <div id="boardPostsList" class="mt-3 space-y-2.5 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
@@ -2227,6 +2389,7 @@
       currentNick: '플레이어',
       unlocked: new Set(),
       gamesPlayed: 0,
+      firstPlaceCount: 0,
       coins: 100,
       ownedParts: new Set(defaultOwnedParts()),
       equipped: { nick: 'none', skin: 'parchment', title: 'none' },
@@ -2239,6 +2402,7 @@
       resetToDefaults() {
         this.unlocked = new Set();
         this.gamesPlayed = 0;
+        this.firstPlaceCount = 0;
         this.coins = 100;
         this.ownedParts = new Set(defaultOwnedParts());
         this.equipped = { nick: 'none', skin: 'parchment', title: 'none' };
@@ -2262,6 +2426,7 @@
       applyData(d) {
         this.unlocked = new Set(d.unlocked || []);
         this.gamesPlayed = d.gamesPlayed || 0;
+        this.firstPlaceCount = d.firstPlaceCount || 0;
         this.coins = d.coins !== undefined ? d.coins : 100;
         this.ownedParts = new Set([...defaultOwnedParts(), ...(d.ownedParts || [])]);
         this.equipped = { nick: 'none', skin: 'parchment', title: 'none', ...(d.equipped || {}) };
@@ -2278,6 +2443,7 @@
           nickname: this.currentNick,
           unlocked: Array.from(this.unlocked),
           gamesPlayed: this.gamesPlayed,
+          firstPlaceCount: this.firstPlaceCount,
           coins: this.coins,
           ownedParts: Array.from(this.ownedParts),
           equipped: this.equipped,
@@ -2841,7 +3007,8 @@
       lastSeq: -1,
       seenActionIds: new Set(),
       hostSlots: [],
-      guestRoster: []
+      guestRoster: [],
+      donationKingNick: ''
     };
 
     try {
@@ -2871,7 +3038,7 @@
       return res.json();
     }
 
-    async function setupHostLobby(totalPlayers) {
+    async function setupHostLobby(totalPlayers, isPublic = true) {
       cleanupConnections();
       App.mode = 'host';
       App.myId = 'p0';
@@ -2887,12 +3054,22 @@
         });
       }
       document.getElementById('hostRoomCodeDisplay').textContent = App.roomCode;
+      const visBadge = document.getElementById('hostRoomVisibilityBadge');
+      if (visBadge) {
+        visBadge.textContent = isPublic ? '🌐 공개방' : '🔒 비공개방';
+        visBadge.className = isPublic
+          ? 'rounded border border-[#7ca392]/50 bg-[#5d8574]/20 px-2 py-0.5 text-[11px] font-bold text-[#b8decb]'
+          : 'rounded border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-200';
+      }
       renderHostSlots();
       showView('viewHostLobby');
 
       try {
         await fbRequest(`/rooms/${App.roomCode}`, 'PUT', {
           createdAt: Date.now(),
+          hostLastSeen: Date.now(),
+          isPublic: !!isPublic,
+          closed: false,
           totalPlayers,
           hostName: App.myNickname,
           players: {
@@ -2901,7 +3078,7 @@
           actions: {},
           state: null
         });
-        showToast(`방 번호 ${App.roomCode} 생성 완료!`, 'success');
+        showToast(`방 번호 ${App.roomCode} (${isPublic ? '공개방' : '비공개방'}) 생성 완료!`, 'success');
         startHostPolling();
       } catch (err) {
         showToast('Firebase 연결 실패: 인터넷 또는 DB 보안 규칙을 확인해주세요.', 'error');
@@ -2923,6 +3100,9 @@
         if (App.mode !== 'host' || !App.roomCode) return;
         hostPollTick++;
         try {
+          if (hostPollTick % 6 === 1) {
+            fbRequest(`/rooms/${App.roomCode}`, 'PATCH', { hostLastSeen: Date.now() }).catch(() => {});
+          }
           if (!App.game) {
             const playersObj = await fbRequest(`/rooms/${App.roomCode}/players`);
             if (playersObj) {
@@ -3068,12 +3248,90 @@
     }
 
     // ==================== GUEST LOBBY (FIREBASE ROOM) ====================
-    function setupGuestLobby() {
+    async function loadPublicRooms() {
+      const listEl = document.getElementById('publicRoomsList');
+      if (!listEl) return;
+      listEl.innerHTML = '<div class="col-span-full py-4 text-center text-xs text-slate-400">공개 방 목록을 불러오는 중...</div>';
+      try {
+        const rooms = await fbRequest('/rooms');
+        const now = Date.now();
+        const entries = Object.entries(rooms || {}).filter(([code, r]) => {
+          if (!r || typeof r !== 'object') return false;
+          if (r.isPublic !== true || r.closed === true) return false;
+          if (r.hostLastSeen) return (now - r.hostLastSeen) < 45000;
+          return (now - (r.createdAt || 0)) < 600000;
+        }).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+        if (entries.length === 0) {
+          listEl.innerHTML = '<div class="col-span-full rounded-xl border border-white/10 bg-black/20 py-5 text-center text-xs text-slate-400">현재 열려있는 공개 연회 방이 없습니다. 직접 방을 만들거나 코드를 입력해 보세요!</div>';
+          return;
+        }
+        listEl.innerHTML = entries.map(([code, r]) => {
+          const playersObj = r.players || {};
+          const humans = Object.values(playersObj).filter(p => p && !p.isBot && !isRemoteDisconnected(p)).length;
+          const total = r.totalPlayers || 6;
+          const inGame = !!(r.state && r.state.phase && r.state.phase !== 'lobby');
+          const statusBadge = inGame
+            ? '<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">진행 중</span>'
+            : '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">대기 중</span>';
+          return `
+            <div class="glass-sub flex items-center justify-between gap-2 rounded-xl p-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-[#c49a5c]/25 px-1.5 py-0.5 text-xs font-black tracking-wider text-[#f0c05a]">#${escapeHtml(code)}</span>
+                  ${statusBadge}
+                </div>
+                <div class="mt-1 truncate text-xs font-bold text-white">방장: ${escapeHtml(r.hostName || '알 수 없음')}</div>
+                <div class="text-[11px] text-slate-400">참가자 ${humans} / ${total}명</div>
+              </div>
+              <button type="button" data-join-public="${escapeHtml(code)}" class="shrink-0 rounded-lg bg-[#5d8574] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#6d9986]">참가</button>
+            </div>
+          `;
+        }).join('');
+        listEl.querySelectorAll('[data-join-public]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!requireLogin()) return;
+            await syncNickname();
+            joinRoomByCode(btn.dataset.joinPublic);
+          });
+        });
+      } catch (_) {
+        listEl.innerHTML = '<div class="col-span-full py-4 text-center text-xs text-rose-300">방 목록을 불러오지 못했습니다.</div>';
+      }
+    }
+
+    function switchGuestTab(mode = 'code') {
+      const isPublic = mode === 'public';
+      const tabPub = document.getElementById('tabGuestPublic');
+      const tabCode = document.getElementById('tabGuestCode');
+      const pubSec = document.getElementById('publicRoomsSection');
+      const codeSec = document.getElementById('guestStep1');
+      if (tabPub) {
+        tabPub.className = isPublic
+          ? 'rounded-lg bg-[#3f5985] px-3 py-1.5 text-white transition'
+          : 'rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white';
+      }
+      if (tabCode) {
+        tabCode.className = !isPublic
+          ? 'rounded-lg bg-[#5d8574] px-3 py-1.5 text-white transition'
+          : 'rounded-lg px-3 py-1.5 text-slate-300 transition hover:text-white';
+      }
+      if (pubSec) pubSec.classList.toggle('hidden', !isPublic);
+      if (codeSec) codeSec.classList.toggle('hidden', isPublic);
+      if (isPublic) loadPublicRooms();
+      else {
+        const inp = document.getElementById('inputRoomCode');
+        if (inp) setTimeout(() => inp.focus(), 50);
+      }
+    }
+
+    function setupGuestLobby(initialTab = 'code') {
       cleanupConnections();
       App.mode = 'guest';
       document.getElementById('inputRoomCode').value = '';
       document.getElementById('guestConnectedBox').classList.add('hidden');
       showView('viewGuestLobby');
+      switchGuestTab(initialTab);
     }
 
     async function joinRoomByCode(codeRaw) {
@@ -3233,6 +3491,9 @@
     }
 
     function cleanupConnections() {
+      if (App.mode === 'host' && App.roomCode && typeof fbRequest === 'function') {
+        fbRequest(`/rooms/${App.roomCode}`, 'PATCH', { isPublic: false, closed: true }).catch(() => {});
+      }
       if (App.aiTimer) { clearTimeout(App.aiTimer); App.aiTimer = null; }
       if (App.autoPassTimer) { clearTimeout(App.autoPassTimer); App.autoPassTimer = null; }
       if (App.speedTimer) { clearTimeout(App.speedTimer); App.speedTimer = null; }
@@ -4672,7 +4933,21 @@
       if (g.phase === 'augment') {
         const bot = g.players.find(p => (p.isBot || p.autoPlay) && !p.augment && p.augmentChoices.length > 0);
         if (bot) {
-          const pick = bot.augmentChoices[Math.floor(Math.random() * bot.augmentChoices.length)];
+          const tierWeight = { prism: 3, gold: 2, silver: 1 };
+          let bestScore = -1;
+          let bestChoices = [];
+          bot.augmentChoices.forEach(augId => {
+            const aug = getAugById(augId);
+            const score = aug ? (tierWeight[aug.tier] || 0) : 0;
+            if (score > bestScore) {
+              bestScore = score;
+              bestChoices = [augId];
+            } else if (score === bestScore) {
+              bestChoices.push(augId);
+            }
+          });
+          const pool = bestChoices.length > 0 ? bestChoices : bot.augmentChoices;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
           App.aiTimer = setTimeout(() => handleAugmentPick(bot.id, pick), 350);
         }
         return;
@@ -5337,11 +5612,19 @@
       if (eff && nickEffect !== 'none') {
         nickHtml = `<span class="special-nick ${eff.cls}">${eff.pre} ${escapeHtml(trimmed)} ${eff.post}</span>`;
       }
+      const isDonationKing = !!(App.donationKingNick && trimmed && trimmed === App.donationKingNick);
+      const kingMedalHtml = isDonationKing
+        ? `<span class="inline-block rounded border border-[#ffd700]/70 bg-gradient-to-r from-[#b8860b]/45 via-[#ffd700]/30 to-[#b8860b]/45 px-1 py-[1px] text-[9px] font-black leading-none text-[#ffe97f] shadow-[0_0_6px_rgba(255,215,0,0.4)]">🏅 기부왕</span>`
+        : '';
       const titleText = (customTitle && PROFILE_TITLES[customTitle] && PROFILE_TITLES[customTitle].badge)
         ? PROFILE_TITLES[customTitle].badge
         : '';
-      if (titleText) {
-        return `<span class="inline-flex max-w-full flex-col items-start leading-tight"><span class="mb-0.5 inline-block max-w-full truncate rounded border border-white/15 bg-white/10 px-1 py-[1px] text-[9px] font-bold leading-none text-[#ebd2a4]">${titleText}</span><span class="max-w-full truncate">${nickHtml}</span></span>`;
+      if (titleText || kingMedalHtml) {
+        const badgeRow = [
+          kingMedalHtml,
+          titleText ? `<span class="inline-block max-w-full truncate rounded border border-white/15 bg-white/10 px-1 py-[1px] text-[9px] font-bold leading-none text-[#ebd2a4]">${titleText}</span>` : ''
+        ].filter(Boolean).join(' ');
+        return `<span class="inline-flex max-w-full flex-col items-start leading-tight"><span class="mb-0.5 flex max-w-full flex-wrap items-center gap-1">${badgeRow}</span><span class="max-w-full truncate">${nickHtml}</span></span>`;
       }
       return nickHtml;
     }
@@ -5905,6 +6188,9 @@
         if (!App.roundAchChecked) {
           App.roundAchChecked = true;
           ProfileStore.gamesPlayed += 1;
+          if (myPlayer && myPlayer.outOrder === 0) {
+            ProfileStore.firstPlaceCount = (ProfileStore.firstPlaceCount || 0) + 1;
+          }
           let earnedCoins = 10;
           if (myPlayer) {
             if (myPlayer.outOrder === 0) earnedCoins = 50;
@@ -6618,7 +6904,9 @@
         if (!requireLogin()) return;
         await syncNickname();
         const total = Number(document.getElementById('selectHostPlayers').value);
-        setupHostLobby(total);
+        const visEl = document.getElementById('selectHostVisibility');
+        const isPublic = !visEl || visEl.value === 'public';
+        setupHostLobby(total, isPublic);
       });
 
       document.getElementById('btnHostStartGame').addEventListener('click', () => {
@@ -6634,11 +6922,20 @@
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
       });
 
+      document.getElementById('btnOpenPublicJoin').addEventListener('click', async () => {
+        if (!requireLogin()) return;
+        await syncNickname();
+        setupGuestLobby('public');
+      });
+
       document.getElementById('btnOpenJoin').addEventListener('click', async () => {
         if (!requireLogin()) return;
         await syncNickname();
-        setupGuestLobby();
+        setupGuestLobby('code');
       });
+
+      document.getElementById('tabGuestPublic').addEventListener('click', () => switchGuestTab('public'));
+      document.getElementById('tabGuestCode').addEventListener('click', () => switchGuestTab('code'));
 
       document.getElementById('btnCopyRoomCode').addEventListener('click', () => {
         copyText(App.roomCode, '방 번호');
@@ -7506,6 +7803,333 @@
         document.getElementById('modalAugment').classList.add('hidden');
         showView('viewHome');
       });
+
+      // ==================== PLAZA: RANKING, DONATION & BOARD ====================
+      async function fetchDonationKing() {
+        try {
+          const king = await fbRequest('/donations/king');
+          const kingNick = (king && king.nickname && Number(king.amount || 0) > 0) ? String(king.nickname).trim() : '';
+          App.donationKingNick = kingNick;
+          const subEl = document.getElementById('plazaDonationKingSub');
+          if (subEl) {
+            subEl.textContent = kingNick
+              ? `현재 기부왕: ${kingNick} (${Number(king.amount).toLocaleString()} 코인)`
+              : '최고 기부자 1인에게 🏅기부왕 훈장 수여';
+          }
+          if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
+        } catch (_) {}
+      }
+
+      async function renderRankingModal() {
+        const listEl = document.getElementById('rankingList');
+        const myEl = document.getElementById('myRankingSummary');
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">랭킹 데이터를 불러오는 중...</div>';
+        await fetchDonationKing();
+        try {
+          const profiles = await fbRequest('/profiles');
+          const rows = Object.values(profiles || {})
+            .filter(p => p && typeof p === 'object' && p.nickname)
+            .map(p => ({
+              nickname: String(p.nickname).trim(),
+              firstPlaceCount: Number(p.firstPlaceCount || 0),
+              gamesPlayed: Number(p.gamesPlayed || 0),
+              coins: Number(p.coins || 0),
+              avatar: p.avatar || DEFAULT_AVATAR,
+              nickEffect: p.equipped?.nick || 'none',
+              customTitle: p.equipped?.title || 'none'
+            }))
+            .sort((a, b) => (b.firstPlaceCount - a.firstPlaceCount) || (b.gamesPlayed - a.gamesPlayed) || (b.coins - a.coins));
+
+          if (myEl) {
+            if (AuthStore.loggedIn) {
+              const myIdx = rows.findIndex(r => r.nickname === App.myNickname);
+              const myWins = ProfileStore.firstPlaceCount || 0;
+              const myGames = ProfileStore.gamesPlayed || 0;
+              const rate = myGames > 0 ? Math.round((myWins / myGames) * 100) : 0;
+              myEl.innerHTML = `내 순위: <strong class="text-white">${myIdx >= 0 ? `${myIdx + 1}위` : '집계 대기'}</strong> · 1등 <strong>${myWins}회</strong> · 총 ${myGames}판 (승률 ${rate}%)`;
+            } else {
+              myEl.textContent = '로그인하면 내 랭킹과 1등 기록이 집계됩니다.';
+            }
+          }
+
+          if (rows.length === 0) {
+            listEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">아직 등록된 랭킹 기록이 없습니다.</div>';
+            return;
+          }
+          listEl.innerHTML = rows.slice(0, 30).map((r, i) => {
+            const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}위`));
+            const rate = r.gamesPlayed > 0 ? Math.round((r.firstPlaceCount / r.gamesPlayed) * 100) : 0;
+            const isMe = AuthStore.loggedIn && r.nickname === App.myNickname;
+            return `
+              <div class="glass-sub flex items-center justify-between gap-3 rounded-xl p-2.5 ${isMe ? 'border-[#f0c05a] bg-[#c49a5c]/15' : ''}">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <span class="w-8 shrink-0 text-center text-sm font-black ${i < 3 ? 'text-[#f0c05a]' : 'text-slate-400'}">${medal}</span>
+                  ${renderAvatarSvg(r.avatar, 'h-9 w-9 shrink-0')}
+                  <div class="min-w-0 text-xs font-bold text-white">${formatNicknameHtml(r.nickname, r.nickEffect, r.customTitle)}</div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="text-xs font-extrabold text-[#f0c05a]">👑 1등 ${r.firstPlaceCount}회</div>
+                  <div class="text-[10px] text-slate-400">${r.gamesPlayed}판 · 승률 ${rate}%</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } catch (_) {
+          listEl.innerHTML = '<div class="py-6 text-center text-xs text-rose-300">랭킹을 불러오지 못했습니다.</div>';
+        }
+      }
+
+      async function renderDonationModal() {
+        const kingCard = document.getElementById('donationKingCard');
+        const lbEl = document.getElementById('donationLeaderboard');
+        const myCoinsEl = document.getElementById('donateMyCoins');
+        const myTotalEl = document.getElementById('donateMyTotal');
+        if (myCoinsEl) myCoinsEl.textContent = String(ProfileStore.coins || 0);
+        if (!kingCard || !lbEl) return;
+        lbEl.innerHTML = '<div class="py-4 text-center text-xs text-slate-400">기부 현황 불러오는 중...</div>';
+        try {
+          const recordsObj = await fbRequest('/donations/records');
+          const records = Object.values(recordsObj || {})
+            .filter(r => r && Number(r.totalDonated || 0) > 0)
+            .sort((a, b) => (b.totalDonated - a.totalDonated) || ((a.updatedAt || 0) - (b.updatedAt || 0)));
+
+          const top = records[0] || null;
+          App.donationKingNick = top ? String(top.nickname).trim() : '';
+          await fbRequest('/donations/king', 'PUT', top ? {
+            nickname: top.nickname,
+            amount: top.totalDonated,
+            updatedAt: top.updatedAt || Date.now()
+          } : { nickname: '', amount: 0, updatedAt: Date.now() }).catch(() => {});
+
+          const subEl = document.getElementById('plazaDonationKingSub');
+          if (subEl) {
+            subEl.textContent = top
+              ? `현재 기부왕: ${top.nickname} (${Number(top.totalDonated).toLocaleString()} 코인)`
+              : '최고 기부자 1인에게 🏅기부왕 훈장 수여';
+          }
+          if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
+
+          if (top) {
+            kingCard.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex min-w-0 items-center gap-3">
+                  ${renderAvatarSvg(top.avatar || DEFAULT_AVATAR, 'h-12 w-12 shrink-0')}
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-extrabold text-[#ffe599]">👑 현재 왕실 기부왕 (유일한 🏅 훈장 보유자)</div>
+                    <div class="mt-0.5 text-sm font-black text-white">${formatNicknameHtml(top.nickname, top.nickEffect || 'none', top.customTitle || 'none')}</div>
+                  </div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="text-base font-black text-[#ffd700]">${Number(top.totalDonated).toLocaleString()} 🪙</div>
+                  <div class="text-[10px] text-amber-200/80">누적 기부액 1위</div>
+                </div>
+              </div>
+            `;
+          } else {
+            kingCard.innerHTML = '<div class="py-2 text-center text-xs font-bold text-[#ffe599]">아직 기부왕이 없습니다. 첫 코인을 기부해 🏅 기부왕 훈장을 차지하세요!</div>';
+          }
+
+          const myKey = getProfileKey(App.myNickname);
+          const myRec = recordsObj && recordsObj[myKey];
+          if (myTotalEl) myTotalEl.textContent = String(myRec ? Number(myRec.totalDonated || 0) : 0);
+
+          if (records.length === 0) {
+            lbEl.innerHTML = '<div class="py-3 text-center text-xs text-slate-400">아직 기부 내역이 없습니다.</div>';
+          } else {
+            lbEl.innerHTML = records.slice(0, 20).map((r, i) => `
+              <div class="glass-sub flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs">
+                <div class="flex min-w-0 items-center gap-2">
+                  <span class="w-6 shrink-0 font-black ${i === 0 ? 'text-[#ffd700]' : 'text-slate-400'}">${i === 0 ? '🏅' : `${i + 1}위`}</span>
+                  <span class="min-w-0 truncate font-bold text-white">${formatNicknameHtml(r.nickname, r.nickEffect || 'none', r.customTitle || 'none')}</span>
+                </div>
+                <span class="shrink-0 font-extrabold text-[#f0c05a]">${Number(r.totalDonated).toLocaleString()} 🪙</span>
+              </div>
+            `).join('');
+          }
+        } catch (_) {
+          lbEl.innerHTML = '<div class="py-4 text-center text-xs text-rose-300">기부 현황을 불러오지 못했습니다.</div>';
+        }
+      }
+
+      async function handleDonateCoins() {
+        if (!requireLogin()) return;
+        const inputEl = document.getElementById('inputDonateAmount');
+        const amount = Math.floor(Number(inputEl.value || 0));
+        if (!Number.isFinite(amount) || amount <= 0) return showToast('1 이상의 정수 코인을 입력해주세요.', 'warn');
+        if ((ProfileStore.coins || 0) < amount) return showToast(`보유 코인이 부족합니다! (보유: ${ProfileStore.coins} 코인)`, 'warn');
+
+        const key = getProfileKey(App.myNickname);
+        try {
+          const prevKingNick = App.donationKingNick;
+          const existing = await fbRequest(`/donations/records/${key}`);
+          const prevTotal = existing ? Number(existing.totalDonated || 0) : 0;
+          const newTotal = prevTotal + amount;
+
+          ProfileStore.coins -= amount;
+          ProfileStore.save(true);
+          updateHeaderAchCount();
+
+          await fbRequest(`/donations/records/${key}`, 'PUT', {
+            nickname: App.myNickname,
+            totalDonated: newTotal,
+            avatar: ProfileStore.avatar,
+            nickEffect: ProfileStore.equipped.nick,
+            customTitle: ProfileStore.equipped.title,
+            updatedAt: Date.now()
+          });
+
+          inputEl.value = '';
+          await renderDonationModal();
+          if (App.donationKingNick === App.myNickname && prevKingNick !== App.myNickname) {
+            showToast(`🏅 축하합니다! ${newTotal.toLocaleString()} 코인으로 새로운 [기부왕] 훈장을 획득했습니다!`, 'success');
+            SoundFX.win();
+          } else {
+            showToast(`🏛️ ${amount.toLocaleString()} 코인을 왕실에 기부했습니다! (누적 ${newTotal.toLocaleString()} 코인)`, 'success');
+          }
+        } catch (_) {
+          showToast('기부 처리 중 네트워크 오류가 발생했습니다.', 'error');
+        }
+      }
+
+      async function renderBoardModal() {
+        const listEl = document.getElementById('boardPostsList');
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">게시글을 불러오는 중...</div>';
+        await fetchDonationKing();
+        try {
+          const postsObj = await fbRequest('/board/posts');
+          const posts = Object.entries(postsObj || {})
+            .map(([id, p]) => ({ id, ...(p || {}) }))
+            .filter(p => p && p.title && p.content)
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+          if (posts.length === 0) {
+            listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">아직 등록된 게시글이 없습니다. 첫 글을 작성해보세요!</div>';
+            return;
+          }
+          listEl.innerHTML = posts.slice(0, 50).map(p => {
+            const dt = p.createdAt ? new Date(p.createdAt) : null;
+            const timeStr = dt ? `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}` : '';
+            const canDelete = AuthStore.loggedIn && (p.author === App.myNickname || ProfileStore.isMaster());
+            const likes = Number(p.likes || 0);
+            return `
+              <div class="glass-sub rounded-xl p-3.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex min-w-0 items-center gap-2">
+                    ${renderAvatarSvg(p.avatar || DEFAULT_AVATAR, 'h-8 w-8 shrink-0')}
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-white">${formatNicknameHtml(p.author || '익명', p.nickEffect || 'none', p.customTitle || 'none')}</div>
+                      <div class="text-[10px] text-slate-400">${escapeHtml(timeStr)}</div>
+                    </div>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-1.5">
+                    <button type="button" data-like-post="${escapeHtml(p.id)}" class="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-bold text-[#ffe599] hover:bg-white/10">👍 ${likes}</button>
+                    ${canDelete ? `<button type="button" data-del-post="${escapeHtml(p.id)}" class="rounded-md border border-rose-400/30 bg-rose-500/15 px-2 py-1 text-[11px] font-bold text-rose-200 hover:bg-rose-500/30">삭제</button>` : ''}
+                  </div>
+                </div>
+                <div class="mt-2 text-sm font-extrabold text-[#fff1d0]">${escapeHtml(p.title)}</div>
+                <p class="mt-1 whitespace-pre-wrap break-words text-xs leading-relaxed text-[#d9cbb8]">${escapeHtml(p.content)}</p>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-like-post]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              if (!requireLogin()) return;
+              const id = btn.dataset.likePost;
+              try {
+                const cur = await fbRequest(`/board/posts/${id}/likes`);
+                const next = Number(cur || 0) + 1;
+                await fbRequest(`/board/posts/${id}`, 'PATCH', { likes: next });
+                renderBoardModal();
+              } catch (_) {}
+            });
+          });
+          listEl.querySelectorAll('[data-del-post]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.dataset.delPost;
+              try {
+                await fbRequest(`/board/posts/${id}`, 'DELETE');
+                showToast('게시글이 삭제되었습니다.', 'info');
+                renderBoardModal();
+              } catch (_) {}
+            });
+          });
+        } catch (_) {
+          listEl.innerHTML = '<div class="py-6 text-center text-xs text-rose-300">게시글을 불러오지 못했습니다.</div>';
+        }
+      }
+
+      document.getElementById('btnRefreshPublicRooms').addEventListener('click', () => loadPublicRooms());
+
+      document.getElementById('btnOpenRanking').addEventListener('click', () => {
+        const m = document.getElementById('modalRanking');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        renderRankingModal();
+      });
+      document.getElementById('btnRefreshRanking').addEventListener('click', () => renderRankingModal());
+      document.getElementById('btnCloseRanking').addEventListener('click', () => {
+        const m = document.getElementById('modalRanking');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+
+      document.getElementById('btnOpenDonation').addEventListener('click', () => {
+        const m = document.getElementById('modalDonation');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        renderDonationModal();
+      });
+      document.getElementById('btnCloseDonation').addEventListener('click', () => {
+        const m = document.getElementById('modalDonation');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.querySelectorAll('[data-donate-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('inputDonateAmount');
+          inp.value = String((Number(inp.value || 0)) + Number(btn.dataset.donatePreset));
+        });
+      });
+      document.getElementById('btnDonateSubmit').addEventListener('click', () => handleDonateCoins());
+
+      document.getElementById('btnOpenBoard').addEventListener('click', () => {
+        const m = document.getElementById('modalBoard');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        renderBoardModal();
+      });
+      document.getElementById('btnRefreshBoard').addEventListener('click', () => renderBoardModal());
+      document.getElementById('btnCloseBoard').addEventListener('click', () => {
+        const m = document.getElementById('modalBoard');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('btnBoardSubmit').addEventListener('click', async () => {
+        if (!requireLogin()) return;
+        const titleEl = document.getElementById('inputBoardTitle');
+        const contentEl = document.getElementById('inputBoardContent');
+        const title = String(titleEl.value || '').trim();
+        const content = String(contentEl.value || '').trim();
+        if (!title || !content) return showToast('제목과 내용을 모두 입력해주세요.', 'warn');
+        const postId = `p_${Date.now()}_${Math.floor(100 + Math.random() * 900)}`;
+        try {
+          await fbRequest(`/board/posts/${postId}`, 'PUT', {
+            title,
+            content,
+            author: App.myNickname,
+            avatar: ProfileStore.avatar,
+            nickEffect: ProfileStore.equipped.nick,
+            customTitle: ProfileStore.equipped.title,
+            likes: 0,
+            createdAt: Date.now()
+          });
+          titleEl.value = '';
+          contentEl.value = '';
+          showToast('게시글이 등록되었습니다!', 'success');
+          renderBoardModal();
+        } catch (_) {
+          showToast('게시글 등록 중 오류가 발생했습니다.', 'error');
+        }
+      });
+
+      fetchDonationKing();
     });
   </script>
 </body>
