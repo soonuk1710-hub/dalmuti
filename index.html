@@ -7829,7 +7829,7 @@
         try {
           const profiles = await fbRequest('/profiles');
           const rows = Object.values(profiles || {})
-            .filter(p => p && typeof p === 'object' && p.nickname)
+            .filter(p => p && typeof p === 'object' && p.nickname && !isMasterNick(p.nickname))
             .map(p => ({
               nickname: String(p.nickname).trim(),
               firstPlaceCount: Number(p.firstPlaceCount || 0),
@@ -7842,7 +7842,9 @@
             .sort((a, b) => (b.firstPlaceCount - a.firstPlaceCount) || (b.gamesPlayed - a.gamesPlayed) || (b.coins - a.coins));
 
           if (myEl) {
-            if (AuthStore.loggedIn) {
+            if (AuthStore.loggedIn && isMasterNick(App.myNickname)) {
+              myEl.innerHTML = '👑 <strong class="text-white">운영자(마스터)</strong> 계정은 랭킹 집계 및 노출에서 제외됩니다.';
+            } else if (AuthStore.loggedIn) {
               const myIdx = rows.findIndex(r => r.nickname === App.myNickname);
               const myWins = ProfileStore.firstPlaceCount || 0;
               const myGames = ProfileStore.gamesPlayed || 0;
