@@ -819,32 +819,39 @@
           <p id="headerSubtitle" class="truncate text-[10px] text-slate-400 sm:text-[11px]">증바람 질릴 때 하기 좋은 증강 달무티</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button id="btnAutoPass" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-2 py-1 text-[11px] font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs" title="낼 수 있는 카드가 없을 때 자동 패스 켜기/끄기">
-          <i id="iconAutoPass" data-lucide="skip-forward" class="h-3.5 w-3.5 text-[#9bc4b3]"></i>
-          <span id="labelAutoPass">자동 패스 ON</span>
+      <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+        <button id="btnAutoPass" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 p-1.5 text-[11px] font-medium text-[#c8e0d6] transition-all duration-200 hover:bg-[#638b7a]/35 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="자동 패스 켜기/끄기">
+          <i id="iconAutoPass" data-lucide="skip-forward" class="h-4 w-4 shrink-0 text-[#9bc4b3]"></i>
+          <span id="labelAutoPass" class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[120px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[120px] group-focus-visible:opacity-100">자동 패스 ON</span>
         </button>
-        <button id="btnAutoPlay" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs" title="자리를 비울 때 AI가 내 차례를 대신 플레이합니다">
-          <i id="iconAutoPlay" data-lucide="bot" class="h-3.5 w-3.5 text-slate-500"></i>
-          <span id="labelAutoPlay">오토 플레이 OFF</span>
+        <button id="btnAutoPlay" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-400 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="오토 플레이 켜기/끄기">
+          <i id="iconAutoPlay" data-lucide="bot" class="h-4 w-4 shrink-0 text-slate-500"></i>
+          <span id="labelAutoPlay" class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[120px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[120px] group-focus-visible:opacity-100">오토 플레이 OFF</span>
         </button>
-        <button id="btnProfile" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 px-2 py-1 text-[11px] font-medium text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
-          <i data-lucide="award" class="h-3.5 w-3.5 text-[#f0c05a]"></i>
-          <span>캐릭·상점·업적 (<span id="hdrAchCount">0</span>/<span id="hdrAchTotal">22</span> · 💰<span id="hdrCoins">100</span>)</span>
+        <button id="btnDailyQuests" type="button" class="group relative inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/15 p-1.5 text-[11px] font-medium text-[#ebd2a4] transition-all duration-200 hover:bg-[#c49a5c]/30 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="왕실 의뢰 (일일 퀘스트)">
+          <i data-lucide="scroll-text" class="h-4 w-4 shrink-0 text-[#f0c05a]"></i>
+          <span id="dailyQuestBadge" class="hidden absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white shadow">0</span>
+          <span class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[110px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[110px] group-focus-visible:opacity-100">일일 퀘스트</span>
         </button>
-        <button id="btnRules" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
-          <i data-lucide="book-open" class="h-3.5 w-3.5 text-amber-400"></i>
-          <span>규칙</span>
+        <button id="btnProfile" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/20 p-1.5 text-[11px] font-medium text-[#ebd2a4] transition-all duration-200 hover:bg-[#c49a5c]/35 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="캐릭터 · 상점 · 업적">
+          <i data-lucide="award" class="h-4 w-4 shrink-0 text-[#f0c05a]"></i>
+          <span class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[220px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[220px] group-focus-visible:opacity-100">캐릭·상점·업적 (<span id="hdrAchCount">0</span>/<span id="hdrAchTotal">22</span> · 💰<span id="hdrCoins">100</span>)</span>
         </button>
-        <button id="btnTheme" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="배경 테마 변경 (클래식 / 블랙 / 화이트)">
-          <span id="labelTheme">🎨 클래식</span>
+        <button id="btnRules" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-200 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="게임 규칙">
+          <i data-lucide="book-open" class="h-4 w-4 shrink-0 text-amber-400"></i>
+          <span class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[80px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:opacity-100">규칙</span>
         </button>
-        <button id="btnSound" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-slate-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="효과음 켜기/끄기">
-          <i id="iconSound" data-lucide="volume-2" class="h-3.5 w-3.5 text-emerald-400"></i>
+        <button id="btnTheme" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-200 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="배경 테마 변경 (클래식 / 블랙 / 화이트)">
+          <span id="iconTheme" class="text-sm leading-none">🎨</span>
+          <span id="labelTheme" class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[90px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[90px] group-focus-visible:opacity-100">클래식</span>
         </button>
-        <button id="btnLeave" type="button" class="hidden inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-medium text-rose-300 transition hover:bg-rose-500/20 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
-          <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
-          <span>나가기</span>
+        <button id="btnSound" type="button" class="group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-200 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="효과음 켜기/끄기">
+          <i id="iconSound" data-lucide="volume-2" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+          <span id="labelSound" class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[80px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:opacity-100">효과음 ON</span>
+        </button>
+        <button id="btnLeave" type="button" class="group hidden inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-rose-500/40 bg-rose-500/10 p-1.5 text-[11px] font-medium text-rose-300 transition-all duration-200 hover:bg-rose-500/20 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="방 나가기">
+          <i data-lucide="log-out" class="h-4 w-4 shrink-0"></i>
+          <span class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[80px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:opacity-100">나가기</span>
         </button>
       </div>
     </div>
@@ -1138,20 +1145,6 @@
         </button>
       </div>
 
-      <!-- Royal Daily Quest Board -->
-      <div class="glass-panel rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#7d5f34]/40 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">📜</span>
-            <div>
-              <h3 class="text-sm font-extrabold text-[#fff1d0]">왕실 의뢰 게시판 (일일 퀘스트)</h3>
-              <p class="text-[11px] text-[#b8a996]">매일 4개의 왕실 의뢰를 완수하고 추가 달무티 코인을 수확하세요.</p>
-            </div>
-          </div>
-          <span id="dailyQuestDate" class="rounded-md border border-[#7d5f34]/50 bg-[#140e0a]/80 px-2.5 py-1 text-[11px] font-bold text-[#f0c05a]"></span>
-        </div>
-        <div id="dailyQuestGrid" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
-      </div>
     </section>
 
     <!-- ==================== VIEW: HOST LOBBY (FIREBASE ROOM) ==================== -->
@@ -1529,6 +1522,49 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: DAILY QUESTS ==================== -->
+  <div id="modalDailyQuests" class="fixed inset-0 z-[58] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#d6b278]/50 p-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#7d5f34]/40 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📜</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-[#fff1d0]">왕실 의뢰 게시판 (일일 퀘스트)</h3>
+            <p class="text-[11px] text-[#b8a996]">게임 중에도 진행 현황을 확인하고 즉시 보상을 수령할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="dailyQuestDate" class="rounded-md border border-[#7d5f34]/50 bg-[#140e0a]/80 px-2.5 py-1 text-[11px] font-bold text-[#f0c05a]"></span>
+          <button id="btnCloseDailyQuests" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+        </div>
+      </div>
+      <div id="dailyQuestGrid" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AUTOPLAY FIRST-ROUND CONFIRM ==================== -->
+  <div id="modalAutoPlayConfirm" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-sm rounded-2xl border border-[#f0c05a]/60 p-5 text-center shadow-2xl">
+      <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-[#f0c05a]/40 bg-[#c49a5c]/20 text-2xl">🤖</div>
+      <h3 class="text-base font-extrabold text-white">오토 플레이가 켜져 있습니다</h3>
+      <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+        첫 라운드를 오토 플레이로 진행할까요?<br/>
+        증강을 직접 고르려면 <strong class="text-[#f0c05a]">오토 끄기</strong>를 선택하세요.
+      </p>
+      <div id="autoPlayConfirmTimer" class="mt-3 inline-block rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/15 px-3 py-1 text-xs font-bold text-[#ffe599]">
+        ⏱ 5초 후 자동으로 오토 플레이로 시작합니다
+      </div>
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="btnConfirmAutoPlayKeep" type="button" class="w-full rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400">
+          🤖 오토 플레이 유지하기
+        </button>
+        <button id="btnConfirmAutoPlayOff" type="button" class="w-full rounded-xl border border-slate-600/80 bg-slate-800/80 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+          ✋ 직접 플레이 (오토 끄기)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: STICKMAN DUEL MINIGAME ==================== -->
   <div id="modalStickman" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4">
     <div class="glass-panel flex w-full max-w-2xl flex-col rounded-2xl border border-[#d6b278]/60 p-4 shadow-2xl sm:p-5">
@@ -1685,6 +1721,22 @@
         </div>
       </div>
       <div id="myRankingSummary" class="glass-sub mt-3 rounded-xl p-3 text-xs text-[#ffe599]"></div>
+      <div id="adminRankingAdjustBox" class="mt-3 hidden rounded-xl border border-[#f0c05a]/45 bg-[#261a0c]/85 p-3 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold text-[#ffe599]">🛠️ 운영자 기록 보정 (누락 판수·승수·코인 반영)</span>
+        </div>
+        <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <input id="adminAdjustNick" list="adminNickList" type="text" placeholder="닉네임" class="col-span-2 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:border-[#f0c05a] focus:outline-none sm:col-span-2" />
+          <datalist id="adminNickList"></datalist>
+          <input id="adminAddGames" type="number" value="0" placeholder="+판수" title="추가할 판수" class="rounded-lg border border-white/15 bg-black/40 px-2 py-1.5 text-xs text-white focus:border-[#f0c05a] focus:outline-none" />
+          <input id="adminAddWins" type="number" value="0" placeholder="+1등" title="추가할 1등 횟수" class="rounded-lg border border-white/15 bg-black/40 px-2 py-1.5 text-xs text-white focus:border-[#f0c05a] focus:outline-none" />
+          <input id="adminAddCoins" type="number" value="0" placeholder="+코인" title="추가할 코인" class="rounded-lg border border-white/15 bg-black/40 px-2 py-1.5 text-xs text-white focus:border-[#f0c05a] focus:outline-none" />
+        </div>
+        <div class="mt-2 flex items-center justify-between gap-2">
+          <span class="text-[10px] text-slate-400">왼쪽부터: 닉네임 / +판수 / +1등 / +코인 (음수 입력 시 차감)</span>
+          <button id="btnAdminApplyAdjust" type="button" class="shrink-0 rounded-lg bg-[#f0c05a] px-3 py-1.5 text-xs font-extrabold text-[#1a1106] hover:brightness-110">반영하기</button>
+        </div>
+      </div>
       <div id="rankingList" class="mt-3 space-y-2 overflow-y-auto pr-1"></div>
     </div>
   </div>
@@ -2276,7 +2328,7 @@
       ProfileStore.dailyQuests.progress[qId] = next;
       ProfileStore.save();
       if (next >= active.goal && cur < active.goal) {
-        showToast(`📜 일일 의뢰 [${active.title}] 완료! 로비에서 보상을 받으세요.`, 'success');
+        showToast(`📜 일일 의뢰 [${active.title}] 완료! 상단 퀘스트 버튼에서 보상을 받으세요.`, 'success');
       }
       renderDailyQuestBoard();
     }
@@ -2308,6 +2360,15 @@
         ? ProfileStore.dailyQuests
         : { date: today, progress: {}, claimed: [] };
       const quests = getDailyQuests();
+      const claimableCount = quests.filter(q => {
+        const cur = Math.min(q.goal, dq.progress[q.id] || 0);
+        return cur >= q.goal && !dq.claimed.includes(q.id);
+      }).length;
+      const badgeEl = document.getElementById('dailyQuestBadge');
+      if (badgeEl) {
+        badgeEl.textContent = String(claimableCount);
+        badgeEl.classList.toggle('hidden', claimableCount <= 0);
+      }
       grid.innerHTML = quests.map(q => {
         const cur = Math.min(q.goal, dq.progress[q.id] || 0);
         const done = cur >= q.goal;
@@ -2663,7 +2724,7 @@
         this.resetToDefaults();
         this.applyMasterUnlocks();
       },
-      save(pushRemote = true) {
+      save(pushRemote = true, immediate = false) {
         this.updatedAt = Date.now();
         const key = getProfileKey(this.currentNick);
         const payload = this.serialize();
@@ -2672,10 +2733,34 @@
         } catch (_) {}
         if (pushRemote && typeof fbRequest === 'function') {
           clearTimeout(this._remoteTimer);
-          this._remoteTimer = setTimeout(() => {
+          this._remoteTimer = null;
+          this._pendingFlush = { key, payload };
+          if (immediate) {
+            this._pendingFlush = null;
             fbRequest(`/profiles/${key}`, 'PUT', payload).catch(() => {});
-          }, 250);
+          } else {
+            this._remoteTimer = setTimeout(() => {
+              this._remoteTimer = null;
+              this._pendingFlush = null;
+              fbRequest(`/profiles/${key}`, 'PUT', payload).catch(() => {});
+            }, 250);
+          }
         }
+      },
+      flushOnUnload() {
+        if (!this._pendingFlush || typeof FIREBASE_DB_URL === 'undefined') return;
+        const { key, payload } = this._pendingFlush;
+        this._pendingFlush = null;
+        clearTimeout(this._remoteTimer);
+        this._remoteTimer = null;
+        try {
+          fetch(`${FIREBASE_DB_URL}/profiles/${key}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        } catch (_) {}
       },
       async syncWithRemote(nick) {
         const target = String(nick || '플레이어').trim() || '플레이어';
@@ -3196,7 +3281,12 @@
       hostSlots: [],
       guestRoster: [],
       donationKingNick: '',
-      rankingKingNick: ''
+      rankingKingNick: '',
+      claimedRoundUids: new Set(),
+      lastSyncedA68RoundUid: '',
+      lastSyncedA68Coins: 0,
+      lastAutoPlayPromptUid: '',
+      autoPlayConfirmTick: null
     };
 
     try {
@@ -3639,6 +3729,11 @@
             App.lastSeq = room.state.seq;
             handleGuestReceive({ type: 'STATE', state: room.state });
           }
+          if (room.lastRoundResult && room.lastRoundResult.roundUid && !App.claimedRoundUids.has(room.lastRoundResult.roundUid)) {
+            if (!App.waitingNextRound) {
+              processRoundOverRewards(room.lastRoundResult);
+            }
+          }
           if (room.lastEmote && room.lastEmote.id && !App.seenActionIds.has(room.lastEmote.id)) {
             App.seenActionIds.add(room.lastEmote.id);
             showEmoteOnPlayer(room.lastEmote.playerId, room.lastEmote.emote);
@@ -3693,6 +3788,11 @@
       App.seenActionIds.clear();
       App.game = null;
       App.waitingNextRound = false;
+      App.roundAchChecked = false;
+      App.lastSyncedA68RoundUid = '';
+      App.lastSyncedA68Coins = 0;
+      App.lastAutoPlayPromptUid = '';
+      if (typeof clearAutoPlayConfirmModal === 'function') clearAutoPlayConfirmModal();
     }
 
     // ==================== DALMUTI GAME ENGINE (AUTHORITATIVE) ====================
@@ -3762,7 +3862,6 @@
           autoPass: p.autoPass !== undefined ? p.autoPass : true,
           autoPlay: !!p.autoPlay,
           disconnected: !!p.disconnected,
-          disconnected: false,
           nickEffect: p.nickEffect || 'none',
           customTitle: p.customTitle || 'none',
           avatar: p.avatar || (p.isBot ? randomBotAvatar() : { ...DEFAULT_AVATAR }),
@@ -3783,11 +3882,32 @@
         taxPending: [],
         logs: []
       };
+      if (App.game && App.game.round === 1) {
+        App.game.players.forEach(p => {
+          if (!p.isBot && p.autoPlay) {
+            p.autoPlay = false;
+            p.autoPlayPendingConfirm = true;
+            if (p.id !== App.myId) {
+              setTimeout(() => {
+                if (!App.game || App.game.round !== 1) return;
+                const tp = App.game.players.find(pl => pl.id === p.id);
+                if (tp && tp.autoPlayPendingConfirm) {
+                  tp.autoPlayPendingConfirm = false;
+                  tp.autoPlay = true;
+                  scheduleAiIfNeeded();
+                  syncAndRender();
+                }
+              }, 6500);
+            }
+          }
+        });
+      }
       dealRound(true);
     }
 
     function dealRound(isFirstRound) {
       const g = App.game;
+      g.roundUid = `r_${g.round}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const deck = buildDeck();
       if (g.chaosMode) {
         g.chaosLaw = CHAOS_LAWS[Math.floor(Math.random() * CHAOS_LAWS.length)];
@@ -4530,18 +4650,20 @@
       const peonCnt = cards.filter(c => c.rank === 12).length;
       if (peonCnt > 0) {
         player.peonPlayedCount = (player.peonPlayedCount || 0) + peonCnt;
-        if (player.id === App.myId) {
-          advanceDailyQuest('q_peon_play', peonCnt);
-          if (hasAug(player, 'a68') && (player.a68Coins || 0) < 30) {
-            const gain = Math.min(30 - (player.a68Coins || 0), peonCnt * 5);
-            if (gain > 0) {
-              player.a68Coins = (player.a68Coins || 0) + gain;
+        if (hasAug(player, 'a68') && (player.a68Coins || 0) < 30) {
+          const gain = Math.min(30 - (player.a68Coins || 0), peonCnt * 5);
+          if (gain > 0) {
+            player.a68Coins = (player.a68Coins || 0) + gain;
+            if (player.id === App.myId) {
               ProfileStore.coins += gain;
-              ProfileStore.save();
+              ProfileStore.save(true, true);
               updateHeaderAchCount();
               showToast(`🌱 [주니모의 축복] +${gain} 코인 수확!`, 'success');
             }
           }
+        }
+        if (player.id === App.myId) {
+          advanceDailyQuest('q_peon_play', peonCnt);
         }
       }
       if (cards.some(c => c.rank === 13)) {
@@ -5032,10 +5154,15 @@
     function finishRound() {
       const g = App.game;
       g.phase = 'round_over';
+      if (!g.roundUid) g.roundUid = `r_${g.round}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       g.players.forEach(p => {
         p.roleIndex = p.outOrder;
       });
       addLog(`🏆 게임 종료! 최종 순위가 결정되었습니다.`);
+      if (App.mode === 'host' && App.roomCode && typeof fbRequest === 'function') {
+        const resultPayload = sanitizeStateForPlayer(g, null);
+        fbRequest(`/rooms/${App.roomCode}/lastRoundResult`, 'PUT', resultPayload).catch(() => {});
+      }
       syncAndRender();
       scheduleAiIfNeeded();
     }
@@ -5265,6 +5392,7 @@
     function sanitizeStateForPlayer(g, targetId) {
       return {
         round: g.round,
+        roundUid: g.roundUid || '',
         phase: g.phase,
         turnIndex: g.turnIndex,
         trick: g.trick,
@@ -5295,6 +5423,19 @@
           augRerollsLeft: p.augRerollsLeft || 0,
           augIntel: p.augIntel || '',
           handCount: p.hand.length,
+          slamCount: p.slamCount || 0,
+          a68Coins: p.a68Coins || 0,
+          peonPlayedCount: p.peonPlayedCount || 0,
+          jesterUseCount: p.jesterUseCount || 0,
+          brickPlayedCount: p.brickPlayedCount || 0,
+          everPassed: !!p.everPassed,
+          wasPeonLastRound: !!p.wasPeonLastRound,
+          wasDalmutiLastRound: !!p.wasDalmutiLastRound,
+          paidPeonTax: !!p.paidPeonTax,
+          declaredGreatRev: !!p.declaredGreatRev,
+          maxHandSize: p.maxHandSize || 0,
+          speedTimedOut: !!p.speedTimedOut,
+          disconnected: !!p.disconnected,
           nickEffect: p.nickEffect || 'none',
           customTitle: p.customTitle || 'none',
           avatar: p.avatar || { ...DEFAULT_AVATAR },
@@ -5649,6 +5790,7 @@
         if (App.game) {
           const p = App.game.players.find(pl => pl.id === slot.id);
           if (p) {
+            p.autoPlayPendingConfirm = false;
             p.autoPlay = !!msg.enabled;
             addLog(`🤖 ${p.name}님이 오토 플레이를 ${p.autoPlay ? '켰습니다' : '껐습니다'}.`);
           }
@@ -5757,6 +5899,24 @@
         if (!wasPlaying) showView('viewGame');
         const prevTurn = App.game ? App.game.turnIndex : -1;
         App.game = msg.state;
+        const rUid = App.game.roundUid || `r_${App.game.round || 1}`;
+        if (App.game.round === 1 && App.lastAutoPlayPromptUid !== rUid) {
+          App.lastAutoPlayPromptUid = rUid;
+          if (App.autoPlayEnabled) promptAutoPlayConfirm();
+        }
+        if (App.lastSyncedA68RoundUid !== rUid) {
+          App.lastSyncedA68RoundUid = rUid;
+          App.lastSyncedA68Coins = 0;
+        }
+        const guestMe = Array.isArray(App.game.players) ? App.game.players.find(p => p.id === App.myId) : null;
+        if (guestMe && !guestMe.isBot && (guestMe.a68Coins || 0) > App.lastSyncedA68Coins) {
+          const diff = guestMe.a68Coins - App.lastSyncedA68Coins;
+          App.lastSyncedA68Coins = guestMe.a68Coins;
+          ProfileStore.coins += diff;
+          ProfileStore.save(true, true);
+          updateHeaderAchCount();
+          showToast(`🌱 [주니모의 축복] +${diff} 코인 수확!`, 'success');
+        }
         App.selectedCardIds.clear();
         App.taxReturnIds.clear();
         if (App.game.phase === 'playing' && App.game.players[App.game.turnIndex]?.id === App.myId && prevTurn !== App.game.turnIndex) {
@@ -5834,6 +5994,78 @@
         if (layer) layer.innerHTML = '';
         if (felt) felt.classList.remove('slam-shake');
       }, 900);
+    }
+
+    function processRoundOverRewards(g) {
+      if (!g || g.phase !== 'round_over' || !Array.isArray(g.players)) return;
+      const uid = g.roundUid || `r_${g.round || 1}_${App.roomCode || 'solo'}`;
+      if (App.claimedRoundUids.has(uid)) return;
+      const myPlayer = g.players.find(p => p.id === App.myId);
+      if (!myPlayer || myPlayer.isBot) return;
+      App.claimedRoundUids.add(uid);
+
+      ProfileStore.gamesPlayed += 1;
+      if (!ProfileStore.isMaster()) {
+        ProfileStore.rankingGames = (ProfileStore.rankingGames || 0) + 1;
+      }
+      if (myPlayer.outOrder === 0) {
+        ProfileStore.firstPlaceCount = (ProfileStore.firstPlaceCount || 0) + 1;
+        if (!ProfileStore.isMaster()) {
+          ProfileStore.rankingWins = (ProfileStore.rankingWins || 0) + 1;
+        }
+      }
+      let earnedCoins = 10;
+      if (myPlayer.outOrder === 0) earnedCoins = 50;
+      else if (myPlayer.outOrder === 1) earnedCoins = 30;
+      else if (myPlayer.outOrder === 2) earnedCoins = 15;
+      if (myPlayer.outOrder === g.players.length - 1) earnedCoins += 5;
+      earnedCoins += (myPlayer.slamCount || 0) * 5;
+      if (hasAug(myPlayer, 'a69')) earnedCoins += 40;
+      if (g.specialWin && g.specialWin.playerId === App.myId) earnedCoins += 40;
+
+      ProfileStore.coins += earnedCoins;
+      App.lastEarnedCoins = earnedCoins;
+      ProfileStore.save(true, true);
+      updateHeaderAchCount();
+      advanceDailyQuest('q_play2', 1);
+      advanceDailyQuest('q_play5', 1);
+      if (g.augmentMode) advanceDailyQuest('q_aug1', 1);
+      if (myPlayer.outOrder === 0) advanceDailyQuest('q_win1', 1);
+      if (myPlayer.outOrder >= 0 && myPlayer.outOrder < 3) advanceDailyQuest('q_top3', 1);
+      if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
+      if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
+      if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
+      if (ProfileStore.gamesPlayed >= 20) ProfileStore.unlock('ach_royal_skin');
+      if (ProfileStore.gamesPlayed >= 50) ProfileStore.unlock('ach_50_games');
+      if (ProfileStore.gamesPlayed >= 100) ProfileStore.unlock('ach_100_games');
+      if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
+      if ((myPlayer.peonPlayedCount || 0) >= 6) ProfileStore.unlock('ach_harvest');
+      if ((myPlayer.jesterUseCount || 0) >= 2) ProfileStore.unlock('ach_poker_face');
+      if (myPlayer.outOrder === 0) {
+        App.dalmutiStreak = (App.dalmutiStreak || 0) + 1;
+        ProfileStore.unlock('ach_first_win');
+        if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
+        if (!myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_all_clean');
+        if (myPlayer.wasPeonLastRound && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_peon_miracle');
+        if (g.players.length >= 6 && myPlayer.wasPeonLastRound && myPlayer.paidPeonTax && !g.reverseRankOrder && !myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_flawless_emperor');
+        if (myPlayer.declaredGreatRev) ProfileStore.unlock('ach_great_rev_win');
+        if (g.chaosMode && (myPlayer.maxHandSize || 0) >= 15) ProfileStore.unlock('ach_bomb_defuser');
+        if (g.chaosLaw && g.chaosLaw.id === 'c_speed' && !myPlayer.speedTimedOut) ProfileStore.unlock('ach_speedrun');
+        if (g.chaosLaw && g.chaosLaw.id === 'c_jesters' && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_no_jester_circus');
+        if ((App.dalmutiStreak || 0) >= 3) ProfileStore.unlock('ach_dynasty3');
+        if ((myPlayer.slamCount || 0) === 0) ProfileStore.unlock('ach_pacifist');
+        if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
+        if (myPlayer.wasPeonLastRound) ProfileStore.unlock('ach_underdog');
+        if (myPlayer.wasDalmutiLastRound) ProfileStore.unlock('ach_streak2');
+        if (g.reverseRankOrder) ProfileStore.unlock('ach_rev_win');
+      } else {
+        App.dalmutiStreak = 0;
+      }
+      if (myPlayer.outOrder >= 0 && myPlayer.outOrder < 3 && (myPlayer.brickPlayedCount || 0) >= 12) {
+        ProfileStore.unlock('ach_brick12');
+      }
+      if (myPlayer.outOrder === g.players.length - 1) ProfileStore.unlock('ach_peon');
+      if (g.specialWin && g.specialWin.playerId === App.myId) ProfileStore.unlock('ach_special_win');
     }
 
     function renderGame() {
@@ -6364,71 +6596,7 @@
       if (g.phase === 'round_over') {
         if (!App.roundAchChecked) {
           App.roundAchChecked = true;
-          ProfileStore.gamesPlayed += 1;
-          if (!ProfileStore.isMaster()) {
-            ProfileStore.rankingGames = (ProfileStore.rankingGames || 0) + 1;
-          }
-          if (myPlayer && myPlayer.outOrder === 0) {
-            ProfileStore.firstPlaceCount = (ProfileStore.firstPlaceCount || 0) + 1;
-            if (!ProfileStore.isMaster()) {
-              ProfileStore.rankingWins = (ProfileStore.rankingWins || 0) + 1;
-            }
-          }
-          let earnedCoins = 10;
-          if (myPlayer) {
-            if (myPlayer.outOrder === 0) earnedCoins = 50;
-            else if (myPlayer.outOrder === 1) earnedCoins = 30;
-            else if (myPlayer.outOrder === 2) earnedCoins = 15;
-            if (myPlayer.outOrder === g.players.length - 1) earnedCoins += 5;
-            earnedCoins += (myPlayer.slamCount || 0) * 5;
-            if (hasAug(myPlayer, 'a69')) earnedCoins += 40;
-            if (g.specialWin && g.specialWin.playerId === App.myId) earnedCoins += 40;
-          }
-          ProfileStore.coins += earnedCoins;
-          App.lastEarnedCoins = earnedCoins;
-          ProfileStore.save();
-          updateHeaderAchCount();
-          advanceDailyQuest('q_play2', 1);
-          advanceDailyQuest('q_play5', 1);
-          if (g.augmentMode) advanceDailyQuest('q_aug1', 1);
-          if (myPlayer && myPlayer.outOrder === 0) advanceDailyQuest('q_win1', 1);
-          if (myPlayer && myPlayer.outOrder >= 0 && myPlayer.outOrder < 3) advanceDailyQuest('q_top3', 1);
-          if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
-          if (ProfileStore.gamesPlayed >= 3) ProfileStore.unlock('ach_3_games');
-          if (ProfileStore.gamesPlayed >= 10) ProfileStore.unlock('ach_10_games');
-          if (ProfileStore.gamesPlayed >= 20) ProfileStore.unlock('ach_royal_skin');
-          if (ProfileStore.gamesPlayed >= 50) ProfileStore.unlock('ach_50_games');
-          if (ProfileStore.gamesPlayed >= 100) ProfileStore.unlock('ach_100_games');
-          if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
-          if (myPlayer) {
-            if ((myPlayer.peonPlayedCount || 0) >= 6) ProfileStore.unlock('ach_harvest');
-            if ((myPlayer.jesterUseCount || 0) >= 2) ProfileStore.unlock('ach_poker_face');
-            if (myPlayer.outOrder === 0) {
-              App.dalmutiStreak = (App.dalmutiStreak || 0) + 1;
-              ProfileStore.unlock('ach_first_win');
-              if (!myPlayer.everPassed) ProfileStore.unlock('ach_no_pass');
-              if (!myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_all_clean');
-              if (myPlayer.wasPeonLastRound && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_peon_miracle');
-              if (g.players.length >= 6 && myPlayer.wasPeonLastRound && myPlayer.paidPeonTax && !g.reverseRankOrder && !myPlayer.everPassed && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_flawless_emperor');
-              if (myPlayer.declaredGreatRev) ProfileStore.unlock('ach_great_rev_win');
-              if (g.chaosMode && (myPlayer.maxHandSize || 0) >= 15) ProfileStore.unlock('ach_bomb_defuser');
-              if (g.chaosLaw && g.chaosLaw.id === 'c_speed' && !myPlayer.speedTimedOut) ProfileStore.unlock('ach_speedrun');
-              if (g.chaosLaw && g.chaosLaw.id === 'c_jesters' && (myPlayer.jesterUseCount || 0) === 0) ProfileStore.unlock('ach_no_jester_circus');
-              if ((App.dalmutiStreak || 0) >= 3) ProfileStore.unlock('ach_dynasty3');
-              if ((myPlayer.slamCount || 0) === 0) ProfileStore.unlock('ach_pacifist');
-              if (g.chaosMode) ProfileStore.unlock('ach_chaos_win');
-              if (myPlayer.wasPeonLastRound) ProfileStore.unlock('ach_underdog');
-              if (myPlayer.wasDalmutiLastRound) ProfileStore.unlock('ach_streak2');
-              if (g.reverseRankOrder) ProfileStore.unlock('ach_rev_win');
-            } else {
-              App.dalmutiStreak = 0;
-            }
-            if (myPlayer.outOrder >= 0 && myPlayer.outOrder < 3 && (myPlayer.brickPlayedCount || 0) >= 12) {
-              ProfileStore.unlock('ach_brick12');
-            }
-            if (myPlayer.outOrder === g.players.length - 1) ProfileStore.unlock('ach_peon');
-          }
-          if (g.specialWin && g.specialWin.playerId === App.myId) ProfileStore.unlock('ach_special_win');
+          processRoundOverRewards(g);
         }
         modalRO.classList.remove('hidden');
         modalRO.classList.add('flex');
@@ -6654,8 +6822,8 @@
         const icon = document.getElementById('iconAutoPass');
         lbl.textContent = App.autoPassEnabled ? '자동 패스 ON' : '자동 패스 OFF';
         btn.className = App.autoPassEnabled
-          ? 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 px-2 py-1 text-[11px] font-medium text-[#c8e0d6] transition hover:bg-[#638b7a]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs'
-          : 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs';
+          ? 'group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#7ca392]/40 bg-[#638b7a]/25 p-1.5 text-[11px] font-medium text-[#c8e0d6] transition-all duration-200 hover:bg-[#638b7a]/35 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3'
+          : 'group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-400 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3';
         icon.classList.toggle('text-[#9bc4b3]', App.autoPassEnabled);
         icon.classList.toggle('text-slate-500', !App.autoPassEnabled);
       }
@@ -6683,12 +6851,63 @@
         if (!btn || !lbl || !icon) return;
         lbl.textContent = App.autoPlayEnabled ? '오토 플레이 ON' : '오토 플레이 OFF';
         btn.className = App.autoPlayEnabled
-          ? 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/25 px-2 py-1 text-[11px] font-bold text-[#ebd2a4] transition hover:bg-[#c49a5c]/35 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs'
-          : 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-slate-700 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs';
+          ? 'group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#d6b278]/50 bg-[#c49a5c]/25 p-1.5 text-[11px] font-bold text-[#ebd2a4] transition-all duration-200 hover:bg-[#c49a5c]/35 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3'
+          : 'group inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-800/70 p-1.5 text-[11px] font-medium text-slate-400 transition-all duration-200 hover:bg-slate-700 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3';
         icon.classList.toggle('text-[#f0c05a]', App.autoPlayEnabled);
         icon.classList.toggle('text-slate-500', !App.autoPlayEnabled);
       }
       updateAutoPlayUI();
+
+      window.clearAutoPlayConfirmModal = function() {
+        if (App.autoPlayConfirmTick) { clearInterval(App.autoPlayConfirmTick); App.autoPlayConfirmTick = null; }
+        const m = document.getElementById('modalAutoPlayConfirm');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      };
+
+      window.resolveAutoPlayConfirm = function(keepAuto) {
+        clearAutoPlayConfirmModal();
+        App.autoPlayEnabled = !!keepAuto;
+        updateAutoPlayUI();
+        if (App.mode === 'guest') {
+          sendToHost({ type: 'SET_AUTOPLAY', enabled: App.autoPlayEnabled });
+        } else if (App.game) {
+          const me = App.game.players.find(p => p.id === App.myId);
+          if (me) {
+            me.autoPlayPendingConfirm = false;
+            me.autoPlay = App.autoPlayEnabled;
+          }
+          scheduleAiIfNeeded();
+          syncAndRender();
+        }
+        showToast(
+          App.autoPlayEnabled
+            ? '🤖 오토 플레이로 첫 라운드를 시작합니다.'
+            : '✋ 오토 플레이를 껐습니다. 직접 플레이하세요!',
+          App.autoPlayEnabled ? 'info' : 'success'
+        );
+      };
+
+      window.promptAutoPlayConfirm = function() {
+        clearAutoPlayConfirmModal();
+        const m = document.getElementById('modalAutoPlayConfirm');
+        const timerEl = document.getElementById('autoPlayConfirmTimer');
+        if (!m) return;
+        let secs = 5;
+        if (timerEl) timerEl.textContent = `⏱ ${secs}초 후 자동으로 오토 플레이로 시작합니다`;
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        App.autoPlayConfirmTick = setInterval(() => {
+          secs -= 1;
+          if (secs <= 0) {
+            resolveAutoPlayConfirm(true);
+          } else if (timerEl) {
+            timerEl.textContent = `⏱ ${secs}초 후 자동으로 오토 플레이로 시작합니다`;
+          }
+        }, 1000);
+      };
+
+      document.getElementById('btnConfirmAutoPlayKeep').addEventListener('click', () => resolveAutoPlayConfirm(true));
+      document.getElementById('btnConfirmAutoPlayOff').addEventListener('click', () => resolveAutoPlayConfirm(false));
 
       document.getElementById('btnAutoPlay').addEventListener('click', () => {
         App.autoPlayEnabled = !App.autoPlayEnabled;
@@ -7081,6 +7300,7 @@
         App.myId = 'p0';
         showView('viewGame');
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
+        if (App.autoPlayEnabled) promptAutoPlayConfirm();
       });
 
       document.getElementById('btnCreateHostRoom').addEventListener('click', async () => {
@@ -7103,6 +7323,7 @@
         ];
         showView('viewGame');
         startNewGame(defs, { giveDalmutiCardToWinner, augmentMode, specialWinRule, chaosMode });
+        if (App.autoPlayEnabled) promptAutoPlayConfirm();
       });
 
       document.getElementById('btnOpenPublicJoin').addEventListener('click', async () => {
@@ -7230,6 +7451,7 @@
 
         App.game = null;
         App.seenActionIds.clear();
+        if (typeof clearAutoPlayConfirmModal === 'function') clearAutoPlayConfirmModal();
         document.getElementById('modalRoundOver').classList.add('hidden');
         document.getElementById('modalRoundOver').classList.remove('flex');
         document.getElementById('modalAugment').classList.add('hidden');
@@ -7282,8 +7504,11 @@
         if (!isThemeUnlocked(t)) t = THEMES[0];
         document.body.classList.remove('theme-classic', 'theme-black', 'theme-white', 'theme-excel');
         document.body.classList.add(`theme-${t.id}`);
+        const parts = String(t.label || '🎨 클래식').split(' ');
+        const iconEl = document.getElementById('iconTheme');
         const lbl = document.getElementById('labelTheme');
-        if (lbl) lbl.textContent = t.label;
+        if (iconEl) iconEl.textContent = parts[0] || '🎨';
+        if (lbl) lbl.textContent = parts.slice(1).join(' ') || t.label;
         try { localStorage.setItem('dalmuti_theme_v1', t.id); } catch (_) {}
       }
       window._applyTheme = applyTheme;
@@ -7303,11 +7528,29 @@
       document.getElementById('btnSound').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
         const icon = document.getElementById('iconSound');
+        const lbl = document.getElementById('labelSound');
         icon.setAttribute('data-lucide', SoundFX.enabled ? 'volume-2' : 'volume-x');
         icon.classList.toggle('text-emerald-400', SoundFX.enabled);
         icon.classList.toggle('text-slate-500', !SoundFX.enabled);
+        if (lbl) lbl.textContent = SoundFX.enabled ? '효과음 ON' : '효과음 OFF';
         if (window.lucide) lucide.createIcons();
         showToast(SoundFX.enabled ? '효과음 켜짐' : '효과음 꺼짐');
+      });
+
+      document.getElementById('btnDailyQuests').addEventListener('click', () => {
+        renderDailyQuestBoard();
+        const m = document.getElementById('modalDailyQuests');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      });
+      document.getElementById('btnCloseDailyQuests').addEventListener('click', () => {
+        const m = document.getElementById('modalDailyQuests');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+      document.getElementById('modalDailyQuests').addEventListener('click', (e) => {
+        if (e.target.id === 'modalDailyQuests') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
       });
 
       function renderAllAugmentsModal() {
@@ -7365,7 +7608,7 @@
         m.classList.remove('flex');
       });
 
-      window.addEventListener('beforeunload', () => notifyGuestLeave(true));
+      window.addEventListener('beforeunload', () => { ProfileStore.flushOnUnload(); notifyGuestLeave(true); });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && App.mode === 'guest' && App.roomCode && App.myId) {
           fbRequest(`/rooms/${App.roomCode}/players/${App.myId}`, 'PATCH', {
@@ -8079,7 +8322,14 @@
           if (typeof window._renderAuthPanel === 'function') window._renderAuthPanel();
 
           if (myEl) {
-            if (AuthStore.loggedIn && isMasterNick(App.myNickname)) {
+            const isMaster = AuthStore.loggedIn && isMasterNick(App.myNickname);
+            const adjBox = document.getElementById('adminRankingAdjustBox');
+            if (adjBox) adjBox.classList.toggle('hidden', !isMaster);
+            const dl = document.getElementById('adminNickList');
+            if (dl && isMaster) {
+              dl.innerHTML = rows.map(r => `<option value="${escapeHtml(r.nickname)}"></option>`).join('');
+            }
+            if (isMaster) {
               myEl.innerHTML = '👑 <strong class="text-white">운영자(마스터)</strong> 계정은 랭킹 집계 및 노출에서 제외됩니다.';
             } else if (AuthStore.loggedIn) {
               const myIdx = rows.findIndex(r => r.nickname === App.myNickname);
@@ -8308,6 +8558,35 @@
         renderRankingModal();
       });
       document.getElementById('btnRefreshRanking').addEventListener('click', () => renderRankingModal());
+      document.getElementById('btnAdminApplyAdjust').addEventListener('click', async () => {
+        if (!AuthStore.loggedIn || !isMasterNick(App.myNickname)) return showToast('운영자 계정만 사용할 수 있습니다.', 'warn');
+        const targetNick = (document.getElementById('adminAdjustNick').value || '').trim();
+        const addGames = Number(document.getElementById('adminAddGames').value || 0);
+        const addWins = Number(document.getElementById('adminAddWins').value || 0);
+        const addCoins = Number(document.getElementById('adminAddCoins').value || 0);
+        if (!targetNick) return showToast('대상 닉네임을 입력해 주세요.', 'warn');
+        if (isMasterNick(targetNick)) return showToast('운영자 계정은 보정할 수 없습니다.', 'warn');
+        if (!addGames && !addWins && !addCoins) return showToast('추가할 판수, 1등, 또는 코인을 입력해 주세요.', 'warn');
+        const key = getProfileKey(targetNick);
+        try {
+          const prof = await fbRequest(`/profiles/${key}`);
+          if (!prof || typeof prof !== 'object') return showToast(`'${targetNick}' 프로필을 찾을 수 없습니다.`, 'warn');
+          prof.rankingGames = Math.max(0, Number(prof.rankingGames || 0) + addGames);
+          prof.gamesPlayed = Math.max(0, Number(prof.gamesPlayed || 0) + addGames);
+          prof.rankingWins = Math.max(0, Number(prof.rankingWins || 0) + addWins);
+          prof.firstPlaceCount = Math.max(0, Number(prof.firstPlaceCount || 0) + addWins);
+          prof.coins = Math.max(0, Number(prof.coins || 0) + addCoins);
+          prof.updatedAt = Date.now();
+          await fbRequest(`/profiles/${key}`, 'PUT', prof);
+          document.getElementById('adminAddGames').value = '0';
+          document.getElementById('adminAddWins').value = '0';
+          document.getElementById('adminAddCoins').value = '0';
+          showToast(`✅ '${targetNick}' 반영 완료 (+${addGames}판 · +${addWins}승 · +${addCoins}코인)`, 'success');
+          renderRankingModal();
+        } catch (_) {
+          showToast('보정 반영 중 오류가 발생했습니다.', 'error');
+        }
+      });
       document.getElementById('btnCloseRanking').addEventListener('click', () => {
         const m = document.getElementById('modalRanking');
         m.classList.add('hidden'); m.classList.remove('flex');
