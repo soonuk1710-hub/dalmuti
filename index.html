@@ -828,6 +828,11 @@
           <i id="iconAutoPlay" data-lucide="bot" class="h-4 w-4 shrink-0 text-slate-500"></i>
           <span id="labelAutoPlay" class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[120px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[120px] group-focus-visible:opacity-100">오토 플레이 OFF</span>
         </button>
+        <button id="btnAttendance" type="button" class="group relative inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-emerald-500/40 bg-emerald-500/15 p-1.5 text-[11px] font-medium text-emerald-200 transition-all duration-200 hover:bg-emerald-500/30 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="일일 출석체크 (7일 보상)">
+          <i data-lucide="calendar-check" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+          <span id="attendanceBadge" class="hidden absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#f0c05a] text-[9px] font-black text-[#1a1106] shadow">!</span>
+          <span class="max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1.5 group-hover:max-w-[110px] group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[110px] group-focus-visible:opacity-100">출석체크</span>
+        </button>
         <button id="btnDailyQuests" type="button" class="group relative inline-flex shrink-0 items-center whitespace-nowrap rounded-lg border border-[#d6b278]/40 bg-[#c49a5c]/15 p-1.5 text-[11px] font-medium text-[#ebd2a4] transition-all duration-200 hover:bg-[#c49a5c]/30 hover:px-2.5 sm:p-2 sm:text-xs sm:hover:px-3" title="왕실 의뢰 (일일 퀘스트)">
           <i data-lucide="scroll-text" class="h-4 w-4 shrink-0 text-[#f0c05a]"></i>
           <span id="dailyQuestBadge" class="hidden absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-black text-white shadow">0</span>
@@ -1522,6 +1527,24 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: 7-DAY ATTENDANCE ==================== -->
+  <div id="modalAttendance" class="fixed inset-0 z-[58] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-400/50 p-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📅</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">왕실 7일 출석체크</h3>
+            <p class="text-[11px] text-slate-300">매일 출석하고 1일차 1,500 코인, 2~6일차 랜덤박스, 7일차 특별 칭호를 받으세요!</p>
+          </div>
+        </div>
+        <button id="btnCloseAttendance" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+      </div>
+      <div id="attendanceStatusBanner" class="glass-sub mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs text-emerald-200"></div>
+      <div id="attendanceGrid" class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: DAILY QUESTS ==================== -->
   <div id="modalDailyQuests" class="fixed inset-0 z-[58] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="glass-panel max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#d6b278]/50 p-5 shadow-2xl">
@@ -1961,7 +1984,8 @@
       { id: 'ach_duel_perfect',     name: '농노의 왕',        desc: '농노의 난 미니게임에서 한 대도 맞지 않고(HP 100) 승리하세요.', rewardType: 'title', rewardId: 'peon_king', rewardLabel: '칭호: 🌾 농노의 왕' },
       { id: 'ach_crown_5',          name: '왕관 대장장이',    desc: '달무티 왕관 강화하기에서 +5강 이상 강화에 성공하세요.', rewardType: 'title', rewardId: 'crown_smith', rewardLabel: '칭호: 🔨 왕관 대장장이' },
       { id: 'ach_crown_10',         name: '+10강 대황제',     desc: '달무티 왕관 강화하기에서 +10강 이상 강화에 성공하세요.', rewardType: 'title', rewardId: 'crown_emperor', rewardLabel: '칭호: 👑 +10강 대황제' },
-      { id: 'ach_crown_boom',       name: '파괴의 승부사',    desc: '달무티 왕관 강화하기에서 +10강 이상 강화 도중 왕관 파괴를 경험하세요.', rewardType: 'title', rewardId: 'boom_gambler', rewardLabel: '칭호: 💥 파괴의 승부사' }
+      { id: 'ach_crown_boom',       name: '파괴의 승부사',    desc: '달무티 왕관 강화하기에서 +10강 이상 강화 도중 왕관 파괴를 경험하세요.', rewardType: 'title', rewardId: 'boom_gambler', rewardLabel: '칭호: 💥 파괴의 승부사' },
+      { id: 'ach_attendance_7',     name: '출석왕',           desc: '왕실 7일 출석체크에서 7일차 출석 보상을 수령하세요.', rewardType: 'title', rewardId: 'attendance_king', rewardLabel: '칭호: 📅 출석왕' }
     ];
 
     const NICK_EFFECTS = {
@@ -2016,7 +2040,8 @@
       peon_king:        { name: '🌾 농노의 왕',     badge: '🌾 농노의 왕' },
       crown_smith:      { name: '🔨 왕관 대장장이', badge: '🔨 왕관 대장장이' },
       crown_emperor:    { name: '👑 +10강 대황제',  badge: '👑 +10강 대황제' },
-      boom_gambler:     { name: '💥 파괴의 승부사', badge: '💥 파괴의 승부사' }
+      boom_gambler:     { name: '💥 파괴의 승부사', badge: '💥 파괴의 승부사' },
+      attendance_king:  { name: '📅 출석왕',        badge: '📅 출석왕' }
     };
 
     const DEFAULT_AVATAR = { bg: 'slate', skin: 'light', eyes: 'normal', outfit: 'peon', hat: 'hair_brown', prop: 'none', pet: 'none', costume: 'none' };
@@ -2331,6 +2356,7 @@
         showToast(`📜 일일 의뢰 [${active.title}] 완료! 상단 퀘스트 버튼에서 보상을 받으세요.`, 'success');
       }
       renderDailyQuestBoard();
+      if (typeof updateAttendanceBadge === 'function') updateAttendanceBadge();
     }
 
     function claimDailyQuest(qId) {
@@ -2626,6 +2652,7 @@
       equipped: { nick: 'none', skin: 'parchment', title: 'none' },
       avatar: { ...DEFAULT_AVATAR },
       dailyQuests: { date: '', progress: {}, claimed: [] },
+      attendance: { day: 0, lastClaimDate: '', history: [] },
       updatedAt: 0,
       _syncSeq: 0,
       _remoteTimer: null,
@@ -2645,6 +2672,7 @@
         this.equipped = { nick: 'none', skin: 'parchment', title: 'none' };
         this.avatar = { ...DEFAULT_AVATAR };
         this.dailyQuests = { date: getTodayDateStr(), progress: {}, claimed: [] };
+        this.attendance = { day: 0, lastClaimDate: '', history: [] };
         this.updatedAt = 0;
       },
       isMaster() {
@@ -2678,6 +2706,12 @@
         this.dailyQuests = (d.dailyQuests && d.dailyQuests.date === today)
           ? { date: today, progress: { ...(d.dailyQuests.progress || {}) }, claimed: [...(d.dailyQuests.claimed || [])] }
           : { date: today, progress: {}, claimed: [] };
+        const rawAtt = (d.attendance && typeof d.attendance === 'object') ? d.attendance : {};
+        this.attendance = {
+          day: Math.max(0, Math.min(7, Number(rawAtt.day || 0))),
+          lastClaimDate: String(rawAtt.lastClaimDate || ''),
+          history: Array.isArray(rawAtt.history) ? rawAtt.history.slice(0, 7) : []
+        };
         this.updatedAt = d.updatedAt || 0;
         this.applyMasterUnlocks();
       },
@@ -2698,6 +2732,7 @@
           equipped: this.equipped,
           avatar: this.avatar,
           dailyQuests: this.dailyQuests,
+          attendance: this.attendance,
           updatedAt: this.updatedAt
         };
       },
@@ -7552,6 +7587,137 @@
           e.target.classList.remove('flex');
         }
       });
+
+      function getNormalizedAttendance() {
+        const today = getTodayDateStr();
+        const att = ProfileStore.attendance || { day: 0, lastClaimDate: '', history: [] };
+        let day = Math.max(0, Math.min(7, Number(att.day || 0)));
+        let lastClaimDate = String(att.lastClaimDate || '');
+        let history = Array.isArray(att.history) ? [...att.history] : [];
+        if (day >= 7 && lastClaimDate && lastClaimDate !== today) {
+          day = 0;
+          history = [];
+        }
+        return { day, lastClaimDate, history, today, canClaimToday: lastClaimDate !== today };
+      }
+
+      window.updateAttendanceBadge = function() {
+        const badge = document.getElementById('attendanceBadge');
+        if (!badge) return;
+        if (!AuthStore.loggedIn) {
+          badge.classList.add('hidden');
+          return;
+        }
+        const st = getNormalizedAttendance();
+        badge.classList.toggle('hidden', !st.canClaimToday);
+      };
+
+      function claimAttendanceReward() {
+        if (!requireLogin()) return;
+        const st = getNormalizedAttendance();
+        if (!st.canClaimToday) return showToast('오늘 출석 보상은 이미 수령했습니다!', 'info');
+        const nextDay = st.day + 1;
+        let rewardText = '';
+        if (nextDay === 1) {
+          ProfileStore.coins += 1500;
+          rewardText = '+1,500 코인';
+          showToast('🎉 1일차 출석 완료! +1,500 코인을 획득했습니다!', 'success');
+        } else if (nextDay >= 2 && nextDay <= 6) {
+          const boxCoin = 100 + Math.floor(Math.random() * 901);
+          ProfileStore.coins += boxCoin;
+          rewardText = `🎲 +${boxCoin} 코인`;
+          showToast(`🎁 ${nextDay}일차 랜덤박스 개봉! +${boxCoin.toLocaleString()} 코인 획득!`, 'success');
+        } else {
+          const alreadyHas = ProfileStore.unlocked.has('ach_attendance_7');
+          if (!alreadyHas) {
+            ProfileStore.unlock('ach_attendance_7');
+            rewardText = '📅 칭호: 출석왕';
+          } else {
+            ProfileStore.coins += 1000;
+            rewardText = '📅 출석왕 (+1,000🪙)';
+            showToast('👑 7일차 완주 보너스! +1,000 코인을 획득했습니다!', 'success');
+          }
+        }
+        const newHistory = st.history.filter(h => h.day !== nextDay);
+        newHistory.push({ day: nextDay, rewardText, date: st.today });
+        ProfileStore.attendance = {
+          day: nextDay,
+          lastClaimDate: st.today,
+          history: newHistory
+        };
+        if (ProfileStore.coins >= 1000) ProfileStore.unlock('ach_rich');
+        ProfileStore.save(true, true);
+        updateHeaderAchCount();
+        SoundFX.win();
+        renderAttendanceModal();
+      }
+
+      function renderAttendanceModal() {
+        const banner = document.getElementById('attendanceStatusBanner');
+        const grid = document.getElementById('attendanceGrid');
+        if (!grid) return;
+        const st = getNormalizedAttendance();
+        if (banner) {
+          banner.innerHTML = st.canClaimToday
+            ? `<span>✨ 오늘의 <strong>${st.day + 1}일차</strong> 출석 보상을 받을 수 있습니다!</span><span class="font-bold text-[#f0c05a]">진행도: ${st.day} / 7일</span>`
+            : `<span>✅ 오늘 출석 보상을 이미 수령했습니다. 내일 다시 방문해 주세요!</span><span class="font-bold text-emerald-300">진행도: ${st.day} / 7일</span>`;
+        }
+        const rewards = [
+          { day: 1, icon: '🪙', title: '1,500 코인', desc: '첫 출석 환영 보상' },
+          { day: 2, icon: '🎁', title: '랜덤박스', desc: '100 ~ 1,000 코인' },
+          { day: 3, icon: '🎁', title: '랜덤박스', desc: '100 ~ 1,000 코인' },
+          { day: 4, icon: '🎁', title: '랜덤박스', desc: '100 ~ 1,000 코인' },
+          { day: 5, icon: '🎁', title: '랜덤박스', desc: '100 ~ 1,000 코인' },
+          { day: 6, icon: '🎁', title: '랜덤박스', desc: '100 ~ 1,000 코인' },
+          { day: 7, icon: '👑', title: '특별 칭호 [출석왕]', desc: '7일 개근 특별 보상' }
+        ];
+        grid.innerHTML = rewards.map(r => {
+          const claimedItem = st.history.find(h => h.day === r.day);
+          const isClaimed = r.day <= st.day;
+          const isTodayTarget = st.canClaimToday && r.day === st.day + 1;
+          const spanCls = r.day === 7 ? 'col-span-2 sm:col-span-2' : '';
+          return `
+            <div class="glass-sub ${spanCls} flex flex-col justify-between rounded-xl p-3 text-center transition ${isTodayTarget ? 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_15px_rgba(52,211,153,0.2)]' : (isClaimed ? 'opacity-65' : '')} ${r.day === 7 ? 'border-[#f0c05a]/50 bg-[#c49a5c]/10' : ''}">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-bold">
+                  <span class="rounded bg-white/10 px-1.5 py-0.5 text-slate-200">${r.day}일차</span>
+                  ${isClaimed ? '<span class="text-emerald-300">✓ 완료</span>' : (isTodayTarget ? '<span class="text-[#f0c05a]">오늘!</span>' : '<span class="text-slate-500">대기</span>')}
+                </div>
+                <div class="mt-2 text-2xl">${r.icon}</div>
+                <div class="mt-1 text-xs font-extrabold text-white">${r.title}</div>
+                <div class="mt-0.5 text-[10px] text-slate-400">${claimedItem ? `획득: ${escapeHtml(claimedItem.rewardText)}` : r.desc}</div>
+              </div>
+              <div class="mt-2.5">
+                ${isTodayTarget
+                  ? '<button type="button" id="btnClaimAttendanceToday" class="w-full rounded-lg bg-emerald-400 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 hover:bg-emerald-300">보상 받기</button>'
+                  : (isClaimed
+                    ? '<span class="inline-block w-full rounded-lg bg-white/5 py-1 text-[10px] font-bold text-slate-400">수령 완료</span>'
+                    : '<span class="inline-block w-full rounded-lg bg-black/25 py-1 text-[10px] text-slate-500">잠김</span>')}
+              </div>
+            </div>
+          `;
+        }).join('');
+        const claimBtn = document.getElementById('btnClaimAttendanceToday');
+        if (claimBtn) claimBtn.addEventListener('click', claimAttendanceReward);
+      }
+
+      document.getElementById('btnAttendance').addEventListener('click', () => {
+        if (!requireLogin()) return;
+        renderAttendanceModal();
+        const m = document.getElementById('modalAttendance');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+      });
+      document.getElementById('btnCloseAttendance').addEventListener('click', () => {
+        const m = document.getElementById('modalAttendance');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+      document.getElementById('modalAttendance').addEventListener('click', (e) => {
+        if (e.target.id === 'modalAttendance') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+      updateAttendanceBadge();
 
       function renderAllAugmentsModal() {
         const listEl = document.getElementById('allAugmentsList');
