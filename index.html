@@ -1985,7 +1985,8 @@
       { id: 'ach_crown_5',          name: '왕관 대장장이',    desc: '달무티 왕관 강화하기에서 +5강 이상 강화에 성공하세요.', rewardType: 'title', rewardId: 'crown_smith', rewardLabel: '칭호: 🔨 왕관 대장장이' },
       { id: 'ach_crown_10',         name: '+10강 대황제',     desc: '달무티 왕관 강화하기에서 +10강 이상 강화에 성공하세요.', rewardType: 'title', rewardId: 'crown_emperor', rewardLabel: '칭호: 👑 +10강 대황제' },
       { id: 'ach_crown_boom',       name: '파괴의 승부사',    desc: '달무티 왕관 강화하기에서 +10강 이상 강화 도중 왕관 파괴를 경험하세요.', rewardType: 'title', rewardId: 'boom_gambler', rewardLabel: '칭호: 💥 파괴의 승부사' },
-      { id: 'ach_attendance_7',     name: '출석왕',           desc: '왕실 7일 출석체크에서 7일차 출석 보상을 수령하세요.', rewardType: 'title', rewardId: 'attendance_king', rewardLabel: '칭호: 📅 출석왕' }
+      { id: 'ach_attendance_7',     name: '출석왕',           desc: '왕실 7일 출석체크에서 7일차 출석 보상을 수령하세요.', rewardType: 'title', rewardId: 'attendance_king', rewardLabel: '칭호: 📅 출석왕' },
+      { id: 'ach_777_games',        name: '잭팟',             desc: '총 777판의 게임을 완료하세요.', rewardType: 'title', rewardId: 'jackpot_777', rewardLabel: '칭호: 🎰 잭팟을 터뜨린', hidden: true }
     ];
 
     const NICK_EFFECTS = {
@@ -2041,7 +2042,8 @@
       crown_smith:      { name: '🔨 왕관 대장장이', badge: '🔨 왕관 대장장이' },
       crown_emperor:    { name: '👑 +10강 대황제',  badge: '👑 +10강 대황제' },
       boom_gambler:     { name: '💥 파괴의 승부사', badge: '💥 파괴의 승부사' },
-      attendance_king:  { name: '📅 출석왕',        badge: '📅 출석왕' }
+      attendance_king:  { name: '📅 출석왕',        badge: '📅 출석왕' },
+      jackpot_777:      { name: '🎰 잭팟을 터뜨린', badge: '🎰 잭팟을 터뜨린' }
     };
 
     const DEFAULT_AVATAR = { bg: 'slate', skin: 'light', eyes: 'normal', outfit: 'peon', hat: 'hair_brown', prop: 'none', pet: 'none', costume: 'none' };
@@ -6073,6 +6075,7 @@
       if (ProfileStore.gamesPlayed >= 20) ProfileStore.unlock('ach_royal_skin');
       if (ProfileStore.gamesPlayed >= 50) ProfileStore.unlock('ach_50_games');
       if (ProfileStore.gamesPlayed >= 100) ProfileStore.unlock('ach_100_games');
+      if (ProfileStore.gamesPlayed >= 777) ProfileStore.unlock('ach_777_games');
       if (App.mode === 'host' || App.mode === 'guest') ProfileStore.unlock('ach_multi');
       if ((myPlayer.peonPlayedCount || 0) >= 6) ProfileStore.unlock('ach_harvest');
       if ((myPlayer.jesterUseCount || 0) >= 2) ProfileStore.unlock('ach_poker_face');
@@ -7065,13 +7068,17 @@
         const achEl = document.getElementById('panelAch');
         achEl.innerHTML = ACHIEVEMENTS.map(a => {
           const done = ProfileStore.unlocked.has(a.id);
+          const isHiddenLocked = !!(a.hidden && !done);
+          const titleText = isHiddenLocked ? '??? (히든 업적)' : a.name;
+          const descText = isHiddenLocked ? '달성 조건이 숨겨진 비밀 업적입니다.' : a.desc;
+          const rewardText = isHiddenLocked ? '비밀 보상' : a.rewardLabel;
           return `
             <div class="glass-sub p-3 ${done ? 'border-[#f0c05a]/55 bg-[#c49a5c]/15' : 'opacity-75'}">
               <div class="flex items-center justify-between gap-2">
-                <strong class="text-xs ${done ? 'text-[#f0c05a]' : 'text-slate-200'}">${done ? '✅ ' : '🔒 '}${escapeHtml(a.name)}</strong>
-                <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-[#b8decb]">${escapeHtml(a.rewardLabel)}</span>
+                <strong class="text-xs ${done ? 'text-[#f0c05a]' : 'text-slate-200'}">${done ? '✅ ' : '🔒 '}${escapeHtml(titleText)}</strong>
+                <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-[#b8decb]">${escapeHtml(rewardText)}</span>
               </div>
-              <p class="mt-1 text-[11px] text-slate-400">${escapeHtml(a.desc)}</p>
+              <p class="mt-1 text-[11px] text-slate-400">${escapeHtml(descText)}</p>
             </div>
           `;
         }).join('');
