@@ -1150,6 +1150,22 @@
         </button>
       </div>
 
+      <!-- Utility: LoL Custom Team Splitter -->
+      <div class="glass-panel rounded-2xl p-4 transition hover:border-sky-400/60">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/50 bg-sky-950/60 text-xl">⚔️</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-[#fff1d0]">롤 내전 팀 나누기</span>
+                <span class="rounded border border-sky-400/40 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">랜덤 팀 · 홀수 노템 추첨</span>
+              </div>
+              <div class="text-[11px] text-[#b8a996]">참여 멤버를 체크하면 랜덤으로 팀을 나누고, 3:4 등 홀수 인원 시 많은 팀에서 아이템 금지 1명을 뽑습니다.</div>
+            </div>
+          </div>
+          <button id="btnOpenLolTeam" type="button" class="medieval-crest-btn shrink-0 rounded-xl border border-sky-400/60 bg-gradient-to-b from-[#2563eb] to-[#1e3a8a] px-4 py-2 text-xs font-extrabold text-white transition hover:brightness-110">🎲 팀 나누기</button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW: HOST LOBBY (FIREBASE ROOM) ==================== -->
@@ -1524,6 +1540,65 @@
         </button>
       </div>
       <p id="guestWaitNextRound" class="mt-3 hidden text-center text-xs text-slate-400">호스트가 다음 라운드를 시작할 때까지 기다리는 중...</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOL TEAM SPLITTER ==================== -->
+  <div id="modalLolTeam" class="fixed inset-0 z-[58] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-sky-400/50 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚔️</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">롤 내전 팀 나누기 &amp; 개인 랭킹</h3>
+            <p class="text-[11px] text-slate-300">팀 랜덤 배정, 깍두기(아이템 금지) 기록, 승/패 및 개인 랭킹을 관리합니다.</p>
+          </div>
+        </div>
+        <button id="btnCloseLolTeam" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700">닫기</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-3 flex flex-wrap items-center gap-1.5 border-b border-white/10 pb-2.5">
+        <button id="tabLolSplit" type="button" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-extrabold text-slate-950">🎲 팀 나누기</button>
+        <button id="tabLolRanking" type="button" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-white/20">🏆 개인 랭킹</button>
+      </div>
+
+      <!-- Panel: Split -->
+      <div id="panelLolSplit" class="mt-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="lolSelectedCount" class="text-xs font-bold text-sky-300">선택된 인원: 8명</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnLolSelectAll" type="button" class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/20">전체 선택</button>
+            <button id="btnLolClearAll" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-slate-400 hover:bg-white/15">전체 해제</button>
+          </div>
+        </div>
+
+        <div id="lolMemberGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+
+        <div class="flex items-center gap-2">
+          <input id="inputLolExtraMember" type="text" maxlength="12" placeholder="용병 이름 추가 (선택)" class="flex-1 rounded-lg border border-white/15 bg-black/35 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
+          <button id="btnLolAddExtra" type="button" class="shrink-0 rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-2 text-xs font-bold text-sky-200 hover:bg-sky-500/30">+ 추가</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnLolSplit" type="button" class="flex-1 rounded-xl bg-gradient-to-b from-sky-400 to-blue-600 px-4 py-2.5 text-sm font-extrabold text-white shadow-lg transition hover:brightness-110">🎲 랜덤 팀 나누기</button>
+          <button id="btnLolCopyResult" type="button" class="hidden shrink-0 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/20">📋 결과 복사</button>
+        </div>
+
+        <div id="lolResultBox" class="hidden space-y-3"></div>
+      </div>
+
+      <!-- Panel: Personal Ranking -->
+      <div id="panelLolRanking" class="mt-3 hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-300">승수 · 승률 · 판수 기반 개인 순위</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnLolUndoMatch" type="button" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-[#ffe599] hover:bg-amber-500/25">↩️ 직전 경기 취소</button>
+            <button id="btnLolRefreshRanking" type="button" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/20">🔄</button>
+          </div>
+        </div>
+        <div id="lolRankingList" class="max-h-72 space-y-2 overflow-y-auto pr-1"></div>
+      </div>
     </div>
   </div>
 
@@ -7725,6 +7800,370 @@
         }
       });
       updateAttendanceBadge();
+
+      // ==================== LOL TEAM SPLITTER & RANKING ====================
+      const lolMembers = [
+        '공주원', '김정원', '김택범', '김혜인',
+        '윤혁진', '이순욱', '황수현', '황한재'
+      ];
+      const lolSelected = new Set(lolMembers);
+      let lastLolResultText = '';
+      let currentLolMatch = null;
+      const LOL_STORAGE_KEY = 'dalmuti_lol_custom_stats_v1';
+
+      function defaultLolStore() {
+        const stats = {};
+        lolMembers.forEach(n => { stats[n] = { wins: 0, losses: 0, kkakdugi: 0 }; });
+        return { stats, kkakdugiLogs: [], currentKkakdugi: null, matchHistory: [] };
+      }
+
+      let lolStore = defaultLolStore();
+      try {
+        const raw = localStorage.getItem(LOL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            lolStore = {
+              stats: parsed.stats || {},
+              kkakdugiLogs: Array.isArray(parsed.kkakdugiLogs) ? parsed.kkakdugiLogs : [],
+              currentKkakdugi: parsed.currentKkakdugi || null,
+              matchHistory: Array.isArray(parsed.matchHistory) ? parsed.matchHistory : []
+            };
+          }
+        }
+      } catch (_) {}
+
+      async function loadLolStore() {
+        try {
+          const remote = await fbRequest('/lol/customStats');
+          if (remote && typeof remote === 'object') {
+            lolStore = {
+              stats: remote.stats || {},
+              kkakdugiLogs: Array.isArray(remote.kkakdugiLogs) ? remote.kkakdugiLogs : [],
+              currentKkakdugi: remote.currentKkakdugi || null,
+              matchHistory: Array.isArray(remote.matchHistory) ? remote.matchHistory : []
+            };
+            try { localStorage.setItem(LOL_STORAGE_KEY, JSON.stringify(lolStore)); } catch (_) {}
+          }
+        } catch (_) {}
+      }
+
+      async function saveLolStore() {
+        try { localStorage.setItem(LOL_STORAGE_KEY, JSON.stringify(lolStore)); } catch (_) {}
+        try { await fbRequest('/lol/customStats', 'PUT', lolStore); } catch (_) {}
+      }
+
+      function ensureLolPlayer(name) {
+        if (!lolStore.stats[name]) lolStore.stats[name] = { wins: 0, losses: 0, kkakdugi: 0 };
+        return lolStore.stats[name];
+      }
+
+      function switchLolTab(tab) {
+        const map = {
+          split: ['tabLolSplit', 'panelLolSplit'],
+          ranking: ['tabLolRanking', 'panelLolRanking']
+        };
+        Object.entries(map).forEach(([k, [tId, pId]]) => {
+          const tEl = document.getElementById(tId);
+          const pEl = document.getElementById(pId);
+          const active = k === tab;
+          if (tEl) {
+            tEl.className = active
+              ? 'rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-extrabold text-slate-950'
+              : 'rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-white/20';
+          }
+          if (pEl) pEl.classList.toggle('hidden', !active);
+        });
+        if (tab === 'ranking') renderLolRankingPanel();
+      }
+
+      function renderLolMembers() {
+        const grid = document.getElementById('lolMemberGrid');
+        const cntEl = document.getElementById('lolSelectedCount');
+        if (!grid) return;
+        if (cntEl) cntEl.textContent = `선택된 인원: ${lolSelected.size}명`;
+        grid.innerHTML = lolMembers.map(name => {
+          const on = lolSelected.has(name);
+          return `
+            <button type="button" data-lol-member="${escapeHtml(name)}" class="flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${on ? 'border-sky-400 bg-sky-500/20 text-white shadow-[0_0_10px_rgba(56,189,248,0.2)]' : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10'}">
+              <span class="truncate">${escapeHtml(name)}</span>
+              <span class="ml-1.5 text-[11px]">${on ? '✅' : '⬜'}</span>
+            </button>
+          `;
+        }).join('');
+        grid.querySelectorAll('[data-lol-member]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.lolMember;
+            if (lolSelected.has(name)) lolSelected.delete(name);
+            else lolSelected.add(name);
+            renderLolMembers();
+          });
+        });
+      }
+
+      function renderLolResultBox() {
+        const box = document.getElementById('lolResultBox');
+        if (!box || !currentLolMatch) return;
+        const { blueTeam, redTeam, noItemPlayer, noItemTeam, kkakdugiRevealed, recordedWinner } = currentLolMatch;
+        const renderTeamList = (team) => team.map(name => {
+          const banned = kkakdugiRevealed && noItemPlayer && name === noItemPlayer;
+          return `
+            <div class="flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${banned ? 'border-amber-400/70 bg-amber-500/20 text-[#ffe599] font-extrabold' : 'border-white/10 bg-black/25 text-slate-100 font-semibold'}">
+              <span>${escapeHtml(name)}</span>
+              ${banned ? '<span class="rounded bg-rose-500/80 px-1.5 py-0.5 text-[10px] font-black text-white">🚫 아이템 금지</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        const banBanner = noItemPlayer
+          ? (kkakdugiRevealed
+            ? `<div class="rounded-xl border border-amber-400/70 bg-amber-500/20 px-3.5 py-2.5 text-center text-xs font-bold text-[#ffe599]">🥜 이번 판 깍두기(아이템 금지): ${noItemTeam}의 <strong class="text-white underline decoration-rose-400 underline-offset-2">${escapeHtml(noItemPlayer)}</strong> 님!</div>`
+            : `<div class="rounded-xl border border-amber-400/50 bg-amber-500/10 px-3.5 py-2 text-center text-xs font-bold text-[#ffe599]">⚠️ 홀수 인원(${blueTeam.length}:${redTeam.length}) — ${noItemTeam}에서 1명이 깍두기(아이템 금지)로 선정되었습니다. 아래 버튼으로 확인하세요!</div>`)
+          : `<div class="rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-2 text-center text-xs font-bold text-emerald-200">✅ ${blueTeam.length} : ${redTeam.length} 균형 매칭 완료!</div>`;
+
+        const kkakdugiBtnHtml = (noItemPlayer && !kkakdugiRevealed)
+          ? `<button type="button" id="btnLolRevealKkakdugi" class="w-full rounded-xl border border-amber-400/70 bg-gradient-to-b from-amber-400 to-amber-600 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-110">🥜 깍두기 확인하기 (아이템 금지 공개)</button>`
+          : '';
+
+        const resultActionHtml = recordedWinner
+          ? `<div class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3 py-2 text-center text-xs font-extrabold text-emerald-200">✅ ${recordedWinner === 'blue' ? '🔵 블루팀 승리' : '🔴 레드팀 승리'} 기록 완료! (개인 랭킹 반영됨)</div>`
+          : `<div class="grid gap-2 sm:grid-cols-2">
+               <button type="button" id="btnLolWinBlue" class="rounded-xl border border-sky-400/60 bg-sky-500/25 px-3 py-2 text-xs font-extrabold text-sky-200 hover:bg-sky-500/40">🏆 🔵 블루팀 승리 기록</button>
+               <button type="button" id="btnLolWinRed" class="rounded-xl border border-rose-400/60 bg-rose-500/25 px-3 py-2 text-xs font-extrabold text-rose-200 hover:bg-rose-500/40">🏆 🔴 레드팀 승리 기록</button>
+             </div>`;
+
+        box.innerHTML = `
+          ${banBanner}
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-sky-500/50 bg-sky-950/40 p-3">
+              <div class="mb-2 flex items-center justify-between text-xs font-extrabold text-sky-300">
+                <span>🔵 블루팀</span>
+                <span>${blueTeam.length}명</span>
+              </div>
+              <div class="space-y-1.5">${renderTeamList(blueTeam)}</div>
+            </div>
+            <div class="rounded-xl border border-rose-500/50 bg-rose-950/40 p-3">
+              <div class="mb-2 flex items-center justify-between text-xs font-extrabold text-rose-300">
+                <span>🔴 레드팀</span>
+                <span>${redTeam.length}명</span>
+              </div>
+              <div class="space-y-1.5">${renderTeamList(redTeam)}</div>
+            </div>
+          </div>
+          ${kkakdugiBtnHtml}
+          ${resultActionHtml}
+        `;
+        box.classList.remove('hidden');
+
+        const revBtn = document.getElementById('btnLolRevealKkakdugi');
+        if (revBtn) revBtn.addEventListener('click', revealLolKkakdugi);
+        const bBtn = document.getElementById('btnLolWinBlue');
+        const rBtn = document.getElementById('btnLolWinRed');
+        if (bBtn) bBtn.addEventListener('click', () => recordLolMatchResult('blue'));
+        if (rBtn) rBtn.addEventListener('click', () => recordLolMatchResult('red'));
+      }
+
+      async function splitLolTeams() {
+        const pool = lolMembers.filter(n => lolSelected.has(n));
+        if (pool.length < 2) {
+          return showToast('최소 2명 이상 선택해야 팀을 나눌 수 있습니다.', 'warn');
+        }
+        const shuffled = [...pool];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        const half = Math.floor(shuffled.length / 2);
+        const isOdd = shuffled.length % 2 === 1;
+        const blueGetsExtra = isOdd ? Math.random() < 0.5 : false;
+        const blueCount = isOdd ? (blueGetsExtra ? half + 1 : half) : half;
+        const blueTeam = shuffled.slice(0, blueCount);
+        const redTeam = shuffled.slice(blueCount);
+
+        let noItemPlayer = '';
+        let noItemTeam = '';
+        if (isOdd) {
+          const largerTeam = blueTeam.length > redTeam.length ? blueTeam : redTeam;
+          noItemTeam = blueTeam.length > redTeam.length ? '블루팀' : '레드팀';
+          noItemPlayer = largerTeam[Math.floor(Math.random() * largerTeam.length)];
+        }
+
+        currentLolMatch = { blueTeam, redTeam, noItemPlayer, noItemTeam, kkakdugiRevealed: false, recordedWinner: null };
+        renderLolResultBox();
+
+        lastLolResultText = [
+          `[⚔️ 롤 내전 팀 결과 (${blueTeam.length}:${redTeam.length})]`,
+          `🔵 블루팀: ${blueTeam.join(', ')}`,
+          `🔴 레드팀: ${redTeam.join(', ')}`
+        ].join('\n');
+
+        const copyBtn = document.getElementById('btnLolCopyResult');
+        if (copyBtn) copyBtn.classList.remove('hidden');
+        SoundFX.turn();
+      }
+
+      async function revealLolKkakdugi() {
+        if (!currentLolMatch || !currentLolMatch.noItemPlayer || currentLolMatch.kkakdugiRevealed) return;
+        currentLolMatch.kkakdugiRevealed = true;
+        const { blueTeam, redTeam, noItemPlayer, noItemTeam } = currentLolMatch;
+        const nowStr = new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const st = ensureLolPlayer(noItemPlayer);
+        st.kkakdugi = (st.kkakdugi || 0) + 1;
+        const entry = { name: noItemPlayer, team: noItemTeam, ratio: `${blueTeam.length}:${redTeam.length}`, time: nowStr };
+        lolStore.currentKkakdugi = entry;
+        lolStore.kkakdugiLogs = [entry, ...(lolStore.kkakdugiLogs || [])].slice(0, 30);
+        renderLolResultBox();
+        lastLolResultText = [
+          `[⚔️ 롤 내전 팀 결과 (${blueTeam.length}:${redTeam.length})]`,
+          `🔵 블루팀: ${blueTeam.map(n => n === noItemPlayer ? `${n}(🚫아이템금지)` : n).join(', ')}`,
+          `🔴 레드팀: ${redTeam.map(n => n === noItemPlayer ? `${n}(🚫아이템금지)` : n).join(', ')}`,
+          `🥜 깍두기(아이템 금지): ${noItemPlayer}`
+        ].join('\n');
+        await saveLolStore();
+        SoundFX.win();
+        showToast(`🥜 이번 판 깍두기(아이템 금지): ${noItemPlayer}!`, 'warn');
+      }
+
+      async function recordLolMatchResult(winner) {
+        if (!currentLolMatch || currentLolMatch.recordedWinner) return;
+        const winners = winner === 'blue' ? currentLolMatch.blueTeam : currentLolMatch.redTeam;
+        const losers = winner === 'blue' ? currentLolMatch.redTeam : currentLolMatch.blueTeam;
+        winners.forEach(n => {
+          const st = ensureLolPlayer(n);
+          st.wins = (st.wins || 0) + 1;
+        });
+        losers.forEach(n => {
+          const st = ensureLolPlayer(n);
+          st.losses = (st.losses || 0) + 1;
+        });
+        lolStore.matchHistory = [{
+          winner,
+          winners,
+          losers,
+          kkakdugi: currentLolMatch.noItemPlayer || '',
+          ts: Date.now()
+        }, ...(lolStore.matchHistory || [])].slice(0, 30);
+        currentLolMatch.recordedWinner = winner;
+        renderLolResultBox();
+        await saveLolStore();
+        SoundFX.win();
+        showToast(`🏆 ${winner === 'blue' ? '블루팀' : '레드팀'} 승리가 개인 랭킹에 기록되었습니다!`, 'success');
+      }
+
+      async function undoLastLolMatch() {
+        if (!lolStore.matchHistory || lolStore.matchHistory.length === 0) {
+          return showToast('취소할 최근 경기 기록이 없습니다.', 'warn');
+        }
+        const last = lolStore.matchHistory.shift();
+        (last.winners || []).forEach(n => {
+          const st = ensureLolPlayer(n);
+          st.wins = Math.max(0, (st.wins || 0) - 1);
+        });
+        (last.losers || []).forEach(n => {
+          const st = ensureLolPlayer(n);
+          st.losses = Math.max(0, (st.losses || 0) - 1);
+        });
+        if (currentLolMatch && currentLolMatch.recordedWinner === last.winner) {
+          currentLolMatch.recordedWinner = null;
+          renderLolResultBox();
+        }
+        await saveLolStore();
+        renderLolRankingPanel();
+        showToast('↩️ 직전 경기 승/패 기록을 취소했습니다.', 'info');
+      }
+
+      function renderLolRankingPanel() {
+        const listEl = document.getElementById('lolRankingList');
+        if (!listEl) return;
+        const allNames = Array.from(new Set([...lolMembers, ...Object.keys(lolStore.stats || {})]));
+        const rows = allNames.map(name => {
+          const st = lolStore.stats[name] || { wins: 0, losses: 0, kkakdugi: 0 };
+          const wins = Number(st.wins || 0);
+          const losses = Number(st.losses || 0);
+          const games = wins + losses;
+          const rate = games > 0 ? Math.round((wins / games) * 100) : 0;
+          const kkakdugi = Number(st.kkakdugi || 0);
+          return { name, wins, losses, games, rate, kkakdugi };
+        }).sort((a, b) => (b.wins - a.wins) || (b.rate - a.rate) || (b.games - a.games) || a.name.localeCompare(b.name));
+
+        listEl.innerHTML = rows.map((r, idx) => {
+          const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `${idx + 1}위`));
+          return `
+            <div class="glass-sub flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 shrink-0 text-center text-sm font-black ${idx < 3 ? 'text-[#f0c05a]' : 'text-slate-400'}">${medal}</span>
+                <div>
+                  <div class="font-extrabold text-white">${escapeHtml(r.name)}</div>
+                  <div class="text-[10px] text-slate-400">🥜 깍두기 ${r.kkakdugi}회</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-extrabold text-sky-300">${r.wins}승 ${r.losses}패 <span class="text-[#f0c05a]">(${r.rate}%)</span></div>
+                <div class="text-[10px] text-slate-400">총 ${r.games}판</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('btnOpenLolTeam').addEventListener('click', async () => {
+        renderLolMembers();
+        switchLolTab('split');
+        const m = document.getElementById('modalLolTeam');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        await loadLolStore();
+      });
+      document.getElementById('btnCloseLolTeam').addEventListener('click', () => {
+        const m = document.getElementById('modalLolTeam');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+      document.getElementById('modalLolTeam').addEventListener('click', (e) => {
+        if (e.target.id === 'modalLolTeam') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+      document.getElementById('tabLolSplit').addEventListener('click', () => switchLolTab('split'));
+      document.getElementById('tabLolRanking').addEventListener('click', async () => {
+        switchLolTab('ranking');
+        await loadLolStore();
+        renderLolRankingPanel();
+      });
+      document.getElementById('btnLolRefreshRanking').addEventListener('click', async () => {
+        await loadLolStore();
+        renderLolRankingPanel();
+      });
+      document.getElementById('btnLolUndoMatch').addEventListener('click', undoLastLolMatch);
+      document.getElementById('btnLolSelectAll').addEventListener('click', () => {
+        lolMembers.forEach(n => lolSelected.add(n));
+        renderLolMembers();
+      });
+      document.getElementById('btnLolClearAll').addEventListener('click', () => {
+        lolSelected.clear();
+        renderLolMembers();
+      });
+      document.getElementById('btnLolAddExtra').addEventListener('click', () => {
+        const inp = document.getElementById('inputLolExtraMember');
+        const name = (inp.value || '').trim();
+        if (!name) return;
+        if (!lolMembers.includes(name)) lolMembers.push(name);
+        lolSelected.add(name);
+        inp.value = '';
+        renderLolMembers();
+      });
+      document.getElementById('inputLolExtraMember').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('btnLolAddExtra').click();
+      });
+      document.getElementById('btnLolSplit').addEventListener('click', splitLolTeams);
+      document.getElementById('btnLolCopyResult').addEventListener('click', async () => {
+        if (!lastLolResultText) return;
+        try {
+          await navigator.clipboard.writeText(lastLolResultText);
+          showToast('📋 팀 결과가 클립보드에 복사되었습니다!', 'success');
+        } catch (_) {
+          showToast('복사에 실패했습니다.', 'warn');
+        }
+      });
 
       function renderAllAugmentsModal() {
         const listEl = document.getElementById('allAugmentsList');
